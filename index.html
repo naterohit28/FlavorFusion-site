@@ -81,7 +81,10 @@
     gap:32px;
   }
   .logo{display:inline-flex; align-items:center; text-decoration:none; line-height:1;}
-  .logo-img{height:64px; width:auto; display:block;}
+  .logo{min-width:max-content;}
+  .logo-img{width:150px; height:85px; object-fit:cover; display:block;}
+  @media (max-width: 600px){ .logo-img{width:120px; height:68px;} .header-inner{gap:12px;} }
+  @media (max-width: 480px){ .nav-cta{display:none;} }
   .logo-sub{
     font-family:var(--font-mono);
     font-size:9px; letter-spacing:0.25em;
@@ -937,10 +940,11 @@
   @media (max-width: 900px){
     .gallery-mosaic{ grid-template-columns:repeat(4, 1fr); grid-auto-rows:120px; }
     .gm-3x2{ grid-column:span 4; }
+    .gallery-mosaic > .gm-2x1:last-child{ grid-column:span 4; }
   }
   @media (max-width: 600px){
     .gallery-mosaic{ grid-template-columns:repeat(2, 1fr); grid-auto-rows:130px; }
-    .gm-2x2, .gm-3x2{ grid-column:span 2; }
+    .gm-2x2, .gm-3x2, .gallery-mosaic > .gm-2x1:last-child{ grid-column:span 2; }
     .gm-1x2{ grid-column:span 1; grid-row:span 1; }
   }
 
@@ -1228,6 +1232,44 @@
     .f-brand{ grid-column:1/-1; }
   }
 
+
+  /* ---------- MOBILE MENU ---------- */
+  .mobile-menu{position:fixed;inset:0;z-index:99;background:var(--cream-50);display:flex;flex-direction:column;justify-content:center;padding:120px var(--pad-x) 48px;gap:36px;opacity:0;visibility:hidden;transition:opacity .35s var(--ease),visibility .35s var(--ease)}
+  .mobile-menu.open{opacity:1;visibility:visible}
+  .mobile-menu nav{display:flex;flex-direction:column;gap:4px}
+  .mobile-menu nav a{font-family:var(--font-serif);font-size:30px;font-weight:500;color:var(--charcoal);text-decoration:none;padding:10px 0;border-bottom:1px solid var(--rule);letter-spacing:-0.01em}
+  .mobile-menu nav a:hover{color:var(--gold-700)}
+  .mobile-menu .mm-cta{align-self:flex-start;font-family:var(--font-sans);font-size:13px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;padding:16px 26px;background:var(--charcoal);color:var(--cream-50);text-decoration:none;border-radius:2px}
+  .menu-toggle{background:none;border:0;min-width:44px;min-height:44px;align-items:center;justify-content:center;position:relative;z-index:101}
+  .menu-toggle span{transition:transform .3s var(--ease),opacity .3s var(--ease)}
+  .menu-toggle.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+  .menu-toggle.open span:nth-child(2){opacity:0}
+  .menu-toggle.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+  body.menu-open{overflow:hidden}
+  @media (min-width: 1101px){ .mobile-menu{display:none} }
+  @media (max-width: 600px){
+    .banana-tab{font-size:14px !important;padding-top:10px;padding-bottom:10px}
+    .banana-tabs{gap:2px 18px}
+    .footer-top{gap:36px 24px}
+    .f-col li{margin-bottom:2px}
+    .f-col a{display:inline-flex;align-items:center;min-height:40px}
+    .banana-tab{min-height:44px}
+    .btn{min-height:46px}
+    .svc-link{min-height:44px}
+    .hero-urg,.svc-num,.banana-image-tag,.banana-menu-tag,.venue-tag,.g-caption,.tm-event,.logo-sub,.f-col h4{font-size:11px}
+    .pkg-grid,.hp-grid,.gallery-mosaic{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-left:calc(-1 * var(--pad-x));margin-right:calc(-1 * var(--pad-x));padding:6px var(--pad-x) 4px;scroll-padding:0 var(--pad-x);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    .pkg-grid::-webkit-scrollbar,.hp-grid::-webkit-scrollbar,.gallery-mosaic::-webkit-scrollbar{display:none}
+    .pkg-grid > *,.hp-grid > *{flex:0 0 86%;scroll-snap-align:start}
+    .gallery-mosaic > .gm-item{flex:0 0 80%;height:440px;scroll-snap-align:start}
+    .gallery-mosaic .g-caption{opacity:1;transform:none}
+    .gm-item:hover img{transform:none}
+    .swipe-hint{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;font-family:var(--font-mono);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--charcoal-light)}
+    .swipe-hint b{font-weight:500;color:var(--charcoal)}
+  }
+  @media (min-width: 601px){ .swipe-hint{display:none} }
+  @media (max-width: 600px){
+    .wa-float{width:50px;height:50px;bottom:18px;right:18px}
+  }
   /* ---------- WHATSAPP FLOAT ---------- */
   .wa-float{
     position:fixed;
@@ -1254,11 +1296,13 @@
       width:24px; height:1.5px; background:var(--charcoal); display:block;
     }
     .header-inner{ grid-template-columns:auto 1fr auto; }
+    .nav-cta{ grid-column:2; justify-self:end; }
+    .menu-toggle{ grid-column:3; justify-self:end; }
   }
 
 </style>
-<link rel="stylesheet" href="refinements.css">
-<script src="navigation.js" defer></script>
+<link rel="stylesheet" href="refinements.css?v=20261018">
+<script src="navigation.js?v=20261018" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -1267,9 +1311,9 @@
 <header class="header" id="header">
   <div class="header-inner">
     <a href="#" class="logo" aria-label="Flavor Fusion">
-      <img src="images/logo.png" alt="Flavor Fusion" class="logo-img" style="width: 150px; height: 85px; object-fit: cover">
+      <img src="images/logo.png" alt="Flavor Fusion" class="logo-img">
     </a>
-    <nav class="nav" id="main-navigation" aria-label="Main navigation">
+    <nav class="nav" aria-label="Main navigation">
       <a href="#about" style="text-transform: uppercase; text-align: center">About</a>
       <a href="#approach" style="text-transform: uppercase">Our Approach</a>
       <a href="#services" style="text-transform: uppercase">What We Do</a>
@@ -1280,9 +1324,15 @@
       <a href="#testimonials" style="text-transform: uppercase">Testimonials</a>
     </nav>
     <a href="#contact" class="nav-cta" style="text-transform: uppercase">Plan Your Celebration</a>
-    <button type="button" class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="main-navigation"><span></span><span></span><span></span></button>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
   </div>
 </header>
+<div class="mobile-menu" role="dialog" aria-modal="true" aria-label="Mobile navigation" id="mobileMenu" aria-hidden="true" inert>
+  <nav aria-label="Mobile navigation"><a href="#about">About</a><a href="#approach">Our Approach</a><a href="#services">What We Do</a><a href="#menu">Menu</a><a href="#banana-menu">Traditional Menus</a><a href="#venues">Venues</a><a href="#gallery">Gallery</a><a href="#testimonials">Testimonials</a></nav>
+  <a href="#contact" class="mm-cta">Plan Your Celebration</a>
+</div>
+
+
 
 <main id="main-content">
 <!-- HERO -->
@@ -1802,61 +1852,82 @@ Home Celebrations.</h2>
 <section class="section" id="gallery">
   <div class="section-head">
     <span class="sec-mark center" style="font-weight: 700">No. 06 · Our Work</span>
-    <h2 class="sec-title">Cuisine &amp; Celebrations.</h2>
-    <p class="sec-lede center" style="font-weight: 500">Explore event moments and menu inspiration.</p>
+    <h2 class="sec-title">Moments From Our Events.</h2>
+    <p class="sec-lede center" style="font-weight: 500">Event moments and menu inspiration.</p>
   </div>
 
   <div class="gallery-mosaic">
-    <figure class="gm-item gm-2x2">
-      <img src="images/event-6.png" alt="Dessert tower and a chef arranging the reception buffet" loading="lazy">
-      <figcaption class="g-caption">Reception dessert display</figcaption>
-    </figure>
-    <figure class="gm-item gm-2x1">
-      <img src="images/event-4.png" alt="Chef cooking at a live station" loading="lazy">
-      <figcaption class="g-caption">Live cooking station</figcaption>
-    </figure>
-    <figure class="gm-item gm-2x1">
-      <img src="images/event-3.png" alt="Chef presenting individual appetizer glasses" loading="lazy">
-      <figcaption class="g-caption">Welcome appetizers</figcaption>
-    </figure>
-    <figure class="gm-item gm-2x2">
-      <img src="images/event-5.png" alt="Decorated Chit Chaat food counter" loading="lazy">
-      <figcaption class="g-caption">Chaat counter</figcaption>
-    </figure>
-    <figure class="gm-item gm-2x1">
-      <img src="images/banana-leaf-1.jpg" alt="Rice, papad and accompaniments served on a banana leaf" loading="lazy">
-      <figcaption class="g-caption">Traditional banana-leaf meal</figcaption>
-    </figure>
-    <figure class="gm-item gm-2x1">
-      <img src="images/banana-leaf-3.jpg" alt="A banana-leaf meal with breads, rice and accompaniments" loading="lazy">
-      <figcaption class="g-caption">Traditional meal presentation</figcaption>
-    </figure>
-    <figure class="gm-item gm-2x2">
+    <div class="gm-item gm-2x2">
+      <img style="object-position: 50% 20%" src="images/event-4.png" alt="Chef cooking at a live station" loading="lazy">
+      <div class="g-caption">Live cooking station</div>
+    </div>
+    <div class="gm-item gm-2x2">
+      <img style="object-position: 35% 30%" src="images/event-5.png" alt="Decorated Chit Chaat food counter" loading="lazy">
+      <div class="g-caption">Chaat counter</div>
+    </div>
+    <div class="gm-item gm-2x1">
       <img src="images/photo-1631452180519-c014fe946bc7.jpg" alt="Paneer curry garnished with herbs" loading="lazy">
-      <figcaption class="g-caption">Paneer curry</figcaption>
-    </figure>
-    <figure class="gm-item gm-2x1">
-      <img src="images/photo-1567337710282-00832b415979.jpg" alt="Rice, papad and curry served on a steel thali" loading="lazy">
-      <figcaption class="g-caption">Thali service</figcaption>
-    </figure>
-    <figure class="gm-item gm-2x1">
-      <img src="images/photo-1488477181946-6428a0291777.jpg" alt="Individual desserts topped with berries" loading="lazy">
-      <figcaption class="g-caption">Berry desserts</figcaption>
-    </figure>
-    <figure class="gm-item gm-2x2">
-      <img src="images/photo-1606491956689-2ea866880c84.jpg" alt="Pav buns served with bhaji and accompaniments" loading="lazy">
-      <figcaption class="g-caption">Pav bhaji</figcaption>
-    </figure>
-    <figure class="gm-item gm-2x1">
+      <div class="g-caption">Paneer curry</div>
+    </div>
+    <div class="gm-item gm-2x1">
+      <img src="images/photo-1546833999-b9f581a1996d.jpg" alt="A thali with breads, vegetables and accompaniments" loading="lazy">
+      <div class="g-caption">Traditional thali</div>
+    </div>
+    <div class="gm-item gm-2x2">
+      <img src="images/photo-1623428187969-5da2dcea5ebf.jpg" alt="A bowl of vegetables, avocado and grains" loading="lazy">
+      <div class="g-caption">Vegetable and grain bowl</div>
+    </div>
+    <div class="gm-item gm-2x2">
+      <img style="object-position: 70% 25%" src="images/event-2.png" alt="Chef preparing food at an event counter" loading="lazy">
+      <div class="g-caption">Chef at work</div>
+    </div>
+    <div class="gm-item gm-2x1">
+      <img src="images/photo-1567337710282-00832b415979.jpg" alt="Rice, papad and curry on a steel thali" loading="lazy">
+      <div class="g-caption">Thali service</div>
+    </div>
+    <div class="gm-item gm-2x1">
+      <img src="images/photo-1631452180519-c014fe946bc7.jpg" alt="Paneer curry garnished with herbs" loading="lazy">
+      <div class="g-caption">Paneer curry</div>
+    </div>
+    <div class="gm-item gm-3x2">
       <img src="images/photo-1601050690597-df0568f70950.jpg" alt="Golden samosas served with chutneys" loading="lazy">
-      <figcaption class="g-caption">Samosas and chutneys</figcaption>
-    </figure>
-    <figure class="gm-item gm-2x1">
-      <img src="images/event-2.png" alt="Chef preparing food at an event counter" loading="lazy">
-      <figcaption class="g-caption">Chef at work</figcaption>
-    </figure>
+      <div class="g-caption">Samosas and chutneys</div>
+    </div>
+    <div class="gm-item gm-3x2">
+      <img src="images/photo-1574484284002-952d92456975.jpg" alt="A bowl of curry with herbs and spices" loading="lazy">
+      <div class="g-caption">Curry selection</div>
+    </div>
+    <div class="gm-item gm-2x2">
+      <img style="object-position: 65% 35%" src="images/event-6.png" alt="Dessert tower and a chef arranging a buffet" loading="lazy">
+      <div class="g-caption">Reception dessert display</div>
+    </div>
+    <div class="gm-item gm-2x2">
+      <img src="images/photo-1505253758473-96b7015fcd40.jpg" alt="A curry served with rice and flatbread" loading="lazy">
+      <div class="g-caption">Curry, rice and flatbread</div>
+    </div>
+    <div class="gm-item gm-2x2">
+      <img style="object-position: 50% 60%" src="images/event-3.png" alt="Chef presenting individual appetizer glasses" loading="lazy">
+      <div class="g-caption">Welcome appetizers</div>
+    </div>
+    <div class="gm-item gm-2x1">
+      <img src="images/photo-1606491956689-2ea866880c84.jpg" alt="Pav buns served with bhaji and accompaniments" loading="lazy">
+      <div class="g-caption">Pav bhaji</div>
+    </div>
+    <div class="gm-item gm-2x1">
+      <img src="images/banana-leaf-2.webp" alt="Rice, papad and accompaniments on a banana leaf" loading="lazy">
+      <div class="g-caption">Traditional banana-leaf meal</div>
+    </div>
+    <div class="gm-item gm-2x1">
+      <img src="images/photo-1544025162-d76694265947.jpg" alt="A plated main course with sides" loading="lazy">
+      <div class="g-caption">Plated main course</div>
+    </div>
   </div>
-  <div class="gallery-cta"><a href="#contact" class="btn btn-outline">Plan your celebration</a></div>
+  <div class="gallery-cta">
+    <a href="#contact" class="btn btn-outline">
+      Plan Your Celebration
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+    </a>
+  </div>
 </section>
 
 <!-- TESTIMONIALS -->
@@ -2074,8 +2145,10 @@ Home Celebrations.</h2>
   applyTweaks();
 
 </script>
+<script>
+(function(){const els=document.querySelectorAll('.pkg-grid,.hp-grid,.gallery-mosaic');
+els.forEach(g=>{const n=g.children.length;const h=document.createElement('div');h.className='swipe-hint';h.innerHTML='<span>Swipe to see more →</span><span><b>1</b> / '+n+'</span>';g.after(h);const b=h.querySelector('b');
+g.addEventListener('scroll',()=>{const c=g.children[0];if(!c)return;const w=c.getBoundingClientRect().width+12;b.textContent=Math.min(n,Math.round(g.scrollLeft/w)+1);},{passive:true});});})();
+</script>
 </body>
 </html>
-
-<style id="__om-edit-overrides">
-</style>
