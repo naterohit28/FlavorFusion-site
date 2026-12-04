@@ -1,25 +1,196 @@
-// Accessible navigation for the supplied single-page design.
+// The mobile overlay supplied in the latest ZIP, with focus and keyboard handling.
 const toggle = document.querySelector('.menu-toggle');
-const nav = document.querySelector('#main-navigation');
-if (toggle && nav) {
-  const contact = document.createElement('a');
-  contact.href = '#contact';
-  contact.className = 'mobile-contact-link';
-  contact.textContent = 'Plan Your Celebration';
-  nav.append(contact);
-  const setOpen = open => {
-    nav.classList.toggle('active', open);
+const mobileMenu = document.querySelector('#mobileMenu');
+if (toggle && mobileMenu) {
+  const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+  const setOpen = (open, restoreFocus = false) => {
+    toggle.classList.toggle('open', open);
+    mobileMenu.classList.toggle('open', open);
+    document.body.classList.toggle('menu-open', open);
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    mobileMenu.setAttribute('aria-hidden', String(!open));
+    mobileMenu.inert = !open;
+    document.querySelectorAll('.skip-link, .header .logo, .header .nav, .header .nav-cta, main, footer, .wa-float').forEach(element => { element.inert = open; });
+    if (open) requestAnimationFrame(() => {
+      if (isOpen()) mobileMenu.querySelector('a').focus();
+    });
+    else if (restoreFocus) toggle.focus();
   };
-  toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
-  nav.addEventListener('click', event => { if (event.target.closest('a')) setOpen(false); });
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
-      setOpen(false);
-      toggle.focus();
+  toggle.addEventListener('click', () => setOpen(!isOpen()));
+  mobileMenu.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link) return;
+    setOpen(false);
+    const target = document.getElementById(link.hash.slice(1));
+    if (target) {
+      target.setAttribute('tabindex', '-1');
+      target.focus({ preventScroll: true });
     }
   });
-  document.addEventListener('click', event => { if (!event.target.closest('.header')) setOpen(false); });
+  document.addEventListener('keydown', event => {
+    if (!isOpen()) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      setOpen(false, true);
+    }
+    if (event.key === 'Tab') {
+      const links = [...mobileMenu.querySelectorAll('a[href]')];
+      const first = toggle;
+      const last = links[links.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault(); last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault(); first.focus();
+      }
+    }
+  });
   window.matchMedia('(max-width: 1100px)').addEventListener('change', () => setOpen(false));
 }
+
+// Traditional menus keep the supplied content with linked tabs and panels.
+const menuTabs = [...document.querySelectorAll('.banana-tab')];
+const menuPanels = [...document.querySelectorAll('.banana-panel')];
+function selectTraditionalMenu(tab) {
+  menuTabs.forEach(item => {
+    const selected = item === tab;
+    item.classList.toggle('active', selected);
+    item.setAttribute('aria-selected', String(selected));
+    item.tabIndex = selected ? 0 : -1;
+  });
+  menuPanels.forEach(panel => {
+    const selected = panel.dataset.menu === tab.dataset.menu;
+    panel.classList.toggle('active', selected);
+    panel.hidden = !selected;
+  });
+  const panel = menuPanels.find(item => item.dataset.menu === tab.dataset.menu);
+  const photo = document.querySelector('#traditional-photo');
+  const caption = document.querySelector('#traditional-photo-caption');
+  if (panel && photo) {
+    photo.src = panel.dataset.photo;
+    photo.width = Number(panel.dataset.photoWidth);
+    photo.height = Number(panel.dataset.photoHeight);
+    photo.alt = panel.dataset.photoAlt;
+    photo.srcset = `${panel.dataset.photo.replace('.webp', '-480.webp')} 480w, ${panel.dataset.photo} ${panel.dataset.photoWidth}w`;
+    photo.sizes = '(max-width: 980px) 90vw, 40vw';
+    if (caption) caption.textContent = panel.dataset.photoCaption;
+  }
+}
+menuTabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => selectTraditionalMenu(tab));
+  tab.addEventListener('keydown', event => {
+    let next;
+    if (event.key === 'ArrowRight') next = (index + 1) % menuTabs.length;
+    if (event.key === 'ArrowLeft') next = (index - 1 + menuTabs.length) % menuTabs.length;
+    if (event.key === 'Home') next = 0;
+    if (event.key === 'End') next = menuTabs.length - 1;
+    if (next === undefined) return;
+    event.preventDefault();
+    selectTraditionalMenu(menuTabs[next]);
+    menuTabs[next].focus();
+  });
+});
+
+// Keep focused anchors clear of the header at every viewport and zoom level.
+const header = document.querySelector('.header');
+if (header && 'ResizeObserver' in window) {
+  new ResizeObserver(() => {
+    document.documentElement.style.setProperty('--header-height', `${header.getBoundingClientRect().height}px`);
+  }).observe(header);
+}
+
+// The footer and contact section already provide WhatsApp links.
+const floatingContact = document.querySelector('.wa-float');
+const contactSection = document.querySelector('#contact');
+if (floatingContact && contactSection && 'IntersectionObserver' in window) {
+  const visibleSections = new Set();
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) visibleSections.add(entry.target);
+      else visibleSections.delete(entry.target);
+    });
+    floatingContact.hidden = visibleSections.size > 0;
+  });
+  observer.observe(contactSection);
+  const footer = document.querySelector('footer');
+  if (footer) observer.observe(footer);
+}
+
+// Swipe remains available; buttons and arrow keys offer alternatives to dragging.
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const mobileCarousels = window.matchMedia('(max-width: 600px)');
+const carouselNames = ['Catering packages', 'Home catering packages', 'Gallery photos'];
+document.querySelectorAll('.pkg-grid, .hp-grid, .gallery-mosaic').forEach((track, index) => {
+  const cards = [...track.children];
+  const isGallery = track.classList.contains('gallery-mosaic');
+  const name = carouselNames[index];
+  track.id ||= `carousel-${index}`;
+  track.setAttribute('role', 'region');
+  track.setAttribute('aria-label', name);
+  const controls = document.createElement('div');
+  controls.className = 'swipe-hint carousel-controls';
+  const hint = document.createElement('span');
+  hint.textContent = 'Swipe or use the arrows';
+  const actions = document.createElement('div');
+  actions.className = 'carousel-actions';
+  const position = document.createElement('span');
+  position.className = 'carousel-position';
+  position.setAttribute('role', 'status');
+  const previous = document.createElement('button');
+  const next = document.createElement('button');
+  for (const [button, label, icon] of [[previous, 'Previous', '←'], [next, 'Next', '→']]) {
+    button.type = 'button';
+    button.className = 'carousel-button';
+    button.setAttribute('aria-label', `${label} ${name.toLowerCase()}`);
+    button.setAttribute('aria-controls', track.id);
+    button.textContent = icon;
+  }
+  actions.append(previous, position, next);
+  controls.append(hint, actions);
+  if (isGallery) {
+    track.after(controls);
+  } else {
+    controls.classList.add('menu-carousel-controls');
+    track.before(controls);
+  }
+  let current = 0;
+  const offsets = () => {
+    const first = cards[0].getBoundingClientRect().left;
+    return cards.map(card => card.getBoundingClientRect().left - first);
+  };
+  const update = () => {
+    const points = offsets();
+    current = points.reduce((closest, point, i) => Math.abs(point - track.scrollLeft) < Math.abs(points[closest] - track.scrollLeft) ? i : closest, 0);
+    if (track.scrollLeft > 0 && track.scrollWidth - track.clientWidth - track.scrollLeft < 2) current = cards.length - 1;
+    const text = `${current + 1} / ${cards.length}`;
+    if (position.textContent !== text) position.textContent = text;
+    const focusedControl = document.activeElement;
+    previous.disabled = current === 0;
+    next.disabled = current === cards.length - 1;
+    if (focusedControl === previous && previous.disabled) next.focus({ preventScroll: true });
+    if (focusedControl === next && next.disabled) previous.focus({ preventScroll: true });
+  };
+  const move = direction => {
+    if (!mobileCarousels.matches) return;
+    update();
+    const target = Math.max(0, Math.min(cards.length - 1, current + direction));
+    const animate = isGallery && !reducedMotion.matches;
+    track.scrollTo({ left: offsets()[target], behavior: animate ? 'smooth' : 'instant' });
+    if (!animate) update();
+  };
+  previous.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+  track.addEventListener('keydown', event => {
+    if (!mobileCarousels.matches || event.target !== track || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    move(event.key === 'ArrowRight' ? 1 : -1);
+  });
+  track.addEventListener('scroll', update, { passive: true });
+  const syncLayout = () => {
+    track.tabIndex = mobileCarousels.matches ? 0 : -1;
+    update();
+  };
+  mobileCarousels.addEventListener('change', syncLayout);
+  if ('ResizeObserver' in window) new ResizeObserver(update).observe(track);
+  syncLayout();
+});

@@ -1,13 +1,37 @@
 # Flavor Fusion website
 
-The root `index.html` uses the supplied **Flavor Fusion Refined Standalone Source.html** design from FF website.zip. It is a static site: no install or build step is required.
+Static HTML, inline CSS plus `refinements.css`, and vanilla `navigation.js`. No framework, install or build step is required for deployment.
 
-Run `python -m http.server 4175` and visit http://localhost:4175 to preview locally.
+Preview locally with `python -m http.server 4175`, then open http://localhost:4175. Vercel publishes the configured production branch after the pull request is merged.
 
-`images/` includes the supplied logo, event and banana-leaf images, plus local copies of the stock photos referenced by the design. Google Fonts remains an external dependency. `refinements.css` and `navigation.js` fix the mobile logo, accessible menu operation and tablet service-card overflow. The export's hidden editor controls and parent-window messaging are removed; its original default layout settings are preserved.
+## Design and content
 
-Existing nested pages are retained for previously shared URLs. The new homepage uses the supplied in-page section navigation. Existing Vercel configuration is unchanged.
+The base design is **Flavor Fusion Refined Standalone Source.html** from the supplied FF website.zip dated 18 October 2026. The warm editorial palette, typography, mobile menu and swipe layouts remain. The subsequent menu brief replaces price-led cards with Classic, Signature and Royal tasting menus.
 
-Validation: tested the homepage at 390, 768, 1024 and 1440 pixel widths in Edge; no horizontal overflow, missing images, missing section destinations, or JavaScript errors. Mobile navigation opens, dismisses with Escape, and supports keyboard focus. `git diff --check` passes.
+All current HTML pages omit currency values. Package cards show occasion fit, service format, course flow, signature highlights and menu-specific WhatsApp quote links. The seven traditional-menu panels group the supplied dishes into four courses; every source item was assigned once. Raw counts were simplified where useful. The photo, caption and alt text follow the selected regional tab and are explicitly labelled as serving inspiration.
 
-Deploy through the existing Vercel Git integration by reviewing and merging the redesign pull request into the configured production branch. Verify the Vercel preview before merging. This repository does not require a framework preset or build command.
+A single culinary trust line accompanies the traditional menus. Operational terms are in a native, initially collapsed **Planning & Service Details** disclosure. The old `/menu/` page forwards to the new price-free showcase. Other legacy pages remain accessible; their images have intrinsic dimensions and the retained services page omits prices.
+
+## Assets and accessibility
+
+Original assets remain under `images/`. `images/optimized/` includes responsive WebP versions. Full-resolution WebP conversions of event-1 through event-6 preserve the PNG pixels exactly, verified as equal RGBA pixel data. Smaller responsive variants are scaled separately. Current unique full-size homepage images total approximately 3.39 MB. All displayed images have dimensions, valid local sources and purpose-appropriate alternatives; the hero is high priority and below-fold images are lazy.
+
+The header is opaque, the footer logo has no extra box, and the floating WhatsApp shortcut is omitted on small screens and hidden near contact/footer content. Menu navigation traps focus, makes the background inert, supports Escape and offsets anchors by the measured header height. Swipe groups include previous/next buttons and keyboard support. Mismatched, duplicated and unsuitable gallery entries were removed.
+
+## SEO
+
+The homepage has canonical, robots, Open Graph, Twitter Card and LocalBusiness/WebSite JSON-LD metadata. Structured business details come from visible contact information and the supplied brief; no street address, hours, ratings or prices were invented. `robots.txt` references `sitemap.xml`, which advertises the current single-page homepage. Google Fonts remains an external dependency.
+
+## Verification
+
+Checked 1440×900, 1024×768, 862×698 and 390×844: no horizontal overflow, displayed prices, console/runtime errors or failed requests. All seven menu/photo/quote pairings, package quote links, course groups, signature counts and native disclosure keyboard operation passed. Axe WCAG A/AA scans report no violations at those viewports. Local asset references, image aspect ratios, dimensions, nonempty links, SEO metadata, sitemap XML and structured JSON passed static checks. JavaScript syntax and git whitespace checks pass. Desktop/mobile screenshots were visually inspected.
+
+Earlier checks also cover 320px reflow, desktop navigation wrapping, mobile overlay focus, footer shortcut hiding, and all carousel end positions. Automated checks do not certify Google rankings, rich-result eligibility or production field Core Web Vitals. Screen-reader testing and Search Console submission remain manual/post-deployment work.
+
+Implementation follows Modern Web Guidance’s image priority, HTML and native disclosure guidance, with [Google sitemap guidance](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap) and [LocalBusiness documentation](https://developers.google.com/search/docs/appearance/structured-data/local-business).
+
+## Source archive verification
+
+- Archive: `FF website.zip`, supplied 18 October 2026, 37,363,075 bytes.
+- Archive SHA-256: `dffa57d737fdd04219bd654700f24eaff010c3101a2db2fb7c632dc26b31b274`.
+- Original refined source SHA-256: `e60c5183168bfe778c56ec0542295f7a5fe769c808f864c42f32f95830ee9099`.
