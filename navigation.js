@@ -146,7 +146,12 @@ document.querySelectorAll('.pkg-grid, .hp-grid, .gallery-mosaic').forEach((track
   }
   actions.append(previous, position, next);
   controls.append(hint, actions);
-  track.after(controls);
+  if (track.classList.contains('gallery-mosaic')) {
+    track.after(controls);
+  } else {
+    controls.classList.add('menu-carousel-controls');
+    track.before(controls);
+  }
   let current = 0;
   const offsets = () => {
     const first = cards[0].getBoundingClientRect().left;

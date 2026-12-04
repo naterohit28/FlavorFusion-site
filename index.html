@@ -631,16 +631,6 @@
     border-color:var(--charcoal);
     position:relative;
   }
-  .hp-card.featured::before{
-    content:"MOST POPULAR";
-    position:absolute;
-    top:-1px; left:50%; transform:translate(-50%, -50%);
-    background:var(--gold-600); color:var(--cream-50);
-    font-family:var(--font-mono);
-    font-size:10px; letter-spacing:0.25em;
-    padding:6px 14px;
-    white-space:nowrap;
-  }
   .hp-tier{
     font-family:var(--font-mono);
     font-size:11px; letter-spacing:0.25em;
@@ -1233,7 +1223,18 @@
     .hero-urg,.svc-num,.banana-image-tag,.banana-menu-tag,.venue-tag,.g-caption,.tm-event,.logo-sub,.f-col h4{font-size:11px}
     .pkg-grid,.hp-grid,.gallery-mosaic{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-left:calc(-1 * var(--pad-x));margin-right:calc(-1 * var(--pad-x));padding:6px var(--pad-x) 4px;scroll-padding:0 var(--pad-x);scrollbar-width:none;-webkit-overflow-scrolling:touch}
     .pkg-grid::-webkit-scrollbar,.hp-grid::-webkit-scrollbar,.gallery-mosaic::-webkit-scrollbar{display:none}
-    .pkg-grid > *,.hp-grid > *{flex:0 0 86%;scroll-snap-align:start}
+    .pkg-grid, .hp-grid {
+      margin-inline: 0;
+      padding-inline: 0;
+      scroll-padding-inline: 0;
+    }
+    .pkg-grid > .tasting-card, .hp-grid > .tasting-card {
+      flex: 0 0 100%;
+      scroll-snap-align: start;
+    }
+    .pkg-card.tasting-card:hover, .hp-card.tasting-card:hover {
+      transform: none;
+    }
     .gallery-mosaic > .gm-item{flex:0 0 80%;height:440px;scroll-snap-align:start}
     .gallery-mosaic .g-caption{opacity:1;transform:none}
     .gm-item:hover img{transform:none}
@@ -1275,8 +1276,8 @@
   }
 
 </style>
-<link rel="stylesheet" href="refinements.css?v=20261204-menus">
-<script src="navigation.js?v=20261204-menus" defer></script>
+<link rel="stylesheet" href="refinements.css?v=20261204-menu-cards">
+<script src="navigation.js?v=20261204-menu-cards" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -1678,7 +1679,10 @@ Executed Perfectly.</h2>
       </a>
     </article>
     <article class="hp-card tasting-card featured">
-      <p class="hp-tier">Signature</p>
+      <div class="hp-tier-row">
+        <p class="hp-tier">Signature</p>
+        <span class="hp-popular">Most popular</span>
+      </div>
       <h3 class="tasting-title">The Signature Table</h3>
       <p class="tasting-note">A little theatre, a little more indulgence.</p>
       <div class="menu-meta">
