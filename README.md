@@ -10,7 +10,7 @@ The base design is **Flavor Fusion Refined Standalone Source.html** from the sup
 
 All current HTML pages omit currency values. Package cards show occasion fit, service format, course flow, signature highlights and menu-specific WhatsApp quote links. The seven traditional-menu panels group the supplied dishes into four courses; every source item was assigned once. Raw counts were simplified where useful. The photo, caption and alt text follow the selected regional tab and are explicitly labelled as serving inspiration.
 
-A single culinary trust line accompanies the traditional menus. Operational terms are in a native, initially collapsed **Planning & Service Details** disclosure. The old `/menu/` page forwards to the new price-free showcase. Other legacy pages remain accessible; their images have intrinsic dimensions and the retained services page omits prices.
+A single culinary trust line accompanies the traditional menus. Operational terms are in a native, initially collapsed **Planning & Service Details** disclosure. The old `/menu/` page forwards to the new price-free showcase. Vercel permanently redirects legacy page URLs to their corresponding homepage sections. The original static files remain in the repository.
 
 ## Assets and accessibility
 
@@ -20,7 +20,13 @@ The header is opaque, the footer logo has no extra box, and the floating WhatsAp
 
 ## SEO
 
-The homepage has canonical, robots, Open Graph, Twitter Card and LocalBusiness/WebSite JSON-LD metadata. Structured business details come from visible contact information and the supplied brief; no street address, hours, ratings or prices were invented. `robots.txt` references `sitemap.xml`, which advertises the current single-page homepage. Google Fonts remains an external dependency.
+The homepage has canonical, robots, Open Graph, Twitter Card, FoodEstablishment, WebSite and FAQPage metadata. The four service pages each have a canonical URL and Service metadata. `robots.txt` references `sitemap.xml`, which lists the homepage and the four service pages. Structured business details use the confirmed public locality and service areas. Google Fonts remains an external dependency.
+
+## Quote builder and deployment
+
+Service page quote links select an occasion on the home page. The quote form validates an estimated guest count, area and menu preference, then prepares a message on WhatsApp for the visitor to review and send. The site has no form backend. A direct WhatsApp link is available if JavaScript is unavailable.
+
+`vercel.json` sets security headers, permanent legacy redirects and one-year immutable caching for `images/optimized/`. Give replacement optimized assets new filenames so visitors receive the updated files.
 
 ## Verification
 
