@@ -63,6 +63,18 @@ function selectTraditionalMenu(tab) {
     panel.classList.toggle('active', selected);
     panel.hidden = !selected;
   });
+  const panel = menuPanels.find(item => item.dataset.menu === tab.dataset.menu);
+  const photo = document.querySelector('#traditional-photo');
+  const caption = document.querySelector('#traditional-photo-caption');
+  if (panel && photo) {
+    photo.src = panel.dataset.photo;
+    photo.width = Number(panel.dataset.photoWidth);
+    photo.height = Number(panel.dataset.photoHeight);
+    photo.alt = panel.dataset.photoAlt;
+    photo.srcset = `${panel.dataset.photo.replace('.webp', '-480.webp')} 480w, ${panel.dataset.photo} ${panel.dataset.photoWidth}w`;
+    photo.sizes = '(max-width: 980px) 90vw, 40vw';
+    if (caption) caption.textContent = panel.dataset.photoCaption;
+  }
 }
 menuTabs.forEach((tab, index) => {
   tab.addEventListener('click', () => selectTraditionalMenu(tab));

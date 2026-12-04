@@ -6,7 +6,7 @@
 <title>Flavor Fusion | Catering &amp; Celebrations in Mumbai</title>
 <meta name="description" content="Thoughtful catering and event execution across Mumbai, Thane and Navi Mumbai. Explore wedding, corporate, home celebration and traditional banana-leaf menus.">
 <link rel="canonical" href="https://www.flavorfusioncaterer.com/">
-<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_IN">
 <meta property="og:site_name" content="Flavor Fusion">
@@ -550,29 +550,6 @@
     min-height:2.4em;
   }
   .pkg-card.featured .pkg-title{ color:var(--cream-50); }
-  .pkg-price{
-    font-family:var(--font-sans);
-    font-size:2.2rem; font-weight:500;
-    color:var(--charcoal);
-    margin-top:20px;
-    letter-spacing:-0.03em;
-    min-height:1.2em;
-    display:flex;
-    align-items:baseline;
-    flex-wrap:wrap;
-    gap:6px;
-    font-variant-numeric: tabular-nums;
-  }
-  .pkg-card.featured .pkg-price{ color:var(--gold-300); }
-  .pkg-price span{
-    font-family:var(--font-sans);
-    font-size:0.85rem;
-    color:var(--charcoal-muted);
-    font-weight:400;
-    letter-spacing:0.02em;
-    margin-left:4px;
-  }
-  .pkg-card.featured .pkg-price span{ color:var(--cream-400); }
   .pkg-desc{
     color:var(--charcoal-light);
     margin-top:16px;
@@ -671,26 +648,6 @@
     color:var(--gold-700);
   }
   .hp-card.featured .hp-tier{ color:var(--gold-400); }
-  .hp-price{
-    font-family:var(--font-sans);
-    font-size:2.4rem; font-weight:500;
-    color:var(--charcoal);
-    margin-top:14px;
-    letter-spacing:-0.03em;
-    line-height:1;
-    font-variant-numeric: tabular-nums;
-    display:flex; align-items:baseline; gap:4px;
-  }
-  .hp-card.featured .hp-price{ color:var(--cream-50); }
-  .hp-price span{
-    font-family:var(--font-sans);
-    font-size:0.85rem;
-    color:var(--charcoal-muted);
-    font-weight:400;
-    letter-spacing:0.02em;
-    margin-left:4px;
-  }
-  .hp-card.featured .hp-price span{ color:var(--cream-400); }
   .hp-list{
     list-style:none;
     margin:20px 0;
@@ -1318,8 +1275,8 @@
   }
 
 </style>
-<link rel="stylesheet" href="refinements.css?v=20261204">
-<script src="navigation.js?v=20261204" defer></script>
+<link rel="stylesheet" href="refinements.css?v=20261204-menus">
+<script src="navigation.js?v=20261204-menus" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -1329,7 +1286,7 @@
       "@id": "https://www.flavorfusioncaterer.com/#business",
       "name": "Flavor Fusion",
       "url": "https://www.flavorfusioncaterer.com/",
-      "description": "Thoughtful catering and event execution across Mumbai, Thane and Navi Mumbai. Explore wedding, corporate, home celebration and traditional banana-leaf menus.",
+      "description": "Flavor Fusion, a Suresh Caterers Enterprise with 40+ years of hospitality legacy, offers pure vegetarian wedding, corporate, home celebration and traditional catering across Mumbai, Thane and Navi Mumbai.",
       "logo": "https://www.flavorfusioncaterer.com/images/logo.png",
       "image": "https://www.flavorfusioncaterer.com/images/optimized/event-4.webp",
       "telephone": [
@@ -1359,7 +1316,30 @@
       ],
       "sameAs": [
         "https://www.instagram.com/flavorfusioncatering"
-      ]
+      ],
+      "slogan": "A Suresh Caterers Enterprise",
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Catering experiences",
+        "itemListElement": [
+          {
+            "@type": "OfferCatalog",
+            "name": "Pure Vegetarian Catering"
+          },
+          {
+            "@type": "OfferCatalog",
+            "name": "Wedding Catering"
+          },
+          {
+            "@type": "OfferCatalog",
+            "name": "Corporate Catering"
+          },
+          {
+            "@type": "OfferCatalog",
+            "name": "Traditional Banana-Leaf Menus"
+          }
+        ]
+      }
     },
     {
       "@type": "WebSite",
@@ -1524,7 +1504,7 @@ Executed Perfectly.</h2>
       </div>
       <div class="svc-num" style="text-align: center">03 · At-home</div>
       <h3 class="svc-title" style="text-align: center">House Party Catering</h3>
-      <p class="svc-desc" style="text-align: center">Elegant buffet setups at your home or society. 20–200 guests, quick setup, hassle-free service from ₹800/guest.</p>
+      <p class="svc-desc" style="text-align: center">Elegant buffet setups at your home or society. 20–200 guests, quick setup, hassle-free service.</p>
       <a href="#house-party" class="svc-link" style="width: 317px; justify-content: center; text-align: center; font-weight: 500">
         View Packages
         <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
@@ -1534,343 +1514,759 @@ Executed Perfectly.</h2>
 </section>
 
 <!-- PACKAGES (DARK) -->
-<section class="pkg-section" id="menu">
+<section class="pkg-section" id="menu" aria-labelledby="packages-title">
   <div class="pkg-inner">
     <div class="pkg-head">
-      <span class="sec-mark pkg-mark center">No. 04 · Two ways to book</span>
-      <h2 class="sec-title">Accessible Excellence.
-Curated Experiences.</h2>
+      <p class="menu-eyebrow">Menus for your occasion</p>
+      <h2 class="sec-title" id="packages-title">A table for every celebration.</h2>
+      <p class="menu-intro">Choose the feeling. We’ll shape the menu around your occasion and your guests.</p>
     </div>
-
     <div class="pkg-grid">
-      <div class="pkg-card">
-        <div class="pkg-label" style="text-align: center; font-weight: 700">Accessible Excellence</div>
-        <h3 class="pkg-title" style="font-size: 40px; text-align: center">Affordable Catering Packages</h3>
-        <div class="pkg-price">₹600 – ₹1,300 <span>per guest onwards</span></div>
-        <p class="pkg-desc">Quality catering for intimate gatherings, corporate lunches, and social functions without compromising on taste or presentation.</p>
-        <ul class="pkg-features">
-          <li>Standard to Diamond Tier Options</li>
-          <li>Regional Cuisine Specialties</li>
-          <li>Professional Service Staff</li>
-          <li>Standard Setup &amp; Co-ordination</li>
-        </ul>
-        <a href="#menu" class="btn btn-outline" style="height: 42px; text-align: center; justify-content: center">View Catering Packages</a>
+      <article class="pkg-card tasting-card ">
+        <p class="pkg-label">Classic</p>
+        <h3 class="pkg-title">Classic hospitality</h3>
+        <p class="tasting-note">A thoughtful table for everyday occasions.</p>
+        <div class="menu-meta">
+          <span class="menu-pill">
+            <span>Ideal for</span>Intimate gatherings · Corporate lunches</span>
+          <span class="menu-pill">
+            <span>Service</span>Buffet</span>
+          <span class="menu-pill">
+            <span>Feel</span>Classic</span>
+        </div>
+        <p class="pkg-desc">Regional favourites, a considered menu and a welcoming service team.</p>
+        <div class="course-flow">
+          <section class="course-group">
+            <h4>Welcome &amp; Starters</h4>
+            <ul class="course-list">
+              <li>Seasonal starters to welcome your guests</li>
+            </ul>
+          </section>
+          <section class="course-group">
+            <h4>The Main Spread</h4>
+            <ul class="course-list">
+              <li class="signature-dish">
+                <span class="sr-only">Signature: </span>
+                <strong>Regional cuisine favourites</strong>
+              </li>
+            </ul>
+          </section>
+          <section class="course-group">
+            <h4>Rice, Breads &amp; Accompaniments</h4>
+            <ul class="course-list">
+              <li>Rice, dal and breads, curated to your occasion</li>
+            </ul>
+          </section>
+          <section class="course-group">
+            <h4>A Sweet Finish</h4>
+            <ul class="course-list">
+              <li class="signature-dish">
+                <span class="sr-only">Signature: </span>
+                <strong>A dessert to bring the meal together</strong>
+              </li>
+            </ul>
+          </section>
+        </div>
+        <a href="https://wa.me/919819576256?text=Hi%20Flavor%20Fusion%2C%20I%20would%20like%20a%20quote%20for%20Classic%20hospitality.%0AOccasion%3A%20%0ADate%3A%20%0AVenue%3A%20%0AGuest%20count%3A%20%0ADietary%20preferences%3A%20" class="btn btn-outline menu-quote" target="_blank" rel="noopener noreferrer">Request classic catering quote <span aria-hidden="true">→</span>
+        </a>
+      </article>
+      <article class="pkg-card tasting-card featured">
+        <p class="pkg-label">Signature</p>
+        <h3 class="pkg-title">Signature celebrations</h3>
+        <p class="tasting-note">A complete celebration, composed around you.</p>
+        <div class="menu-meta">
+          <span class="menu-pill">
+            <span>Ideal for</span>Weddings · Milestone events</span>
+          <span class="menu-pill">
+            <span>Service</span>Live counters · Full service</span>
+          <span class="menu-pill">
+            <span>Feel</span>Signature</span>
+        </div>
+        <p class="pkg-desc">Personal menu curation with venue coordination, décor integration and a dedicated event team.</p>
+        <div class="course-flow">
+          <section class="course-group">
+            <h4>Welcome &amp; Starters</h4>
+            <ul class="course-list">
+              <li class="signature-dish">
+                <span class="sr-only">Signature: </span>
+                <strong>Interactive live counters</strong>
+              </li>
+            </ul>
+          </section>
+          <section class="course-group">
+            <h4>The Main Spread</h4>
+            <ul class="course-list">
+              <li>Regional and fusion selections, curated with you</li>
+            </ul>
+          </section>
+          <section class="course-group">
+            <h4>Rice, Breads &amp; Accompaniments</h4>
+            <ul class="course-list">
+              <li>A coordinated dining journey for your celebration</li>
+            </ul>
+          </section>
+          <section class="course-group">
+            <h4>A Sweet Finish</h4>
+            <ul class="course-list">
+              <li class="signature-dish">
+                <span class="sr-only">Signature: </span>
+                <strong>A curated dessert experience</strong>
+              </li>
+            </ul>
+          </section>
+        </div>
+        <a href="https://wa.me/919819576256?text=Hi%20Flavor%20Fusion%2C%20I%20would%20like%20a%20quote%20for%20Signature%20celebrations.%0AOccasion%3A%20%0ADate%3A%20%0AVenue%3A%20%0AGuest%20count%3A%20%0ADietary%20preferences%3A%20" class="btn btn-gold menu-quote" target="_blank" rel="noopener noreferrer">Request signature catering quote <span aria-hidden="true">→</span>
+        </a>
+      </article>
+    </div>
+  </div>
+</section>
+<!-- HOUSE PARTY -->
+<section class="section alt" id="house-party" aria-labelledby="home-menus-title">
+  <div class="section-head">
+    <p class="menu-eyebrow">Gather closer</p>
+    <h2 class="sec-title" id="home-menus-title">Good company.<br>A generous table.</h2>
+    <p class="sec-lede center">Thoughtfully curated home celebrations for 20–200 guests, with setup and service taken care of.</p>
+  </div>
+  <div class="hp-grid">
+    <article class="hp-card tasting-card ">
+      <p class="hp-tier">Classic</p>
+      <h3 class="tasting-title">The Classic Table</h3>
+      <p class="tasting-note">A familiar spread, beautifully served.</p>
+      <div class="menu-meta">
+        <span class="menu-pill">
+          <span>Ideal for</span>Home celebrations · 20–200 guests</span>
+        <span class="menu-pill">
+          <span>Service</span>Buffet</span>
+        <span class="menu-pill">
+          <span>Feel</span>Classic</span>
       </div>
-
-      <div class="pkg-card featured">
-        <div class="pkg-label" style="text-align: center; font-weight: 700">Curated Experiences</div>
-        <h3 class="pkg-title" style="font-size: 40px; text-align: center">Premium Curated Experiences</h3>
-        <div class="pkg-price">₹1,500 – ₹2,200 <span>per guest onwards</span></div>
-        <p class="pkg-desc">Comprehensive experiences for weddings, milestone events, and luxury corporate gatherings. Full-service execution included.</p>
-        <ul class="pkg-features">
-          <li>Royal Heritage &amp; Imperial Fusion Themes</li>
-          <li>Venue Co-ordination &amp; Decor Integration</li>
-          <li>Dedicated Event Management Team</li>
-          <li>End-to-end Execution &amp; Supervision</li>
-          <li>Custom Menu Curation</li>
-        </ul>
-        <a href="https://wa.me/919819576256" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="height: 42px; text-align: center; justify-content: center">
-          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-          View on WhatsApp
+      <div class="course-flow">
+        <section class="course-group">
+          <h4>Welcome &amp; Starters</h4>
+          <ul class="course-list">
+            <li>Vegetarian starters and a fresh salad selection</li>
+          </ul>
+        </section>
+        <section class="course-group">
+          <h4>The Main Spread</h4>
+          <ul class="course-list">
+            <li>Seasonal vegetable gravies</li>
+          </ul>
+        </section>
+        <section class="course-group">
+          <h4>Rice, Breads &amp; Accompaniments</h4>
+          <ul class="course-list">
+            <li class="signature-dish">
+              <span class="sr-only">Signature: </span>
+              <strong>Rice and dal</strong>
+            </li>
+            <li>Roti or naan</li>
+          </ul>
+        </section>
+        <section class="course-group">
+          <h4>A Sweet Finish</h4>
+          <ul class="course-list">
+            <li class="signature-dish">
+              <span class="sr-only">Signature: </span>
+              <strong>A comforting dessert</strong>
+            </li>
+          </ul>
+        </section>
+      </div>
+      <a href="https://wa.me/919819576256?text=Hi%20Flavor%20Fusion%2C%20I%20would%20like%20a%20quote%20for%20The%20Classic%20Table.%0AOccasion%3A%20%0ADate%3A%20%0AVenue%3A%20%0AGuest%20count%3A%20%0ADietary%20preferences%3A%20" class="btn btn-outline menu-quote" target="_blank" rel="noopener noreferrer">Request classic menu quote <span aria-hidden="true">→</span>
+      </a>
+    </article>
+    <article class="hp-card tasting-card featured">
+      <p class="hp-tier">Signature</p>
+      <h3 class="tasting-title">The Signature Table</h3>
+      <p class="tasting-note">A little theatre, a little more indulgence.</p>
+      <div class="menu-meta">
+        <span class="menu-pill">
+          <span>Ideal for</span>Home celebrations · 20–200 guests</span>
+        <span class="menu-pill">
+          <span>Service</span>Buffet · Live counter</span>
+        <span class="menu-pill">
+          <span>Feel</span>Signature</span>
+      </div>
+      <div class="course-flow">
+        <section class="course-group">
+          <h4>Welcome &amp; Starters</h4>
+          <ul class="course-list">
+            <li class="signature-dish">
+              <span class="sr-only">Signature: </span>
+              <strong>Starters and an interactive live counter</strong>
+            </li>
+            <li>A generous salad selection</li>
+          </ul>
+        </section>
+        <section class="course-group">
+          <h4>The Main Spread</h4>
+          <ul class="course-list">
+            <li>A selection of main-course gravies</li>
+          </ul>
+        </section>
+        <section class="course-group">
+          <h4>Rice, Breads &amp; Accompaniments</h4>
+          <ul class="course-list">
+            <li class="signature-dish">
+              <span class="sr-only">Signature: </span>
+              <strong>Biryani or pulao, rice and dal</strong>
+            </li>
+            <li>A variety of breads</li>
+          </ul>
+        </section>
+        <section class="course-group">
+          <h4>A Sweet Finish</h4>
+          <ul class="course-list">
+            <li>A dessert selection</li>
+          </ul>
+        </section>
+      </div>
+      <a href="https://wa.me/919819576256?text=Hi%20Flavor%20Fusion%2C%20I%20would%20like%20a%20quote%20for%20The%20Signature%20Table.%0AOccasion%3A%20%0ADate%3A%20%0AVenue%3A%20%0AGuest%20count%3A%20%0ADietary%20preferences%3A%20" class="btn btn-gold menu-quote" target="_blank" rel="noopener noreferrer">Request signature menu quote <span aria-hidden="true">→</span>
+      </a>
+    </article>
+    <article class="hp-card tasting-card ">
+      <p class="hp-tier">Royal</p>
+      <h3 class="tasting-title">The Royal Table</h3>
+      <p class="tasting-note">For milestones that deserve something special.</p>
+      <div class="menu-meta">
+        <span class="menu-pill">
+          <span>Ideal for</span>Home celebrations · 20–200 guests</span>
+        <span class="menu-pill">
+          <span>Service</span>Buffet · Live counters</span>
+        <span class="menu-pill">
+          <span>Feel</span>Royal</span>
+      </div>
+      <div class="course-flow">
+        <section class="course-group">
+          <h4>Welcome &amp; Starters</h4>
+          <ul class="course-list">
+            <li class="signature-dish">
+              <span class="sr-only">Signature: </span>
+              <strong>Premium starters, salads and a chaat bar</strong>
+            </li>
+          </ul>
+        </section>
+        <section class="course-group">
+          <h4>The Main Spread</h4>
+          <ul class="course-list">
+            <li>A generous selection of main-course gravies</li>
+          </ul>
+        </section>
+        <section class="course-group">
+          <h4>Rice, Breads &amp; Accompaniments</h4>
+          <ul class="course-list">
+            <li class="signature-dish">
+              <span class="sr-only">Signature: </span>
+              <strong>Biryani, rice and dals</strong>
+            </li>
+            <li>A variety of breads</li>
+          </ul>
+        </section>
+        <section class="course-group">
+          <h4>A Sweet Finish</h4>
+          <ul class="course-list">
+            <li class="signature-dish">
+              <span class="sr-only">Signature: </span>
+              <strong>An extended dessert selection</strong>
+            </li>
+          </ul>
+        </section>
+      </div>
+      <a href="https://wa.me/919819576256?text=Hi%20Flavor%20Fusion%2C%20I%20would%20like%20a%20quote%20for%20The%20Royal%20Table.%0AOccasion%3A%20%0ADate%3A%20%0AVenue%3A%20%0AGuest%20count%3A%20%0ADietary%20preferences%3A%20" class="btn btn-outline menu-quote" target="_blank" rel="noopener noreferrer">Request royal menu quote <span aria-hidden="true">→</span>
+      </a>
+    </article>
+  </div>
+  <p class="home-hospitality">Buffet setup · Service staff · Crockery</p>
+</section>
+<!-- BANANA LEAF MENU -->
+<section class="banana-menu" id="banana-menu" aria-labelledby="traditional-title">
+  <div class="banana-head">
+    <p class="menu-eyebrow">Seven regional traditions</p>
+    <h2 class="sec-title" id="traditional-title">From the first welcome<br>to the last sweet.</h2>
+    <p class="sec-lede center">Discover a familiar tradition or a new favourite, served course by course.</p>
+    <p class="menu-trust">100% Pure Veg · Fresh Banana Leaf Service · Jain &amp; dietary preferences on request</p>
+  </div>
+  <div class="banana-tabs" role="tablist" aria-label="Traditional menus">
+    <button class="banana-tab active" data-menu="udupi-basic" type="button" role="tab" id="tab-udupi-basic" aria-controls="panel-udupi-basic" aria-selected="true" tabindex="0">Udupi Classic</button>
+    <button class="banana-tab " data-menu="udupi-special" type="button" role="tab" id="tab-udupi-special" aria-controls="panel-udupi-special" aria-selected="false" tabindex="-1">Udupi Signature</button>
+    <button class="banana-tab " data-menu="onam" type="button" role="tab" id="tab-onam" aria-controls="panel-onam" aria-selected="false" tabindex="-1">Onam Sadhya</button>
+    <button class="banana-tab " data-menu="tamil" type="button" role="tab" id="tab-tamil" aria-controls="panel-tamil" aria-selected="false" tabindex="-1">Tamil Special</button>
+    <button class="banana-tab " data-menu="hubli" type="button" role="tab" id="tab-hubli" aria-controls="panel-hubli" aria-selected="false" tabindex="-1">Hubli / Dharwad</button>
+    <button class="banana-tab " data-menu="gsb" type="button" role="tab" id="tab-gsb" aria-controls="panel-gsb" aria-selected="false" tabindex="-1">GSB Tradition</button>
+    <button class="banana-tab " data-menu="maharashtrian" type="button" role="tab" id="tab-maharashtrian" aria-controls="panel-maharashtrian" aria-selected="false" tabindex="-1">Maharashtrian</button>
+  </div>
+  <div class="banana-stage">
+    <figure class="banana-image-wrap">
+      <div class="banana-image">
+        <img id="traditional-photo" src="images/optimized/photo-1567337710282-00832b415979.webp" width="800" height="451" loading="lazy" decoding="async" alt="Traditional meal presentation, shown as serving inspiration for Udupi Classic">
+      </div>
+      <figcaption class="traditional-photo-caption" id="traditional-photo-caption">Serving inspiration · Udupi Classic</figcaption>
+    </figure>
+    <div class="banana-content">
+      <div class="banana-panel active" data-menu="udupi-basic" data-photo="images/optimized/photo-1567337710282-00832b415979.webp" data-photo-width="800" data-photo-height="451" data-photo-alt="Traditional meal presentation, shown as serving inspiration for Udupi Classic" data-photo-caption="Serving inspiration · Udupi Classic" role="tabpanel" id="panel-udupi-basic" aria-labelledby="tab-udupi-basic" tabindex="0">
+        <div class="banana-panel-head">
+          <p class="banana-menu-tag">Udupi tradition</p>
+          <h3 class="banana-menu-name">Udupi Classic</h3>
+          <p class="regional-note">A traditional course flow, finished with the flavours of Udupi.</p>
+        </div>
+        <div class="menu-meta">
+          <span class="menu-pill">
+            <span>Ideal for</span>Wedding pangat · Family gatherings</span>
+          <span class="menu-pill">
+            <span>Service</span>Banana leaf</span>
+          <span class="menu-pill">
+            <span>Feel</span>Classic</span>
+        </div>
+        <div class="course-flow">
+          <section class="course-group">
+            <h4>Welcome &amp; Starters</h4>
+            <ul class="course-list">
+              <li>Mocktail, Fruit juice</li>
+            </ul>
+          </section>
+          <section class="course-group">
+            <h4>The Main Spread</h4>
+            <ul class="course-list">
+              <li class="signature-dish">
+                <span class="sr-only">Signature: </span>
+                <strong>Seasonal dry vegetable preparation &amp; Ghasi</strong>
+              </li>
+              <li>Huli (Sambar)</li>
+            </ul>
+          </section>
+          <section class="course-group">
+            <h4>Rice, Breads &amp; Accompaniments</h4>
+            <ul class="course-list">
+              <li>Flavored Rice</li>
+              <li>Plain Rice</li>
+              <li>Tove (Dal), Ghee</li>
+              <li>Saaru (Rasam)</li>
+              <li>Papad</li>
+              <li>Menasinkai (Sweet &amp; Sour)</li>
+              <li>Butter Milk</li>
+              <li>Water Bottles</li>
+            </ul>
+          </section>
+          <section class="course-group">
+            <h4>Traditional Sweets</h4>
+            <ul class="course-list">
+              <li class="signature-dish">
+                <span class="sr-only">Signature: </span>
+                <strong>Payasa (Kadle Bele / Hesaru Bele)</strong>
+              </li>
+              <li class="signature-dish">
+                <span class="sr-only">Signature: </span>
+                <strong>Holige (Purangoli) or Boondi Laddoo</strong>
+              </li>
+            </ul>
+          </section>
+        </div>
+        <a href="https://wa.me/919819576256?text=Hi%20Flavor%20Fusion%2C%20I%20would%20like%20a%20quote%20for%20Udupi%20Classic%20traditional%20menu.%0AOccasion%3A%20%0ADate%3A%20%0AVenue%3A%20%0AGuest%20count%3A%20%0ADietary%20preferences%3A%20" class="btn btn-outline menu-quote" target="_blank" rel="noopener noreferrer">Request quote for Udupi Classic <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <div class="banana-panel " data-menu="udupi-special" data-photo="images/optimized/banana-leaf-1.webp" data-photo-width="602" data-photo-height="401" data-photo-alt="Traditional meal presentation, shown as serving inspiration for Udupi Signature" data-photo-caption="Serving inspiration · Udupi Signature" role="tabpanel" id="panel-udupi-special" aria-labelledby="tab-udupi-special" tabindex="0" hidden>
+        <div class="banana-panel-head">
+          <p class="banana-menu-tag">Udupi tradition</p>
+          <h3 class="banana-menu-name">Udupi Signature</h3>
+          <p class="regional-note">A traditional course flow, finished with the flavours of Udupi.</p>
+        </div>
+        <div class="menu-meta">
+          <span class="menu-pill">
+            <span>Ideal for</span>Weddings · Festive gatherings</span>
+          <span class="menu-pill">
+            <span>Service</span>Banana leaf</span>
+          <span class="menu-pill">
+            <span>Feel</span>Signature</span>
+        </div>
+        <div class="course-flow">
+          <section class="course-group">
+            <h4>Welcome &amp; Starters</h4>
+            <ul class="course-list">
+              <li>Mocktail, Fruit juice</li>
+              <li>Salt, Pickle, Chutney, Kosambari</li>
+              <li>Papad, Khara items</li>
+            </ul>
+          </section>
+          <section class="course-group">
+            <h4>The Main Spread</h4>
+            <ul class="course-list">
+              <li class="signature-dish">
+                <span class="sr-only">Signature: </span>
+                <strong>Seasonal dry vegetable preparation &amp; Ghasi</strong>
+              </li>
+              <li class="signature-dish">
+                <span class="sr-only">Signature: </span>
+                <strong>Tambuli or Udina Hittu</strong>
+              </li>
+              <li>Huli (Sambar)</li>
+            </ul>
+          </section>
+          <section class="course-group">
+            <h4>Rice, Breads &amp; Accompaniments</h4>
+            <ul class="course-list">
+              <li>Flavored Rice</li>
+              <li>Plain Rice</li>
+              <li>Tove (Dal), Ghee</li>
+              <li>Saaru (Rasam)</li>
+              <li>Menasinkai (Sweet &amp; Sour)</li>
+              <li>Butter Milk</li>
+              <li>Pan Supari or Beeda</li>
+              <li>Puri or Chapati (Optional)</li>
+            </ul>
+          </section>
+          <section class="course-group">
+            <h4>Traditional Sweets</h4>
+            <ul class="course-list">
+              <li class="signature-dish">
+                <span class="sr-only">Signature: </span>
+                <strong>Payasa (Kadle Bele / Hesaru Bele)</strong>
+              </li>
+              <li>Curd &amp; Sweet</li>
+            </ul>
+          </section>
+        </div>
+        <a href="https://wa.me/919819576256?text=Hi%20Flavor%20Fusion%2C%20I%20would%20like%20a%20quote%20for%20Udupi%20Signature%20traditional%20menu.%0AOccasion%3A%20%0ADate%3A%20%0AVenue%3A%20%0AGuest%20count%3A%20%0ADietary%20preferences%3A%20" class="btn btn-outline menu-quote" target="_blank" rel="noopener noreferrer">Request quote for Udupi Signature <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <div class="banana-panel " data-menu="onam" data-photo="images/optimized/banana-leaf-1.webp" data-photo-width="602" data-photo-height="401" data-photo-alt="Traditional meal presentation, shown as serving inspiration for Onam Sadhya" data-photo-caption="Serving inspiration · Onam Sadhya" role="tabpanel" id="panel-onam" aria-labelledby="tab-onam" tabindex="0" hidden>
+        <div class="banana-panel-head">
+          <p class="banana-menu-tag">Kerala tradition</p>
+          <h3 class="banana-menu-name">Onam Sadhya</h3>
+          <p class="regional-note">A traditional course flow, finished with the flavours of Kerala.</p>
+        </div>
+        <div class="menu-meta">
+          <span class="menu-pill">
+            <span>Ideal for</span>Onam · Family celebrations</span>
+          <span class="menu-pill">
+            <span>Service</span>Banana leaf</span>
+          <span class="menu-pill">
+            <span>Feel</span>Royal</span>
+        </div>
+        <div class="course-flow">
+          <section class="course-group">
+            <h4>Welcome &amp; Starters</h4>
+            <ul class="course-list">
+              <li>Mocktail, Fruit juice</li>
+              <li>Salt, Pickle</li>
+              <li>Pull Inji</li>
+              <li>Banana Cut Chips, Jaggery Chips</li>
+            </ul>
+          </section>
+          <section class="course-group">
+            <h4>The Main Spread</h4>
+            <ul class="course-list">
+              <li>Thair Pachadi, Sweet Pachadi</li>
+              <li class="signature-dish">
+                <span class="sr-only">Signature: </span>
+                <strong>Kalan, Olan</strong>
+              </li>
+              <li>Thoran</li>
+              <li class="signature-dish">
+                <span class="sr-only">Signature: </span>
+                <strong>Avial</strong>
+              </li>
+              <li>Eriasery or Kootu Curry</li>
+            </ul>
+          </section>
+          <section class="course-group">
+            <h4>Rice, Breads &amp; Accompaniments</h4>
+            <ul class="course-list">
+              <li>Plain Rice</li>
+              <li>Sambhar</li>
+              <li>Paruppu, Ghee</li>
+              <li>Rasam</li>
+              <li>Papadam</li>
+              <li>Butter Milk</li>
+              <li>Water Bottles</li>
+            </ul>
+          </section>
+          <section class="course-group">
+            <h4>Traditional Sweets</h4>
+            <ul class="course-list">
+              <li class="signature-dish">
+                <span class="sr-only">Signature: </span>
+                <strong>Pal Ada Payasam or Ada Pradhaman</strong>
+              </li>
+              <li>Yellow Banana</li>
+            </ul>
+          </section>
+        </div>
+        <a href="https://wa.me/919819576256?text=Hi%20Flavor%20Fusion%2C%20I%20would%20like%20a%20quote%20for%20Onam%20Sadhya%20traditional%20menu.%0AOccasion%3A%20%0ADate%3A%20%0AVenue%3A%20%0AGuest%20count%3A%20%0ADietary%20preferences%3A%20" class="btn btn-outline menu-quote" target="_blank" rel="noopener noreferrer">Request quote for Onam Sadhya <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <div class="banana-panel " data-menu="tamil" data-photo="images/optimized/banana-leaf-2.webp" data-photo-width="1440" data-photo-height="959" data-photo-alt="Traditional meal presentation, shown as serving inspiration for Tamil Special" data-photo-caption="Serving inspiration · Tamil Special" role="tabpanel" id="panel-tamil" aria-labelledby="tab-tamil" tabindex="0" hidden>
+        <div class="banana-panel-head">
+          <p class="banana-menu-tag">Tamil tradition</p>
+          <h3 class="banana-menu-name">Tamil Special</h3>
+          <p class="regional-note">A traditional course flow, finished with the flavours of Tamil Nadu.</p>
+        </div>
+        <div class="menu-meta">
+          <span class="menu-pill">
+            <span>Ideal for</span>Wedding pangat · Festive gatherings</span>
+          <span class="menu-pill">
+            <span>Service</span>Banana leaf</span>
+          <span class="menu-pill">
+            <span>Feel</span>Signature</span>
+        </div>
+        <div class="course-flow">
+          <section class="course-group">
+            <h4>Welcome &amp; Starters</h4>
+            <ul class="course-list">
+              <li>Mocktail, Fruit juice</li>
+              <li>Pickle, Chutney</li>
+              <li>Fried Item</li>
+            </ul>
+          </section>
+          <section class="course-group">
+            <h4>The Main Spread</h4>
+            <ul class="course-list">
+              <li>Sweet Pachadi, Thair Pachadi</li>
+              <li class="signature-dish">
+                <span class="sr-only">Signature: </span>
+                <strong>Aviyal</strong>
+              </li>
+              <li class="signature-dish">
+                <span class="sr-only">Signature: </span>
+                <strong>Vatha Kuzhambu</strong>
+              </li>
+              <li>Mor Kuzhambu</li>
+              <li>Kadamba Sambhar</li>
+            </ul>
+          </section>
+          <section class="course-group">
+            <h4>Rice, Breads &amp; Accompaniments</h4>
+            <ul class="course-list">
+              <li>Rasam</li>
+              <li>Plain Rice, Paruppu, Ghee</li>
+              <li>Appalam</li>
+              <li>Flavored Rice</li>
+              <li>Curd &amp; Butter Milk</li>
+              <li>Mor Milagai (Curd Chilly)</li>
+              <li>Beeda, Water Bottles</li>
+            </ul>
+          </section>
+          <section class="course-group">
+            <h4>Traditional Sweets</h4>
+            <ul class="course-list">
+              <li class="signature-dish">
+                <span class="sr-only">Signature: </span>
+                <strong>Pal Payasam</strong>
+              </li>
+              <li>Sweet Item</li>
+            </ul>
+          </section>
+        </div>
+        <a href="https://wa.me/919819576256?text=Hi%20Flavor%20Fusion%2C%20I%20would%20like%20a%20quote%20for%20Tamil%20Special%20traditional%20menu.%0AOccasion%3A%20%0ADate%3A%20%0AVenue%3A%20%0AGuest%20count%3A%20%0ADietary%20preferences%3A%20" class="btn btn-outline menu-quote" target="_blank" rel="noopener noreferrer">Request quote for Tamil Special <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <div class="banana-panel " data-menu="hubli" data-photo="images/optimized/photo-1546833999-b9f581a1996d.webp" data-photo-width="900" data-photo-height="600" data-photo-alt="Traditional meal presentation, shown as serving inspiration for Hubli / Dharwad" data-photo-caption="Serving inspiration · Hubli / Dharwad" role="tabpanel" id="panel-hubli" aria-labelledby="tab-hubli" tabindex="0" hidden>
+        <div class="banana-panel-head">
+          <p class="banana-menu-tag">North Karnataka</p>
+          <h3 class="banana-menu-name">Hubli / Dharwad</h3>
+          <p class="regional-note">A traditional course flow, finished with the flavours of North Karnataka.</p>
+        </div>
+        <div class="menu-meta">
+          <span class="menu-pill">
+            <span>Ideal for</span>Family gatherings · Wedding pangat</span>
+          <span class="menu-pill">
+            <span>Service</span>Banana leaf</span>
+          <span class="menu-pill">
+            <span>Feel</span>Signature</span>
+        </div>
+        <div class="course-flow">
+          <section class="course-group">
+            <h4>Welcome &amp; Starters</h4>
+            <ul class="course-list">
+              <li>Mocktail, Fruit juice</li>
+              <li>Salt, Pickle, Chutney, Kosambari</li>
+              <li class="signature-dish">
+                <span class="sr-only">Signature: </span>
+                <strong>Mix Bhajiya (Burburi)</strong>
+              </li>
+            </ul>
+          </section>
+          <section class="course-group">
+            <h4>The Main Spread</h4>
+            <ul class="course-list">
+              <li>Kayirsea</li>
+              <li>Raita</li>
+              <li class="signature-dish">
+                <span class="sr-only">Signature: </span>
+                <strong>Mudde Palya</strong>
+              </li>
+              <li>Palya</li>
+              <li>Huli (Sambhar)</li>
+            </ul>
+          </section>
+          <section class="course-group">
+            <h4>Rice, Breads &amp; Accompaniments</h4>
+            <ul class="course-list">
+              <li>Rice, Tove, Ghee</li>
+              <li>Saaru (Rasam)</li>
+              <li>Flavored Rice</li>
+              <li>Papya</li>
+              <li>Butter Milk</li>
+              <li>Ambika Appalam</li>
+              <li>Pan Supari, Water Bottles</li>
+              <li>Puri or Chapati (Optional)</li>
+            </ul>
+          </section>
+          <section class="course-group">
+            <h4>Traditional Sweets</h4>
+            <ul class="course-list">
+              <li class="signature-dish">
+                <span class="sr-only">Signature: </span>
+                <strong>Holige (Purangoli God), Milk, Ghee</strong>
+              </li>
+            </ul>
+          </section>
+        </div>
+        <a href="https://wa.me/919819576256?text=Hi%20Flavor%20Fusion%2C%20I%20would%20like%20a%20quote%20for%20Hubli%20/%20Dharwad%20traditional%20menu.%0AOccasion%3A%20%0ADate%3A%20%0AVenue%3A%20%0AGuest%20count%3A%20%0ADietary%20preferences%3A%20" class="btn btn-outline menu-quote" target="_blank" rel="noopener noreferrer">Request quote for Hubli / Dharwad <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <div class="banana-panel " data-menu="gsb" data-photo="images/optimized/photo-1567337710282-00832b415979.webp" data-photo-width="800" data-photo-height="451" data-photo-alt="Traditional meal presentation, shown as serving inspiration for GSB Tradition" data-photo-caption="Serving inspiration · GSB Tradition" role="tabpanel" id="panel-gsb" aria-labelledby="tab-gsb" tabindex="0" hidden>
+        <div class="banana-panel-head">
+          <p class="banana-menu-tag">Konkani tradition</p>
+          <h3 class="banana-menu-name">GSB Tradition</h3>
+          <p class="regional-note">A traditional course flow, finished with the flavours of the Konkan coast.</p>
+        </div>
+        <div class="menu-meta">
+          <span class="menu-pill">
+            <span>Ideal for</span>Family gatherings · Festive occasions</span>
+          <span class="menu-pill">
+            <span>Service</span>Banana leaf</span>
+          <span class="menu-pill">
+            <span>Feel</span>Classic</span>
+        </div>
+        <div class="course-flow">
+          <section class="course-group">
+            <h4>Welcome &amp; Starters</h4>
+            <ul class="course-list">
+              <li>Mocktail, Fruit juice</li>
+              <li>Salt, Pickle</li>
+              <li>Mix Bhajiya / Fodi</li>
+            </ul>
+          </section>
+          <section class="course-group">
+            <h4>The Main Spread</h4>
+            <ul class="course-list">
+              <li class="signature-dish">
+                <span class="sr-only">Signature: </span>
+                <strong>Upkari</strong>
+              </li>
+              <li class="signature-dish">
+                <span class="sr-only">Signature: </span>
+                <strong>Ghasi · coastal coconut &amp; roasted spice curry</strong>
+              </li>
+              <li>Fruit Sasam</li>
+            </ul>
+          </section>
+          <section class="course-group">
+            <h4>Rice, Breads &amp; Accompaniments</h4>
+            <ul class="course-list">
+              <li>Puri</li>
+              <li>Rice</li>
+              <li>Dali Toy, Ghee</li>
+              <li>Saaru (Rasam)</li>
+              <li class="signature-dish">
+                <span class="sr-only">Signature: </span>
+                <strong>Khotto (Pandi)</strong>
+              </li>
+              <li>Butter Milk</li>
+              <li>Beeda or Mukhwas</li>
+              <li>Water Bottles</li>
+            </ul>
+          </section>
+          <section class="course-group">
+            <h4>Traditional Sweets</h4>
+            <ul class="course-list">
+              <li>Optional: A traditional sweet, Boondi Laddoo, Mixture Packet, Kaju Kadi</li>
+            </ul>
+          </section>
+        </div>
+        <a href="https://wa.me/919819576256?text=Hi%20Flavor%20Fusion%2C%20I%20would%20like%20a%20quote%20for%20GSB%20Tradition%20traditional%20menu.%0AOccasion%3A%20%0ADate%3A%20%0AVenue%3A%20%0AGuest%20count%3A%20%0ADietary%20preferences%3A%20" class="btn btn-outline menu-quote" target="_blank" rel="noopener noreferrer">Request quote for GSB Tradition <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <div class="banana-panel " data-menu="maharashtrian" data-photo="images/optimized/photo-1546833999-b9f581a1996d.webp" data-photo-width="900" data-photo-height="600" data-photo-alt="Traditional meal presentation, shown as serving inspiration for Maharashtrian" data-photo-caption="Serving inspiration · Maharashtrian" role="tabpanel" id="panel-maharashtrian" aria-labelledby="tab-maharashtrian" tabindex="0" hidden>
+        <div class="banana-panel-head">
+          <p class="banana-menu-tag">Maharashtra tradition</p>
+          <h3 class="banana-menu-name">Maharashtrian</h3>
+          <p class="regional-note">A traditional course flow, finished with the flavours of Maharashtra.</p>
+        </div>
+        <div class="menu-meta">
+          <span class="menu-pill">
+            <span>Ideal for</span>Wedding pangat · Family gatherings</span>
+          <span class="menu-pill">
+            <span>Service</span>Banana leaf</span>
+          <span class="menu-pill">
+            <span>Feel</span>Royal</span>
+        </div>
+        <div class="course-flow">
+          <section class="course-group">
+            <h4>Welcome &amp; Starters</h4>
+            <ul class="course-list">
+              <li>Mocktail, Fruit juice</li>
+              <li>Salt, Pickle, Chutneys (Sweet, Spicy)</li>
+              <li>Koshimbir, Papad, Kurdya</li>
+              <li>(Mix Bhajya, Vada)</li>
+            </ul>
+          </section>
+          <section class="course-group">
+            <h4>The Main Spread</h4>
+            <ul class="course-list">
+              <li class="signature-dish">
+                <span class="sr-only">Signature: </span>
+                <strong>Usal (Gravy Bhaji)</strong>
+              </li>
+              <li>Dry Veg, Kurma / Mix Bhaji</li>
+            </ul>
+          </section>
+          <section class="course-group">
+            <h4>Rice, Breads &amp; Accompaniments</h4>
+            <ul class="course-list">
+              <li>(Puri, Phulka, Bhakri, Vada)</li>
+              <li>Sadha Bhaat</li>
+              <li>Varan, Top or Amti</li>
+              <li class="signature-dish">
+                <span class="sr-only">Signature: </span>
+                <strong>Masale Bhaat / Pulav</strong>
+              </li>
+              <li>Tomato Saar / Kadhi</li>
+              <li>Chass or Mathha or Solkadhi</li>
+              <li>Water Bottles</li>
+            </ul>
+          </section>
+          <section class="course-group">
+            <h4>Traditional Sweets</h4>
+            <ul class="course-list">
+              <li class="signature-dish">
+                <span class="sr-only">Signature: </span>
+                <strong>Sweet (Basic, Milk)</strong>
+              </li>
+            </ul>
+          </section>
+        </div>
+        <a href="https://wa.me/919819576256?text=Hi%20Flavor%20Fusion%2C%20I%20would%20like%20a%20quote%20for%20Maharashtrian%20traditional%20menu.%0AOccasion%3A%20%0ADate%3A%20%0AVenue%3A%20%0AGuest%20count%3A%20%0ADietary%20preferences%3A%20" class="btn btn-outline menu-quote" target="_blank" rel="noopener noreferrer">Request quote for Maharashtrian <span aria-hidden="true">→</span>
         </a>
       </div>
     </div>
   </div>
-</section>
-
-<!-- HOUSE PARTY -->
-<section class="section alt" id="house-party">
-  <div class="section-head">
-    <span class="sec-mark center" style="font-weight: 700">No. 05 · Home Celebrations</span>
-    <h2 class="sec-title">Elegant Catering for
-Home Celebrations.</h2>
-    <p class="sec-lede center" style="font-weight: 500">Ideal for 20–200 guests. Quick setup. Hassle-free service.</p>
-  </div>
-
-  <div class="hp-strip">
-    <img src="images/optimized/photo-1505253758473-96b7015fcd40.webp" width="900" height="1307" srcset="images/optimized/photo-1505253758473-96b7015fcd40-480.webp 480w, images/optimized/photo-1505253758473-96b7015fcd40.webp 900w" sizes="(max-width: 600px) 80vw, (max-width: 900px) 80vw, 45vw" decoding="async" alt="Vegetarian home celebration buffet" loading="lazy">
-    <div class="hp-caption" style="text-align: center">Recent home celebration · Mumbai</div>
-  </div>
-
-  <div class="hp-grid">
-    <div class="hp-card">
-      <div class="hp-tier" style="font-size: 13px; text-align: center; font-weight: 700">Silver</div>
-      <div class="hp-price">₹800<span>/guest</span></div>
-      <ul class="hp-list">
-        <li>2–3 Starters (veg &amp; non-veg)</li>
-        <li>Salad setup</li>
-        <li>2–3 Main course gravies</li>
-        <li>Rice + Dal</li>
-        <li>Bread (roti/naan)</li>
-        <li>Dessert</li>
+  <details class="planning-details" id="planning-details">
+    <summary>Planning &amp; Service Details</summary>
+    <div class="planning-body">
+      <p>We’ll confirm the menu, service format and logistics in your personalised quote.</p>
+      <ul>
+        <li>Welcome drinks are served for one hour. Starters, khara items, buffet setup, pangat plate upgrades and other additions may carry separate charges.</li>
+        <li>Transportation and applicable taxes are itemised separately. For groups below 50 guests, a minimum order value applies.</li>
+        <li>Service for up to 10% additional guests is available with additional charges.</li>
+        <li>Thamboolam bags, Seer Bakshanam and Nadaswaram arrangements can be requested separately.</li>
+        <li>Full advance payment is required 30 days before the event; booking details are confirmed with your quote.</li>
       </ul>
-      <a href="https://wa.me/919819576256" target="_blank" rel="noopener noreferrer" class="btn btn-outline hp-btn">Book on WhatsApp</a>
     </div>
-
-    <div class="hp-card featured">
-      <div class="hp-tier" style="font-size: 13px; text-align: center; font-weight: 700">Gold</div>
-      <div class="hp-price">₹900<span>/guest</span></div>
-      <ul class="hp-list" style="border-color: rgb(228, 220, 200)">
-        <li>3 Starters + 1 live counter</li>
-        <li>Elaborate salad setup</li>
-        <li>3 Main course gravies</li>
-        <li>Rice + Dal + Biryani/Pulao</li>
-        <li>Bread varieties</li>
-        <li>2 Desserts</li>
-      </ul>
-      <a href="https://wa.me/919819576256" target="_blank" rel="noopener noreferrer" class="btn btn-gold hp-btn">Book on WhatsApp</a>
-    </div>
-
-    <div class="hp-card">
-      <div class="hp-tier" style="font-size: 13px; text-align: center; font-weight: 700">Diamond</div>
-      <div class="hp-price">₹1,300<span>/guest</span></div>
-      <ul class="hp-list">
-        <li>4–5 Starters + 2 live counters</li>
-        <li>Premium salad &amp; chaat bar</li>
-        <li>4 Main course gravies</li>
-        <li>Rice + 2 Dals + Biryani</li>
-        <li>Multiple bread varieties</li>
-        <li>3 Desserts</li>
-      </ul>
-      <a href="https://wa.me/919819576256" target="_blank" rel="noopener noreferrer" class="btn btn-outline hp-btn">Book on WhatsApp</a>
-    </div>
-  </div>
-
-  <div class="hp-includes">
-    <span style="font-weight: 700">Buffet Setup</span>
-    <span style="font-weight: 700">Service Staff</span>
-    <span style="font-weight: 700">Basic Crockery</span>
-  </div>
-  <p class="hp-note">For groups below 50 guests, minimum order value applies. Prices exclusive of transportation &amp; taxes.</p>
-  <div class="hp-cta">
-    <a href="https://wa.me/919819576256" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-      <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-      Book Home Catering on WhatsApp
-    </a>
-  </div>
+  </details>
 </section>
-
-<!-- BANANA LEAF MENU -->
-<section class="banana-menu" id="banana-menu">
-  <div class="banana-head">
-    <span class="sec-mark center">No. 06 · Sadhya Service</span>
-    <h2 class="sec-title">Authentic Menus,<br>Served on a Banana Leaf.</h2>
-    <p class="sec-lede center" style="font-weight: 500">Seven regional traditions, laid out leaf by leaf — fresh, hot, and served the way they were meant to be.</p>
-  </div>
-
-  <div class="banana-stage">
-    <div class="banana-image-wrap">
-      <div class="banana-image">
-        <img src="images/optimized/banana-leaf-1.webp" width="602" height="401" srcset="images/optimized/banana-leaf-1-480.webp 480w, images/optimized/banana-leaf-1.webp 602w" sizes="(max-width: 600px) 80vw, (max-width: 900px) 80vw, 45vw" loading="lazy" decoding="async" alt="An example of traditional banana-leaf meal presentation">
-        <div class="banana-image-tag">Banana-leaf serving inspiration</div>
-      </div>
-    </div>
-
-    <div class="banana-content">
-      <div class="banana-tabs" role="tablist" aria-label="Traditional menus">
-        <button class="banana-tab active" data-menu="udupi-basic" type="button" role="tab" id="tab-udupi-basic" aria-controls="panel-udupi-basic" aria-selected="true" tabindex="0">UDUPI BASIC</button>
-        <button class="banana-tab" data-menu="udupi-special" type="button" role="tab" id="tab-udupi-special" aria-controls="panel-udupi-special" aria-selected="false" tabindex="-1">UDUPI SPECIAL</button>
-        <button class="banana-tab" data-menu="onam" type="button" role="tab" id="tab-onam" aria-controls="panel-onam" aria-selected="false" tabindex="-1">Onam Sadhya</button>
-        <button class="banana-tab" data-menu="tamil" type="button" role="tab" id="tab-tamil" aria-controls="panel-tamil" aria-selected="false" tabindex="-1">TAMIL SPECIAL</button>
-        <button class="banana-tab" data-menu="hubli" type="button" role="tab" id="tab-hubli" aria-controls="panel-hubli" aria-selected="false" tabindex="-1">Hubli / Dharwad</button>
-        <button class="banana-tab" data-menu="gsb" type="button" role="tab" id="tab-gsb" aria-controls="panel-gsb" aria-selected="false" tabindex="-1">GSB</button>
-        <button class="banana-tab" data-menu="maharashtrian" type="button" role="tab" id="tab-maharashtrian" aria-controls="panel-maharashtrian" aria-selected="false" tabindex="-1">Maharashtrian</button>
-      </div>
-
-      <div class="banana-panel active" data-menu="udupi-basic" role="tabpanel" id="panel-udupi-basic" aria-labelledby="tab-udupi-basic" tabindex="0">
-        <div class="banana-panel-head">
-          <span class="banana-menu-tag" style="font-weight: 500">Menu 01 · Udupi Tradition</span>
-          <h3 class="banana-menu-name">Udupi — Basic Menu</h3>
-        </div>
-        <ul class="banana-items">
-          <li>1 Mocktail, 1 Fruit Juice</li>
-          <li>Payasa (Kadle Bele / Hesaru Bele)</li>
-          <li>1 Dry Veg, 1 Ghasi</li>
-          <li>1 Flavored Rice</li>
-          <li>1 Plain Rice</li>
-          <li>Tove (Dal), Ghee</li>
-          <li>Saaru (Rasam)</li>
-          <li>Huli (Sambar)</li>
-          <li>Papad</li>
-          <li>Menasinkai (Sweet &amp; Sour)</li>
-          <li>Holige (Purangoli) or Boondi Laddoo</li>
-          <li>Butter Milk</li>
-          <li>Water Bottles</li>
-        </ul>
-      </div>
-
-      <div class="banana-panel" data-menu="udupi-special" role="tabpanel" id="panel-udupi-special" aria-labelledby="tab-udupi-special" tabindex="0" hidden>
-        <div class="banana-panel-head">
-          <span class="banana-menu-tag" style="font-weight: 600">Menu 02 · Udupi Tradition</span>
-          <h3 class="banana-menu-name">Udupi — Special Menu</h3>
-        </div>
-        <ul class="banana-items">
-          <li>1 Mocktail, 1 Fruit Juice</li>
-          <li>Payasa (Kadle Bele / Hesaru Bele)</li>
-          <li>Salt, Pickle, Chutney, Kosambari</li>
-          <li>1 Dry Veg, 1 Ghasi</li>
-          <li>1 Flavored Rice</li>
-          <li>1 Plain Rice</li>
-          <li>Tove (Dal), Ghee</li>
-          <li>Tambuli or Udina Hittu</li>
-          <li>Saaru (Rasam)</li>
-          <li>Huli (Sambar)</li>
-          <li>Menasinkai (Sweet &amp; Sour)</li>
-          <li>Papad, 2 Khara Items</li>
-          <li>Curd &amp; Sweet</li>
-          <li>Butter Milk</li>
-          <li>Pan Supari or Beeda</li>
-          <li>Puri or Chapati (Optional)</li>
-        </ul>
-      </div>
-
-      <div class="banana-panel" data-menu="onam" role="tabpanel" id="panel-onam" aria-labelledby="tab-onam" tabindex="0" hidden>
-        <div class="banana-panel-head">
-          <span class="banana-menu-tag" style="font-weight: 600">Menu 03 · Kerala Tradition</span>
-          <h3 class="banana-menu-name">Onam Sadhya</h3>
-        </div>
-        <ul class="banana-items">
-          <li>1 Mocktail, 1 Fruit Juice</li>
-          <li>Salt, Pickle</li>
-          <li>Pull Inji</li>
-          <li>Thair Pachadi, Sweet Pachadi</li>
-          <li>Kalan, Olan</li>
-          <li>Thoran</li>
-          <li>Avial</li>
-          <li>Eriasery or Kootu Curry</li>
-          <li>Banana Cut Chips, Jaggery Chips</li>
-          <li>Plain Rice</li>
-          <li>Sambhar</li>
-          <li>Paruppu, Ghee</li>
-          <li>Rasam</li>
-          <li>Papadam</li>
-          <li>Pal Ada Payasam or Ada Pradhaman</li>
-          <li>Butter Milk</li>
-          <li>Yellow Banana</li>
-          <li>Water Bottles</li>
-        </ul>
-      </div>
-
-      <div class="banana-panel" data-menu="tamil" role="tabpanel" id="panel-tamil" aria-labelledby="tab-tamil" tabindex="0" hidden>
-        <div class="banana-panel-head">
-          <span class="banana-menu-tag" style="font-weight: 600">Menu 04 · Tamil Tradition</span>
-          <h3 class="banana-menu-name">Tamil — Special Menu</h3>
-        </div>
-        <ul class="banana-items">
-          <li>1 Mocktail, 1 Fruit Juice</li>
-          <li>Pickle, Chutney</li>
-          <li>Sweet Pachadi, Thair Pachadi</li>
-          <li>Aviyal</li>
-          <li>Vatha Kuzhambu</li>
-          <li>Mor Kuzhambu</li>
-          <li>Rasam</li>
-          <li>Kadamba Sambhar</li>
-          <li>Plain Rice, Paruppu, Ghee</li>
-          <li>Appalam</li>
-          <li>Pal Payasam</li>
-          <li>1 Sweet Item</li>
-          <li>1 Fried Item</li>
-          <li>1 Flavored Rice</li>
-          <li>Curd &amp; Butter Milk</li>
-          <li>Mor Milagai (Curd Chilly)</li>
-          <li>Beeda, Water Bottles</li>
-        </ul>
-      </div>
-
-      <div class="banana-panel" data-menu="hubli" role="tabpanel" id="panel-hubli" aria-labelledby="tab-hubli" tabindex="0" hidden>
-        <div class="banana-panel-head">
-          <span class="banana-menu-tag" style="font-weight: 600">Menu 05 · North Karnataka</span>
-          <h3 class="banana-menu-name">Hubli / Dharwad Menu</h3>
-        </div>
-        <ul class="banana-items">
-          <li>1 Mocktail, 1 Fruit Juice</li>
-          <li>Salt, Pickle, Chutney, Kosambari</li>
-          <li>Kayirsea</li>
-          <li>Raita</li>
-          <li>Mudde Palya</li>
-          <li>Palya</li>
-          <li>Rice, Tove, Ghee</li>
-          <li>Huli (Sambhar)</li>
-          <li>Saaru (Rasam)</li>
-          <li>1 Flavored Rice</li>
-          <li>Holige (Purangoli God), Milk, Ghee</li>
-          <li>Mix Bhajiya (Burburi)</li>
-          <li>Papya</li>
-          <li>Butter Milk</li>
-          <li>Ambika Appalam</li>
-          <li>Pan Supari, Water Bottles</li>
-          <li>Puri or Chapati (Optional)</li>
-        </ul>
-      </div>
-
-      <div class="banana-panel" data-menu="gsb" role="tabpanel" id="panel-gsb" aria-labelledby="tab-gsb" tabindex="0" hidden>
-        <div class="banana-panel-head">
-          <span class="banana-menu-tag" style="font-weight: 600">Menu 06 · Konkani Tradition</span>
-          <h3 class="banana-menu-name">GSB Menu</h3>
-        </div>
-        <ul class="banana-items">
-          <li>1 Mocktail, 1 Fruit Juice</li>
-          <li>Salt, Pickle</li>
-          <li>1 Upkari</li>
-          <li>1 Ghasi</li>
-          <li>1 Fruit Sasam</li>
-          <li>Puri</li>
-          <li>Rice</li>
-          <li>Dali Toy, Ghee</li>
-          <li>Saaru (Rasam)</li>
-          <li>Khotto (Pandi)</li>
-          <li>Mix Bhajiya / Fodi</li>
-          <li>Butter Milk</li>
-          <li>Beeda or Mukhwas</li>
-          <li>Water Bottles</li>
-          <li>Optional: 1 Basic Sweet, Boondi Laddoo, Mixture Packet, Kaju Kadi</li>
-        </ul>
-      </div>
-
-      <div class="banana-panel" data-menu="maharashtrian" role="tabpanel" id="panel-maharashtrian" aria-labelledby="tab-maharashtrian" tabindex="0" hidden>
-        <div class="banana-panel-head">
-          <span class="banana-menu-tag" style="font-weight: 600">Menu 07 · Maharashtra</span>
-          <h3 class="banana-menu-name">Maharashtrian Menu</h3>
-        </div>
-        <ul class="banana-items">
-          <li>1 Mocktail, 1 Fruit Juice</li>
-          <li>Salt, Pickle, 2 Chutney (Sweet, Spicy)</li>
-          <li>Koshimbir, Papad, Kurdya</li>
-          <li>Any 1 (Mix Bhajya, Vada)</li>
-          <li>Any 2 (Puri, Phulka, Bhakri, Vada)</li>
-          <li>1 Usal (Gravy Bhaji)</li>
-          <li>1 Dry Veg, 1 Kurma / Mix Bhaji</li>
-          <li>Sadha Bhaat</li>
-          <li>Varan, Top or Amti</li>
-          <li>Masale Bhaat / Pulav</li>
-          <li>Tomato Saar / Kadhi</li>
-          <li>2 Sweet (Basic, Milk)</li>
-          <li>Chass or Mathha or Solkadhi</li>
-          <li>Water Bottles</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-
-  <div class="banana-notes">
-    <h4 class="banana-notes-title">Service Notes</h4>
-    <ul class="banana-notes-grid">
-      <li>Welcome drinks served for 1 hour only<br><br></li>
-      <li>Starters at additional rates</li>
-      <li>Buffet-setup service charged extra</li>
-      <li>Service guaranteed for up to 10% additional guests (with charges)</li>
-      <li>GST charged extra at 5% on food</li>
-      <li>Khara items provided at added rate</li>
-      <li>Thamboolam bags &amp; Seer Bakshanam available</li>
-      <li>Nadaswaram set available at added cost</li>
-      <li>All payments 100% in advance, 30 days before event</li>
-      <li>All rates are on per-person basis</li>
-      <li>Silver / golden plate service is charged extra</li>
-    </ul>
-  </div>
-</section>
-
-
 
 <!-- VENUES -->
 <section class="section" id="venues">
@@ -1953,19 +2349,11 @@ Home Celebrations.</h2>
       <img src="images/optimized/photo-1601050690597-df0568f70950.webp" width="1200" height="800" srcset="images/optimized/photo-1601050690597-df0568f70950-480.webp 480w, images/optimized/photo-1601050690597-df0568f70950.webp 1200w" sizes="(max-width: 600px) 80vw, (max-width: 900px) 80vw, 45vw" decoding="async" alt="Golden samosas served with chutneys" loading="lazy">
       <div class="g-caption">Samosas and chutneys</div>
     </div>
-    <div class="gm-item gm-3x2">
-      <img src="images/optimized/photo-1574484284002-952d92456975.webp" width="1200" height="1800" srcset="images/optimized/photo-1574484284002-952d92456975-480.webp 480w, images/optimized/photo-1574484284002-952d92456975.webp 1200w" sizes="(max-width: 600px) 80vw, (max-width: 900px) 80vw, 45vw" decoding="async" alt="A bowl of curry with herbs and spices" loading="lazy">
-      <div class="g-caption">Curry selection</div>
-    </div>
-    <div class="gm-item gm-2x2">
+<div class="gm-item gm-2x2">
       <img style="object-position: 65% 35%" src="images/optimized/event-6.webp" width="680" height="811" srcset="images/optimized/event-6-480.webp 480w, images/optimized/event-6.webp 680w" sizes="(max-width: 600px) 80vw, (max-width: 900px) 80vw, 45vw" decoding="async" alt="Dessert tower and a chef arranging a buffet" loading="lazy">
       <div class="g-caption">Reception dessert display</div>
     </div>
-    <div class="gm-item gm-2x2">
-      <img src="images/optimized/photo-1505253758473-96b7015fcd40.webp" width="900" height="1307" srcset="images/optimized/photo-1505253758473-96b7015fcd40-480.webp 480w, images/optimized/photo-1505253758473-96b7015fcd40.webp 900w" sizes="(max-width: 600px) 80vw, (max-width: 900px) 80vw, 45vw" decoding="async" alt="A curry served with rice and flatbread" loading="lazy">
-      <div class="g-caption">Curry, rice and flatbread</div>
-    </div>
-    <div class="gm-item gm-2x2">
+<div class="gm-item gm-2x2">
       <img style="object-position: 50% 60%" src="images/optimized/event-3.webp" width="802" height="784" srcset="images/optimized/event-3-480.webp 480w, images/optimized/event-3.webp 802w" sizes="(max-width: 600px) 80vw, (max-width: 900px) 80vw, 45vw" decoding="async" alt="Chef presenting individual appetizer glasses" loading="lazy">
       <div class="g-caption">Welcome appetizers</div>
     </div>
@@ -1978,8 +2366,8 @@ Home Celebrations.</h2>
       <div class="g-caption">Traditional banana-leaf meal</div>
     </div>
     <div class="gm-item gm-2x1">
-      <img src="images/optimized/photo-1544025162-d76694265947.webp" width="800" height="534" srcset="images/optimized/photo-1544025162-d76694265947-480.webp 480w, images/optimized/photo-1544025162-d76694265947.webp 800w" sizes="(max-width: 600px) 80vw, (max-width: 900px) 80vw, 45vw" decoding="async" alt="A plated main course with sides" loading="lazy">
-      <div class="g-caption">Plated main course</div>
+      <img src="images/optimized/berry-desserts.webp" width="800" height="1200" decoding="async" loading="lazy" alt="Individual berry desserts in glass cups">
+      <div class="g-caption">Berry desserts</div>
     </div>
   </div>
   <div class="gallery-cta">
@@ -1997,7 +2385,7 @@ Home Celebrations.</h2>
       <div class="section-head">
         <span class="sec-mark center" style="font-weight: 700">What Clients Say</span>
         <h2 class="sec-title">Trusted by Families
-&amp; Corporate Clients.</h2>
+&amp; Corporate Clientele.</h2>
         <p class="sec-lede center" style="font-weight: 500">Real feedback from celebrations we've had the privilege of serving.</p>
       </div>
 
