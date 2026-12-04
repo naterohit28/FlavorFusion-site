@@ -1,9 +1,178 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    },
+    {
+      "source": "/images/optimized/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ],
   "redirects": [
     {
       "source": "/index.html",
       "destination": "/",
-      "permanent": true
+      "statusCode": 301
+    },
+    {
+      "source": "/about",
+      "destination": "/#about",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/",
+      "destination": "/#about",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/index.html",
+      "destination": "/#about",
+      "statusCode": 301
+    },
+    {
+      "source": "/approach",
+      "destination": "/#approach",
+      "statusCode": 301
+    },
+    {
+      "source": "/approach/",
+      "destination": "/#approach",
+      "statusCode": 301
+    },
+    {
+      "source": "/approach/index.html",
+      "destination": "/#approach",
+      "statusCode": 301
+    },
+    {
+      "source": "/services",
+      "destination": "/#services",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/",
+      "destination": "/#services",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/index.html",
+      "destination": "/#services",
+      "statusCode": 301
+    },
+    {
+      "source": "/menu",
+      "destination": "/#menu",
+      "statusCode": 301
+    },
+    {
+      "source": "/menu/",
+      "destination": "/#menu",
+      "statusCode": 301
+    },
+    {
+      "source": "/menu/index.html",
+      "destination": "/#menu",
+      "statusCode": 301
+    },
+    {
+      "source": "/venues",
+      "destination": "/#venues",
+      "statusCode": 301
+    },
+    {
+      "source": "/venues/",
+      "destination": "/#venues",
+      "statusCode": 301
+    },
+    {
+      "source": "/venues/index.html",
+      "destination": "/#venues",
+      "statusCode": 301
+    },
+    {
+      "source": "/gallery",
+      "destination": "/#gallery",
+      "statusCode": 301
+    },
+    {
+      "source": "/gallery/",
+      "destination": "/#gallery",
+      "statusCode": 301
+    },
+    {
+      "source": "/gallery/index.html",
+      "destination": "/#gallery",
+      "statusCode": 301
+    },
+    {
+      "source": "/testimonials",
+      "destination": "/#testimonials",
+      "statusCode": 301
+    },
+    {
+      "source": "/testimonials/",
+      "destination": "/#testimonials",
+      "statusCode": 301
+    },
+    {
+      "source": "/testimonials/index.html",
+      "destination": "/#testimonials",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact",
+      "destination": "/#contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact/",
+      "destination": "/#contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact/index.html",
+      "destination": "/#contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/wedding-catering-mumbai/index.html",
+      "destination": "/wedding-catering-mumbai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/corporate-event-catering/index.html",
+      "destination": "/corporate-event-catering/",
+      "statusCode": 301
+    },
+    {
+      "source": "/house-party-catering/index.html",
+      "destination": "/house-party-catering/",
+      "statusCode": 301
+    },
+    {
+      "source": "/traditional-banana-leaf-catering/index.html",
+      "destination": "/traditional-banana-leaf-catering/",
+      "statusCode": 301
     }
   ]
 }

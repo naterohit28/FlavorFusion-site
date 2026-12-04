@@ -121,7 +121,7 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const mobileCarousels = window.matchMedia('(max-width: 600px)');
 const carouselNames = ['Catering packages', 'Home catering packages', 'Gallery photos'];
 document.querySelectorAll('.pkg-grid, .hp-grid, .gallery-mosaic').forEach((track, index) => {
-  const cards = [...track.children];
+  const getCards = () => [...track.children].filter(card => !card.hidden);
   const isGallery = track.classList.contains('gallery-mosaic');
   const name = carouselNames[index];
   track.id ||= `carousel-${index}`;
@@ -154,12 +154,15 @@ document.querySelectorAll('.pkg-grid, .hp-grid, .gallery-mosaic').forEach((track
     track.before(controls);
   }
   let current = 0;
-  const offsets = () => {
+  const offsets = cards => {
     const first = cards[0].getBoundingClientRect().left;
     return cards.map(card => card.getBoundingClientRect().left - first);
   };
   const update = () => {
-    const points = offsets();
+    const cards = getCards();
+    if (!cards.length) return;
+    controls.hidden = cards.length === 1;
+    const points = offsets(cards);
     current = points.reduce((closest, point, i) => Math.abs(point - track.scrollLeft) < Math.abs(points[closest] - track.scrollLeft) ? i : closest, 0);
     if (track.scrollLeft > 0 && track.scrollWidth - track.clientWidth - track.scrollLeft < 2) current = cards.length - 1;
     const text = `${current + 1} / ${cards.length}`;
@@ -173,9 +176,11 @@ document.querySelectorAll('.pkg-grid, .hp-grid, .gallery-mosaic').forEach((track
   const move = direction => {
     if (!mobileCarousels.matches) return;
     update();
+    const cards = getCards();
+    if (cards.length < 2) return;
     const target = Math.max(0, Math.min(cards.length - 1, current + direction));
     const animate = isGallery && !reducedMotion.matches;
-    track.scrollTo({ left: offsets()[target], behavior: animate ? 'smooth' : 'instant' });
+    track.scrollTo({ left: offsets(cards)[target], behavior: animate ? 'smooth' : 'instant' });
     if (!animate) update();
   };
   previous.addEventListener('click', () => move(-1));
@@ -186,6 +191,10 @@ document.querySelectorAll('.pkg-grid, .hp-grid, .gallery-mosaic').forEach((track
     move(event.key === 'ArrowRight' ? 1 : -1);
   });
   track.addEventListener('scroll', update, { passive: true });
+  track.addEventListener('gallery-filter', () => {
+    track.scrollTo({ left: 0, behavior: 'instant' });
+    update();
+  });
   const syncLayout = () => {
     track.tabIndex = mobileCarousels.matches ? 0 : -1;
     update();
