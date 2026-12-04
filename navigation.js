@@ -11,6 +11,7 @@ if (toggle && mobileMenu) {
     toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
     mobileMenu.setAttribute('aria-hidden', String(!open));
     mobileMenu.inert = !open;
+    document.querySelectorAll('.skip-link, .header .logo, .header .nav, .header .nav-cta, main, footer, .wa-float').forEach(element => { element.inert = open; });
     if (open) requestAnimationFrame(() => {
       if (isOpen()) mobileMenu.querySelector('a').focus();
     });
@@ -76,4 +77,90 @@ menuTabs.forEach((tab, index) => {
     selectTraditionalMenu(menuTabs[next]);
     menuTabs[next].focus();
   });
+});
+
+// Keep focused anchors clear of the header at every viewport and zoom level.
+const header = document.querySelector('.header');
+if (header && 'ResizeObserver' in window) {
+  new ResizeObserver(() => {
+    document.documentElement.style.setProperty('--header-height', `${header.getBoundingClientRect().height}px`);
+  }).observe(header);
+}
+
+// The footer and contact section already provide WhatsApp links.
+const floatingContact = document.querySelector('.wa-float');
+const contactSection = document.querySelector('#contact');
+if (floatingContact && contactSection && 'IntersectionObserver' in window) {
+  const visibleSections = new Set();
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) visibleSections.add(entry.target);
+      else visibleSections.delete(entry.target);
+    });
+    floatingContact.hidden = visibleSections.size > 0;
+  });
+  observer.observe(contactSection);
+  const footer = document.querySelector('footer');
+  if (footer) observer.observe(footer);
+}
+
+// Swipe remains available; buttons and arrow keys offer alternatives to dragging.
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const carouselNames = ['Catering packages', 'Home catering packages', 'Gallery photos'];
+document.querySelectorAll('.pkg-grid, .hp-grid, .gallery-mosaic').forEach((track, index) => {
+  const cards = [...track.children];
+  const name = carouselNames[index];
+  track.id ||= `carousel-${index}`;
+  track.setAttribute('role', 'region');
+  track.setAttribute('aria-label', name);
+  track.tabIndex = 0;
+  const controls = document.createElement('div');
+  controls.className = 'swipe-hint carousel-controls';
+  const hint = document.createElement('span');
+  hint.textContent = 'Swipe or use the arrows';
+  const actions = document.createElement('div');
+  actions.className = 'carousel-actions';
+  const position = document.createElement('span');
+  position.className = 'carousel-position';
+  position.setAttribute('role', 'status');
+  const previous = document.createElement('button');
+  const next = document.createElement('button');
+  for (const [button, label, icon] of [[previous, 'Previous', '←'], [next, 'Next', '→']]) {
+    button.type = 'button';
+    button.className = 'carousel-button';
+    button.setAttribute('aria-label', `${label} ${name.toLowerCase()}`);
+    button.setAttribute('aria-controls', track.id);
+    button.textContent = icon;
+  }
+  actions.append(previous, position, next);
+  controls.append(hint, actions);
+  track.after(controls);
+  let current = 0;
+  const offsets = () => {
+    const first = cards[0].getBoundingClientRect().left;
+    return cards.map(card => card.getBoundingClientRect().left - first);
+  };
+  const update = () => {
+    const points = offsets();
+    current = points.reduce((closest, point, i) => Math.abs(point - track.scrollLeft) < Math.abs(points[closest] - track.scrollLeft) ? i : closest, 0);
+    if (track.scrollLeft > 0 && track.scrollWidth - track.clientWidth - track.scrollLeft < 2) current = cards.length - 1;
+    const text = `${current + 1} / ${cards.length}`;
+    if (position.textContent !== text) position.textContent = text;
+    previous.disabled = current === 0;
+    next.disabled = current === cards.length - 1;
+  };
+  const move = direction => {
+    const target = Math.max(0, Math.min(cards.length - 1, current + direction));
+    track.scrollTo({ left: offsets()[target], behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+  };
+  previous.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+  track.addEventListener('keydown', event => {
+    if (event.target !== track || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    move(event.key === 'ArrowRight' ? 1 : -1);
+  });
+  track.addEventListener('scroll', update, { passive: true });
+  if ('ResizeObserver' in window) new ResizeObserver(update).observe(track);
+  update();
 });
