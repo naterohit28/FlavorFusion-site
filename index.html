@@ -524,7 +524,7 @@
     border:1px solid rgba(31,29,26,0.18);
     background:var(--cream-50);
     position:relative;
-    transition:all .35s var(--ease);
+    transition:border-color .35s var(--ease), transform .35s var(--ease), box-shadow .35s var(--ease);
     display:grid;
     grid-template-rows: auto auto auto auto 1fr auto;
     row-gap:0;
@@ -617,7 +617,7 @@
     background:var(--white);
     border:1px solid var(--rule);
     padding:32px 26px;
-    transition:all .35s var(--ease);
+    transition:border-color .35s var(--ease), transform .35s var(--ease), box-shadow .35s var(--ease);
     display:flex; flex-direction:column;
   }
   .hp-card:hover{
@@ -1198,8 +1198,8 @@
 
 
   /* ---------- MOBILE MENU ---------- */
-  .mobile-menu{position:fixed;inset:0;z-index:99;background:var(--cream-50);display:flex;flex-direction:column;justify-content:center;padding:120px var(--pad-x) 48px;gap:36px;opacity:0;visibility:hidden;transition:opacity .35s var(--ease),visibility .35s var(--ease)}
-  .mobile-menu.open{opacity:1;visibility:visible}
+  .mobile-menu{position:fixed;inset:0;z-index:99;background:var(--cream-50);display:flex;flex-direction:column;justify-content:center;padding:120px var(--pad-x) 48px;gap:36px;visibility:hidden}
+  .mobile-menu.open{visibility:visible}
   .mobile-menu nav{display:flex;flex-direction:column;gap:4px}
   .mobile-menu nav a{font-family:var(--font-serif);font-size:30px;font-weight:500;color:var(--charcoal);text-decoration:none;padding:10px 0;border-bottom:1px solid var(--rule);letter-spacing:-0.01em}
   .mobile-menu nav a:hover{color:var(--gold-700)}
@@ -1276,8 +1276,8 @@
   }
 
 </style>
-<link rel="stylesheet" href="refinements.css?v=20261204-menu-cards">
-<script src="navigation.js?v=20261204-menu-cards" defer></script>
+<link rel="stylesheet" href="refinements.css?v=20261204-mobile-polish">
+<script src="navigation.js?v=20261204-mobile-polish" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -2330,7 +2330,7 @@ Executed Perfectly.</h2>
       <div class="g-caption">Live cooking station</div>
     </div>
     <div class="gm-item gm-2x2">
-      <img style="object-position: 35% 30%" src="images/optimized/event-5.webp" width="656" height="831" srcset="images/optimized/event-5-480.webp 480w, images/optimized/event-5.webp 656w" sizes="(max-width: 600px) 80vw, (max-width: 900px) 80vw, 45vw" decoding="async" alt="Decorated Chit Chaat food counter" loading="lazy">
+      <img style="object-position: 35% 30%" src="images/optimized/event-5.webp" width="656" height="831" srcset="images/optimized/event-5-480.webp 480w, images/optimized/event-5.webp 656w" sizes="(max-width: 600px) 80vw, (max-width: 900px) 80vw, 45vw" decoding="async" alt="Decorated live chaat counter" loading="lazy">
       <div class="g-caption">Chaat counter</div>
     </div>
 <div class="gm-item gm-2x1">

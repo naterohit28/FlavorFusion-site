@@ -118,14 +118,15 @@ if (floatingContact && contactSection && 'IntersectionObserver' in window) {
 
 // Swipe remains available; buttons and arrow keys offer alternatives to dragging.
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const mobileCarousels = window.matchMedia('(max-width: 600px)');
 const carouselNames = ['Catering packages', 'Home catering packages', 'Gallery photos'];
 document.querySelectorAll('.pkg-grid, .hp-grid, .gallery-mosaic').forEach((track, index) => {
   const cards = [...track.children];
+  const isGallery = track.classList.contains('gallery-mosaic');
   const name = carouselNames[index];
   track.id ||= `carousel-${index}`;
   track.setAttribute('role', 'region');
   track.setAttribute('aria-label', name);
-  track.tabIndex = 0;
   const controls = document.createElement('div');
   controls.className = 'swipe-hint carousel-controls';
   const hint = document.createElement('span');
@@ -146,7 +147,7 @@ document.querySelectorAll('.pkg-grid, .hp-grid, .gallery-mosaic').forEach((track
   }
   actions.append(previous, position, next);
   controls.append(hint, actions);
-  if (track.classList.contains('gallery-mosaic')) {
+  if (isGallery) {
     track.after(controls);
   } else {
     controls.classList.add('menu-carousel-controls');
@@ -163,21 +164,33 @@ document.querySelectorAll('.pkg-grid, .hp-grid, .gallery-mosaic').forEach((track
     if (track.scrollLeft > 0 && track.scrollWidth - track.clientWidth - track.scrollLeft < 2) current = cards.length - 1;
     const text = `${current + 1} / ${cards.length}`;
     if (position.textContent !== text) position.textContent = text;
+    const focusedControl = document.activeElement;
     previous.disabled = current === 0;
     next.disabled = current === cards.length - 1;
+    if (focusedControl === previous && previous.disabled) next.focus({ preventScroll: true });
+    if (focusedControl === next && next.disabled) previous.focus({ preventScroll: true });
   };
   const move = direction => {
+    if (!mobileCarousels.matches) return;
+    update();
     const target = Math.max(0, Math.min(cards.length - 1, current + direction));
-    track.scrollTo({ left: offsets()[target], behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+    const animate = isGallery && !reducedMotion.matches;
+    track.scrollTo({ left: offsets()[target], behavior: animate ? 'smooth' : 'instant' });
+    if (!animate) update();
   };
   previous.addEventListener('click', () => move(-1));
   next.addEventListener('click', () => move(1));
   track.addEventListener('keydown', event => {
-    if (event.target !== track || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    if (!mobileCarousels.matches || event.target !== track || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
     event.preventDefault();
     move(event.key === 'ArrowRight' ? 1 : -1);
   });
   track.addEventListener('scroll', update, { passive: true });
+  const syncLayout = () => {
+    track.tabIndex = mobileCarousels.matches ? 0 : -1;
+    update();
+  };
+  mobileCarousels.addEventListener('change', syncLayout);
   if ('ResizeObserver' in window) new ResizeObserver(update).observe(track);
-  update();
+  syncLayout();
 });
