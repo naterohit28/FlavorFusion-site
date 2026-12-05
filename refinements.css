@@ -93,14 +93,20 @@ html{scroll-padding-top:calc(var(--header-height) + 16px);scroll-padding-bottom:
   }
 }
 
-/* Keep the portrait thali visible while cropping the studio edge. */
-.banana-image-wrap[data-menu="maharashtrian"] {
+/* Match the frame to the regional photo so cover keeps the full serving in view. */
+.banana-image-wrap:is([data-menu="udupi-basic"], [data-menu="udupi-special"], [data-menu="gsb"]) .banana-image {
+  aspect-ratio: 3 / 2;
+  max-height: none;
+}
+.banana-image-wrap:is([data-menu="maharashtrian"], [data-menu="tamil"]) {
   width: 100%;
   max-width: 26rem;
   justify-self: center;
 }
-.banana-image-wrap[data-menu="maharashtrian"] .banana-image {
+.banana-image-wrap:is([data-menu="maharashtrian"], [data-menu="tamil"]) .banana-image {
   aspect-ratio: 4 / 5;
   max-height: none;
 }
-.banana-image-wrap[data-menu="maharashtrian"] .banana-image img { object-fit: cover; }
+.banana-image-wrap:is([data-menu="udupi-basic"], [data-menu="udupi-special"], [data-menu="gsb"], [data-menu="maharashtrian"], [data-menu="tamil"]) .banana-image img {
+  object-fit: cover;
+}
