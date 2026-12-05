@@ -1311,9 +1311,10 @@
 
 </style>
 <link rel="stylesheet" href="refinements.css?v=compact-spacing-1">
-<link rel="stylesheet" href="growth.css?v=compact-spacing-1">
+<link rel="stylesheet" href="growth.css?v=review-publishing-1">
 <script src="/navigation.js?v=clean-links-1" defer></script>
-<script src="growth.js?v=1" defer></script>
+<script src="growth.js?v=review-publishing-1" defer></script>
+<script src="/reviews.js?v=1" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -2570,6 +2571,7 @@ Executed Perfectly.</h2>
         <h2 class="sec-title">Trusted by Families
 &amp; Corporate Clientele.</h2>
         <p class="sec-lede center" style="font-weight: 500">Real feedback from celebrations we've had the privilege of serving.</p>
+        <a href="/review" class="service-detail-link">Leave a review</a>
       </div>
 
       <div class="tm-grid">
@@ -2612,6 +2614,67 @@ Executed Perfectly.</h2>
           </div>
         </article>
       </div>
+
+      <section class="review-panel" id="review" data-section-route aria-labelledby="review-title">
+        <div>
+          <h3 id="review-title">Leave a Review</h3>
+          <p id="review-intro">Tell us about your event. We check reviews before publishing them.</p>
+          <form id="review-form" action="/api/reviews" method="post" aria-labelledby="review-title" aria-describedby="review-intro" hidden>
+            <div class="review-fields">
+              <div>
+                <label for="review-name">Display name</label>
+                <input type="text" id="review-name" name="display-name" autocomplete="nickname" maxlength="60" required>
+              </div>
+              <div>
+                <label for="review-occasion">Occasion</label>
+                <select id="review-occasion" name="occasion" required>
+                  <option value="" selected disabled>Select an occasion</option>
+                  <option>Wedding</option>
+                  <option>Corporate event</option>
+                  <option>House party</option>
+                  <option>Traditional celebration</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+            <fieldset class="review-rating">
+              <legend>Rating</legend>
+              <div class="review-rating-options">
+                <label><input class="sr-only" type="radio" name="rating" value="1" required> <span>1 <span aria-hidden="true">★</span><span class="sr-only">star</span></span></label>
+                <label><input class="sr-only" type="radio" name="rating" value="2" required> <span>2 <span aria-hidden="true">★</span><span class="sr-only">stars</span></span></label>
+                <label><input class="sr-only" type="radio" name="rating" value="3" required> <span>3 <span aria-hidden="true">★</span><span class="sr-only">stars</span></span></label>
+                <label><input class="sr-only" type="radio" name="rating" value="4" required> <span>4 <span aria-hidden="true">★</span><span class="sr-only">stars</span></span></label>
+                <label><input class="sr-only" type="radio" name="rating" value="5" required> <span>5 <span aria-hidden="true">★</span><span class="sr-only">stars</span></span></label>
+              </div>
+            </fieldset>
+            <div class="review-fields">
+              <div class="review-comment">
+                <label for="review-comment">Your review</label>
+                <textarea id="review-comment" name="comment" rows="4" maxlength="500" required></textarea>
+              </div>
+            </div>
+            <label class="review-consent">
+              <input type="checkbox" name="publish" value="yes">
+              <span>Flavor Fusion may publish this review with my display name, occasion, and rating.</span>
+            </label>
+            <div hidden>
+              <label for="review-website">Website</label>
+              <input type="text" id="review-website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+            <button type="submit" class="btn btn-primary review-submit">Submit review</button>
+            <p class="review-status" id="review-status" role="status"></p>
+          </form>
+          <noscript><p>Enable JavaScript to submit a review online.</p></noscript>
+        </div>
+        <figure class="review-qr">
+          <img src="/images/flavor-fusion-review-qr.svg" alt="QR code for flavorfusioncaterer.com/review"
+            width="160" height="160" loading="lazy" decoding="async">
+          <figcaption>
+            <span>Scan to leave a review</span>
+            <a href="/images/flavor-fusion-review-qr.svg" download>Download QR code</a>
+          </figcaption>
+        </figure>
+      </section>
     </div>
   </div>
 </section>

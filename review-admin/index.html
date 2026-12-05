@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Review moderation | Flavor Fusion</title>
+  <link rel="stylesheet" href="/brand.css?v=1">
+  <link rel="stylesheet" href="/service-page.css?v=compact-spacing-1">
+  <link rel="stylesheet" href="/review-admin/admin.css">
+  <script src="/reviews.js?v=1" defer></script>
+</head>
+<body>
+  <header class="service-header">
+    <a href="/" aria-label="Flavor Fusion home"><img src="/images/optimized/brand-wordmark-v1.svg" width="376" height="144" alt="Flavor Fusion"></a>
+    <a href="/testimonials">View testimonials</a>
+  </header>
+  <main class="moderation-page">
+    <h1>Review moderation</h1>
+    <noscript><p>Enable JavaScript to manage reviews.</p></noscript>
+    <form id="moderation-login" aria-label="Moderation sign-in" hidden>
+      <label for="moderation-passcode">Moderation passcode</label>
+      <input id="moderation-passcode" type="password" autocomplete="current-password" required>
+      <button class="service-button" type="submit">Open review queue</button>
+    </form>
+    <p id="moderation-status" role="status"></p>
+    <div id="moderation-queue" hidden>
+      <button type="button" class="service-button" id="moderation-sign-out">Sign out</button>
+      <section aria-labelledby="pending-title">
+        <h2 id="pending-title">Awaiting review</h2>
+        <div id="pending-reviews"></div>
+      </section>
+      <section aria-labelledby="published-title">
+        <h2 id="published-title">Published</h2>
+        <div id="published-reviews"></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

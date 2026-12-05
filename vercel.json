@@ -49,7 +49,7 @@
       "statusCode": 301
     },
     {
-      "source": "/:section(about|approach|services|menu|banana-menu|venues|gallery|testimonials|contact|weddings|corporate|house-party|faq|quick-quote)/",
+      "source": "/:section(about|approach|services|menu|banana-menu|venues|gallery|testimonials|contact|weddings|corporate|house-party|faq|quick-quote|review)/",
       "destination": "/:section",
       "statusCode": 301
     },
@@ -76,7 +76,7 @@
   ],
   "rewrites": [
     {
-      "source": "/:section(about|approach|services|menu|banana-menu|venues|gallery|testimonials|contact|weddings|corporate|house-party|faq|quick-quote)",
+      "source": "/:section(about|approach|services|menu|banana-menu|venues|gallery|testimonials|contact|weddings|corporate|house-party|faq|quick-quote|review)",
       "destination": "/index.html"
     }
   ]
