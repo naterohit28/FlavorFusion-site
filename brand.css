@@ -1,0 +1,23 @@
+/* Typography and defaults shared by the homepage and service pages. */
+:root {
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --text-body: 1rem;
+  --text-card: 0.9375rem;
+  --text-label: 0.6875rem;
+  --text-button: 0.8125rem;
+  --text-heading-card: 1.625rem;
+  --text-heading-feature: 2.25rem;
+}
+
+:where(a, input, select, textarea, button) { color: inherit; }
+:where(input, select, textarea, button) { font-family: inherit; }
+:where(p) { font-size: var(--text-body); }
+
+@media (max-width: 600px) {
+  :root {
+    --text-heading-card: 1.5rem;
+    --text-heading-feature: 1.875rem;
+  }
+}
