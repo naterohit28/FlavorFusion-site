@@ -169,3 +169,7 @@
   .review-panel { grid-template-columns: minmax(0, 1fr); }
   .review-qr { justify-self: center; }
 }
+
+.review-status:not(:empty) { margin-top: 12px; color: var(--charcoal-light); }
+.review-status[data-error] { color: #8a291f; }
+.tm-body.review-text { white-space: pre-wrap; overflow-wrap: anywhere; }

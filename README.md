@@ -1,6 +1,6 @@
 # Flavor Fusion website
 
-Static HTML, inline CSS plus `refinements.css`, and vanilla `navigation.js`. No framework, install or build step is required for deployment.
+Static HTML, inline CSS plus `refinements.css`, and vanilla `navigation.js`. The pages are static. Vercel installs the dependency for the reviews API at deployment.
 
 Preview locally with `python -m http.server 4175`, then open http://localhost:4175. Vercel publishes the configured production branch after the pull request is merged.
 
@@ -24,11 +24,13 @@ The homepage has canonical, robots, Open Graph, Twitter Card, FoodEstablishment,
 
 ## Quote builder and deployment
 
-Service page quote links select an occasion on the home page. The quote form validates an estimated guest count, area and menu preference, then prepares a message on WhatsApp for the visitor to review and send. The site has no form backend. A direct WhatsApp link is available if JavaScript is unavailable.
+Service page quote links select an occasion on the home page. The quote form validates an estimated guest count, area and menu preference, then prepares a message on WhatsApp for the visitor to review and send. The quote form needs no backend. A direct WhatsApp link is available if JavaScript is unavailable.
 
-The customer review link is `https://www.flavorfusioncaterer.com/review`. The matching printable QR is `images/flavor-fusion-review-qr.svg`. Guests send the drafted message to the existing business WhatsApp. Publish a guest's review in the Testimonials section of `index.html` after verifying it and confirming their permission. Share the link or download the QR from the review section for printed cards.
+The customer review link is `https://www.flavorfusioncaterer.com/review`. The matching printable QR is `images/flavor-fusion-review-qr.svg`. Guests submit directly on the site. Open `/review-admin/` with the moderation passcode to publish reviews with permission, remove entries, or read private feedback. Published reviews appear in Testimonials without another deployment. Share the link or download the QR from the review section for printed cards.
 
 `vercel.json` sets security headers, permanent legacy redirects and one-year immutable caching for `images/optimized/`. Give replacement optimized assets new filenames so visitors receive the updated files.
+
+Review submissions use the Vercel Function at `/api/reviews` and private Vercel Blob storage. Connect a private store to the project, and set a secret `REVIEW_ADMIN_TOKEN` of at least 32 characters for each Vercel environment. Use separate passcodes for Preview and Production. The deployed environments use separate storage objects. The static Python preview does not run the reviews API. Use `vercel dev` locally when testing with a configured review store.
 
 ## Verification
 

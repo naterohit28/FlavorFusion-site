@@ -1311,9 +1311,10 @@
 
 </style>
 <link rel="stylesheet" href="refinements.css?v=compact-spacing-1">
-<link rel="stylesheet" href="growth.css?v=review-1">
+<link rel="stylesheet" href="growth.css?v=review-publishing-1">
 <script src="/navigation.js?v=clean-links-1" defer></script>
-<script src="growth.js?v=review-1" defer></script>
+<script src="growth.js?v=review-publishing-1" defer></script>
+<script src="/reviews.js?v=1" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -2617,8 +2618,8 @@ Executed Perfectly.</h2>
       <section class="review-panel" id="review" data-section-route aria-labelledby="review-title">
         <div>
           <h3 id="review-title">Leave a Review</h3>
-          <p id="review-intro">Tell us about your event. WhatsApp opens with your review ready to send.</p>
-          <form id="review-form" action="https://wa.me/919819576256" method="post" aria-labelledby="review-title" aria-describedby="review-intro" hidden>
+          <p id="review-intro">Tell us about your event. We check reviews before publishing them.</p>
+          <form id="review-form" action="/api/reviews" method="post" aria-labelledby="review-title" aria-describedby="review-intro" hidden>
             <div class="review-fields">
               <div>
                 <label for="review-name">Display name</label>
@@ -2656,11 +2657,14 @@ Executed Perfectly.</h2>
               <input type="checkbox" name="publish" value="yes">
               <span>Flavor Fusion may publish this review with my display name, occasion, and rating.</span>
             </label>
-            <button type="submit" class="btn btn-primary review-submit">Continue to WhatsApp</button>
+            <div hidden>
+              <label for="review-website">Website</label>
+              <input type="text" id="review-website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+            <button type="submit" class="btn btn-primary review-submit">Submit review</button>
+            <p class="review-status" id="review-status" role="status"></p>
           </form>
-          <p id="review-fallback">
-            <a href="https://wa.me/919819576256?text=Hi%20Flavor%20Fusion%2C%20I%27d%20like%20to%20leave%20a%20review." class="btn btn-primary">Write a review on WhatsApp</a>
-          </p>
+          <noscript><p>Enable JavaScript to submit a review online.</p></noscript>
         </div>
         <figure class="review-qr">
           <img src="/images/flavor-fusion-review-qr.svg" alt="QR code for flavorfusioncaterer.com/review"

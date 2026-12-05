@@ -1,0 +1,14 @@
+.moderation-page { max-width: 56rem; margin: 0 auto; padding: var(--section-padding) var(--gutter); }
+.moderation-page h1 { font-size: clamp(2rem, 5vw, 3.2rem); overflow-wrap: anywhere; }
+.moderation-page h2 { font-size: var(--text-heading-feature); }
+.moderation-page section { margin-top: 2rem; }
+#moderation-login:not([hidden]) { display: grid; gap: 8px; max-width: 24rem; }
+#moderation-login input { width: 100%; min-height: 44px; padding: 8px; font: inherit; }
+.moderation-page button { justify-self: start; border: 0; cursor: pointer; }
+#moderation-status:not(:empty) { margin: 12px 0; }
+.review-entry { padding: 16px 0; border-top: 1px solid var(--rule); overflow-wrap: anywhere; }
+.review-entry h3 { margin-bottom: 8px; }
+.review-entry p { margin-bottom: 10px; }
+.review-entry .review-text { white-space: pre-wrap; }
+.review-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.review-actions button:last-child { color: var(--ink); background: var(--cream); border: 1px solid var(--rule); }
