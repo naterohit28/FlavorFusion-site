@@ -1046,6 +1046,18 @@
     .venues-grid{ grid-template-columns:repeat(2, 1fr); }
   }
 
+  @media (max-width: 600px){
+    .venue-card{
+      display:grid;
+      grid-template-rows:auto 1fr;
+      aspect-ratio:auto;
+      background:var(--charcoal);
+    }
+    .venue-card img{ display:block; height:auto; aspect-ratio:3/4; }
+    .venue-card::after{ content:none; }
+    .venue-meta{ position:static; padding:12px 8px 14px; }
+  }
+
   /* ---------- TESTIMONIALS ---------- */
   .testimonials{ background:var(--cream-100); }
   .tm-grid{
@@ -2344,7 +2356,9 @@ Executed Perfectly.</h2>
       </div>
     </div>
     <div class="venue-card">
-      <img src="images/optimized/photo-1497366754035-f200968a6e72.webp" width="800" height="534" srcset="images/optimized/photo-1497366754035-f200968a6e72-480.webp 480w, images/optimized/photo-1497366754035-f200968a6e72.webp 800w" sizes="(max-width: 600px) 80vw, (max-width: 900px) 80vw, 45vw" decoding="async" alt="Corporate offices" loading="lazy">
+      <img src="images/optimized/venue-corporate-party.webp" width="800" height="800"
+        srcset="images/optimized/venue-corporate-party-480.webp 480w, images/optimized/venue-corporate-party.webp 800w"
+        sizes="auto, (max-width: 900px) 45vw, 22vw" loading="lazy" decoding="async" alt="Corporate dinner buffet with serving trays beside floor-to-ceiling windows at dusk">
       <div class="venue-meta">
         <div class="venue-tag" style="font-weight: 800; color: #FDFCF8">VENUE TYPE</div>
         <div class="venue-name">Corporate Offices</div>
@@ -2352,7 +2366,9 @@ Executed Perfectly.</h2>
       </div>
     </div>
     <div class="venue-card">
-      <img src="images/optimized/photo-1502672260266-1c1ef2d93688.webp" width="800" height="595" srcset="images/optimized/photo-1502672260266-1c1ef2d93688-480.webp 480w, images/optimized/photo-1502672260266-1c1ef2d93688.webp 800w" sizes="(max-width: 600px) 80vw, (max-width: 900px) 80vw, 45vw" decoding="async" alt="Home celebrations" loading="lazy">
+      <img src="images/optimized/venue-home-party.webp" width="800" height="1065"
+        srcset="images/optimized/venue-home-party-480.webp 480w, images/optimized/venue-home-party.webp 800w"
+        sizes="auto, (max-width: 900px) 45vw, 22vw" loading="lazy" decoding="async" alt="House-party entrance decorated with floral garlands, brass vessels, candles, and pink and white petals">
       <div class="venue-meta">
         <div class="venue-tag" style="font-weight: 800; color: #FDFCF8">VENUE TYPE</div>
         <div class="venue-name">Home Celebrations</div>
