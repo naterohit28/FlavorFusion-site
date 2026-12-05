@@ -444,6 +444,8 @@
     gap:28px;
   }
   .svc-card{
+    display:flex;
+    flex-direction:column;
     background:transparent;
     transition:transform .5s var(--ease);
   }
@@ -476,17 +478,18 @@
   .svc-desc{
     font-size:var(--text-card);
     color:var(--charcoal-light);
-    margin-top:12px;
+    margin-block:12px 18px;
     line-height:1.7;
   }
   .svc-link{
+    align-self:flex-start;
     display:inline-flex; align-items:center; gap:8px;
     font-family:var(--font-mono);
     font-size:11px; letter-spacing:0.2em;
     text-transform:uppercase;
     color:var(--charcoal);
     text-decoration:none;
-    margin-top:18px;
+    margin-block-start:auto;
     padding-bottom:6px;
     border-bottom:1px solid var(--rule);
     transition:all .3s var(--ease);
@@ -1589,7 +1592,7 @@ Executed Perfectly.</h2>
       </div>
       <div class="svc-num" style="text-align: center">03 · At-home</div>
       <h3 class="svc-title" style="text-align: center">House Party Catering</h3>
-      <p class="svc-desc" style="text-align: center">Elegant buffet setups at your home or society. 20–200 guests, quick setup, hassle-free service.</p>
+      <p class="svc-desc" style="text-align: center">Elegant buffet setups at your home or society. 20–200 guests, quick setup, hassle-free service. Choose from three vegetarian menus.</p>
       <a href="/house-party-catering/" class="svc-link">
         Explore house party catering
         <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
