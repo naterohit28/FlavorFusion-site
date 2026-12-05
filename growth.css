@@ -52,3 +52,57 @@
 
 /* Separate the gallery from the adjacent cream sections. */
 #gallery { background: var(--white); }
+
+.event-reels {
+  margin: clamp(40px, 6vw, 72px) auto 0;
+  padding-top: clamp(28px, 4vw, 48px);
+  border-top: 1px solid var(--rule);
+}
+.event-reels > h3 {
+  margin: 0 0 24px;
+  text-align: center;
+  font: 500 var(--text-heading-feature)/1.2 var(--font-serif);
+}
+.reels-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 320px));
+  justify-content: center;
+  gap: clamp(16px, 3vw, 28px);
+}
+.reel-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--cream-100);
+}
+.reel-caption {
+  flex: 1;
+  padding: 18px 20px;
+  border: 1px solid var(--rule);
+  border-bottom: 0;
+}
+.reel-caption h4 {
+  margin: 6px 0 8px;
+  font: 500 1.375rem/1.25 var(--font-serif);
+}
+.reel-caption p {
+  color: var(--charcoal-light);
+  font-size: var(--text-card);
+}
+.reel-caption .reel-brand {
+  color: var(--color-text-accent);
+  font: 500 var(--text-label)/1.6 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.reel-card video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+  background: var(--charcoal);
+}
+@media (max-width: 600px) {
+  .reels-grid { grid-template-columns: minmax(0, 320px); }
+}
