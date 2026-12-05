@@ -1235,7 +1235,7 @@
   .mobile-menu{position:fixed;inset:0;z-index:99;background:var(--cream-50);display:flex;flex-direction:column;justify-content:center;padding:120px var(--pad-x) 48px;gap:36px;visibility:hidden}
   .mobile-menu.open{visibility:visible}
   .mobile-menu nav{display:flex;flex-direction:column;gap:4px}
-  .mobile-menu nav a{font-family:var(--font-serif);font-size:30px;font-weight:500;color:var(--charcoal);text-decoration:none;padding:10px 0;border-bottom:1px solid var(--rule);letter-spacing:-0.01em}
+  .mobile-menu nav a{display:flex;align-items:center;min-height:48px;font:600 clamp(1.25rem, 3vw, 1.5rem)/1.3 var(--font-sans);color:var(--charcoal);text-decoration:none;padding:8px 0;border-bottom:1px solid var(--rule)}
   .mobile-menu nav a:hover{color:var(--gold-700)}
   .mobile-menu .mm-cta{align-self:flex-start;font-family:var(--font-sans);font-size:var(--text-button);font-weight:500;letter-spacing:0.08em;text-transform:uppercase;padding:16px 26px;background:var(--charcoal);color:var(--cream-50);text-decoration:none;border-radius:2px}
   .menu-toggle{background:none;border:0;min-width:44px;min-height:44px;align-items:center;justify-content:center;position:relative;z-index:101}
@@ -1310,7 +1310,7 @@
   }
 
 </style>
-<link rel="stylesheet" href="refinements.css?v=compact-spacing-1">
+<link rel="stylesheet" href="refinements.css?v=nav-type-2">
 <link rel="stylesheet" href="growth.css?v=review-publishing-1">
 <script src="/navigation.js?v=clean-links-1" defer></script>
 <script src="growth.js?v=review-publishing-1" defer></script>
