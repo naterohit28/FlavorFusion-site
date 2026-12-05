@@ -5,16 +5,16 @@
   --surface: #f5f0e6;
   --rule: #d7c9ae;
   --gutter: clamp(20px, 5vw, 72px);
-  font-family: Inter, Arial, sans-serif;
+  font-family: var(--font-sans);
   color: var(--ink);
   background: var(--cream);
 }
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; line-height: 1.65; }
-h1, h2, h3 { font: 500 1.65rem/1.17 'Playfair Display', Georgia, serif; margin: 0 0 16px; }
+h1, h2, h3 { font: 500 var(--text-heading-card)/1.2 var(--font-serif); margin: 0 0 16px; }
 h1 { font-size: clamp(2.35rem, 5vw, 4.8rem); letter-spacing: -.035em; }
 h2 { font-size: clamp(1.9rem, 3vw, 2.75rem); }
-p { font-size: 1rem; color: var(--soft-ink); margin: 0; }
+p { font-size: var(--text-body); color: var(--soft-ink); margin: 0; }
 a { color: inherit; text-underline-offset: 4px; }
 a:focus-visible { outline: 2px solid #755a2f; outline-offset: 4px; }
 .page-skip { position: absolute; transform: translateY(-200%); background: var(--cream); padding: 10px; }
@@ -25,10 +25,10 @@ a:focus-visible { outline: 2px solid #755a2f; outline-offset: 4px; }
 .service-header nav a { display: inline-flex; align-items: center; min-height: 36px; font-size: .9rem; text-decoration: none; }
 .service-header nav a:is([aria-current], :hover) { text-decoration: underline; }
 .service-hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(30px, 6vw, 86px); align-items: center; padding: clamp(32px, 6vw, 88px) var(--gutter); background: var(--surface); }
-.service-hero p { font-size: 1.0625rem; max-width: 47ch; }
+.service-hero p { max-width: 47ch; }
 .service-hero > img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; }
 .service-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 24px; }
-.service-button { display: inline-flex; align-items: center; padding: 10px 20px; min-height: 48px; background: var(--ink); color: var(--cream); text-decoration: none; font-weight: 600; }
+.service-button { display: inline-flex; align-items: center; padding: 10px 20px; min-height: 48px; background: var(--ink); color: var(--cream); text-decoration: none; font-size: var(--text-button); font-weight: 500; }
 .service-button:hover { background: #493a25; }
 .service-article, .service-links, .service-footer { padding: clamp(32px, 6vw, 78px) var(--gutter); }
 .service-article > p { max-width: 65ch; }

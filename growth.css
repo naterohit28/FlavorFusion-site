@@ -6,7 +6,7 @@
   border: 1px solid var(--rule);
   background: var(--cream-50);
 }
-.quote-panel h3 { font: 500 clamp(26px, 3vw, 38px)/1.15 var(--font-serif); }
+.quote-panel h3 { font: 500 var(--text-heading-feature)/1.2 var(--font-serif); }
 .quote-panel p { margin: 10px 0 20px; color: var(--charcoal-light); }
 .quote-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .quote-fields label { display: block; margin-bottom: 6px; font-weight: 600; }
@@ -40,7 +40,7 @@
 .gallery-filter input { accent-color: #a2763a; }
 .gallery-filter label:has(input:focus-visible) { outline: 2px solid #755a2f; outline-offset: 3px; }
 #quote-fallback[hidden], .gallery-mosaic .gm-item[hidden], .carousel-controls[hidden] { display: none; }
-.gallery-count { margin: 10px 0 0; color: var(--charcoal-light); font-size: .875rem; }
+.gallery-count { margin: 10px 0 0; color: var(--charcoal-light); font-size: var(--text-card); }
 .faq-list { max-width: 840px; margin: 0 auto; }
 .faq-list details { border-top: 1px solid #c3b691; }
 .faq-list details:last-child { border-bottom: 1px solid #c3b691; }
@@ -49,3 +49,6 @@
 .area-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; list-style: none; margin: 18px auto; padding: 0; }
 .area-list li { border: 1px solid var(--rule); padding: 4px 12px; }
 @media (max-width: 600px) { .quote-fields { grid-template-columns: 1fr; } }
+
+/* Separate the gallery from the adjacent cream sections. */
+#gallery { background: var(--white); }
