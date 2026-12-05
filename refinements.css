@@ -92,3 +92,15 @@ html{scroll-padding-top:calc(var(--header-height) + 16px);scroll-padding-bottom:
     letter-spacing: 0.035em;
   }
 }
+
+/* Keep the portrait thali visible while cropping the studio edge. */
+.banana-image-wrap[data-menu="maharashtrian"] {
+  width: 100%;
+  max-width: 26rem;
+  justify-self: center;
+}
+.banana-image-wrap[data-menu="maharashtrian"] .banana-image {
+  aspect-ratio: 4 / 5;
+  max-height: none;
+}
+.banana-image-wrap[data-menu="maharashtrian"] .banana-image img { object-fit: cover; }
