@@ -10,7 +10,7 @@ The base design is **Flavor Fusion Refined Standalone Source.html** from the sup
 
 All current HTML pages omit currency values. Package cards show occasion fit, service format, course flow, signature highlights and menu-specific WhatsApp quote links. The seven traditional-menu panels group the supplied dishes into four courses; every source item was assigned once. Raw counts were simplified where useful. The photo, caption and alt text follow the selected regional tab and are explicitly labelled as serving inspiration.
 
-A single culinary trust line accompanies the traditional menus. Operational terms are in a native, initially collapsed **Planning & Service Details** disclosure. The old `/menu/` page forwards to the new price-free showcase. Vercel permanently redirects legacy page URLs to their corresponding homepage sections. The original static files remain in the repository.
+A single culinary trust line accompanies the traditional menus. Operational terms are in a native, initially collapsed **Planning & Service Details** disclosure. Vercel serves homepage sections at paths such as `/menu` and `/approach`. Legacy page URLs redirect to the matching clean path, and the navigation script also accepts old hash links. The original static files remain in the repository and are excluded from Vercel builds. The basic Python preview supports in-page navigation. Use the Vercel preview to test opening or reloading section paths directly.
 
 ## Assets and accessibility
 

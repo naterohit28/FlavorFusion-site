@@ -1,3 +1,9 @@
+function followedLink(event) {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return null;
+  const link = event.target.closest('a[href]');
+  return link && !link.target && !link.hasAttribute('download') ? link : null;
+}
+
 // The mobile overlay supplied in the latest ZIP, with focus and keyboard handling.
 const toggle = document.querySelector('.menu-toggle');
 const mobileMenu = document.querySelector('#mobileMenu');
@@ -19,14 +25,7 @@ if (toggle && mobileMenu) {
   };
   toggle.addEventListener('click', () => setOpen(!isOpen()));
   mobileMenu.addEventListener('click', event => {
-    const link = event.target.closest('a[href^="#"]');
-    if (!link) return;
-    setOpen(false);
-    const target = document.getElementById(link.hash.slice(1));
-    if (target) {
-      target.setAttribute('tabindex', '-1');
-      target.focus({ preventScroll: true });
-    }
+    if (followedLink(event)) setOpen(false);
   });
   document.addEventListener('keydown', event => {
     if (!isOpen()) return;
@@ -93,10 +92,72 @@ menuTabs.forEach((tab, index) => {
 
 // Keep focused anchors clear of the header at every viewport and zoom level.
 const header = document.querySelector('.header');
-if (header && 'ResizeObserver' in window) {
-  new ResizeObserver(() => {
+if (header) {
+  const syncHeaderHeight = () => {
     document.documentElement.style.setProperty('--header-height', `${header.getBoundingClientRect().height}px`);
-  }).observe(header);
+  };
+  syncHeaderHeight();
+  if ('ResizeObserver' in window) new ResizeObserver(syncHeaderHeight).observe(header);
+}
+
+// Clean section paths share the homepage, and legacy shared links still resolve.
+const sectionPaths = new Map([...document.querySelectorAll('[data-section-route]')].map(section => [
+  section.id === 'top' ? '/' : `/${section.id}`, section
+]));
+
+function scrollToSection(section, behavior, moveFocus = false) {
+  if (moveFocus) {
+    section.setAttribute('tabindex', '-1');
+    section.focus({ preventScroll: true });
+  }
+  if (section.id === 'top') window.scrollTo({ top: 0, behavior });
+  else section.scrollIntoView({ block: 'start', behavior });
+}
+
+function sectionAtCurrentUrl() {
+  if (location.hash) {
+    const legacyId = location.hash.slice(1);
+    const path = legacyId === 'top' ? '/' : legacyId === 'social' ? '/house-party' : `/${legacyId}`;
+    const section = sectionPaths.get(path);
+    if (section) history.replaceState(history.state, '', path + location.search);
+    return section;
+  }
+  return sectionPaths.get(location.pathname);
+}
+
+if (sectionPaths.size) {
+  history.scrollRestoration = 'manual';
+
+  document.addEventListener('click', event => {
+    const link = followedLink(event);
+    if (!link || link.origin !== location.origin || link.hash || link.search) return;
+    const section = sectionPaths.get(link.pathname);
+    if (!section) return;
+
+    event.preventDefault();
+    if (link.pathname !== location.pathname || location.search || location.hash) {
+      history.replaceState({ ...history.state, sectionScrollY: window.scrollY }, '');
+      history.pushState(null, '', link.pathname);
+    }
+    scrollToSection(section, 'auto', true);
+  });
+
+  function restoreSection() {
+    const section = sectionAtCurrentUrl();
+    if (!section) return;
+    if (Number.isFinite(history.state?.sectionScrollY)) {
+      window.scrollTo({ top: history.state.sectionScrollY, behavior: 'instant' });
+    } else {
+      scrollToSection(section, 'instant');
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', restoreSection);
+  window.addEventListener('popstate', restoreSection);
+  window.addEventListener('hashchange', () => {
+    const section = sectionAtCurrentUrl();
+    if (section) scrollToSection(section, 'instant');
+  });
 }
 
 // The footer and contact section already provide WhatsApp links.
