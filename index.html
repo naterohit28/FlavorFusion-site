@@ -55,12 +55,11 @@
 
     --ease:cubic-bezier(0.25,0.46,0.45,0.94);
 
-    /* editorial vertical rhythm */
-    --pad-section: 88px;
+    /* Section and content spacing */
+    --pad-section: clamp(36px, 4.5vw, 56px);
+    --section-head-gap: clamp(24px, 3vw, 38px);
+    --section-detail-gap: clamp(20px, 2.5vw, 32px);
     --pad-x: max(24px, 5vw);
-  }
-  @media (max-width: 900px){
-    :root{ --pad-section: 56px; }
   }
 
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -205,6 +204,7 @@
   .sec-mark.center{ justify-content:center; }
 
   .sec-title{
+    overflow-wrap:anywhere;
     font-family:var(--font-serif);
     font-weight:500;
     line-height:1.08;
@@ -226,12 +226,11 @@
   /* ---------- HERO ---------- */
   .hero{
     position:relative;
-    min-height:88vh;
+    min-height:72svh;
     display:grid;
     align-items:center;
     overflow:hidden;
-    padding-top:96px;
-    padding-bottom:64px;
+    padding-block:calc(var(--header-height) + 20px) var(--pad-section);
   }
   .hero-grid{
     max-width:1320px;
@@ -275,14 +274,14 @@
   }
   .hero-cta{
     display:flex; gap:14px; flex-wrap:wrap;
-    margin-top:36px;
+    margin-top:var(--section-detail-gap);
   }
   .hero-urg{
     font-family:var(--font-mono);
     font-size:var(--text-label); letter-spacing:0.2em;
     text-transform:uppercase;
     color:var(--charcoal-muted);
-    margin-top:28px;
+    margin-top:18px;
   }
 
   .hero-visual{
@@ -339,7 +338,7 @@
   }
 
   @media (max-width: 900px){
-    .hero{ min-height:auto; padding-top:140px; }
+    .hero{ min-height:auto; }
     .hero-grid{ grid-template-columns:1fr; gap:48px; }
     .hero-visual{ aspect-ratio: 4/3; }
   }
@@ -399,18 +398,18 @@
   }
   .section.alt{ background:var(--white); }
 
-  .section-head{ max-width:720px; margin:0 auto 56px; text-align:center; }
+  .section-head{ max-width:720px; margin:0 auto var(--section-head-gap); text-align:center; }
 
   /* ---------- BRAND STORY ---------- */
   .story{
     display:grid;
     grid-template-columns: 1fr 1.1fr;
-    gap:88px;
+    gap:clamp(26px, 5vw, 64px);
     align-items:center;
   }
   .story-img{ position:relative; }
   .story-img img{
-    width:100%; aspect-ratio: 4/5; object-fit:cover;
+    display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover;
     border-radius:2px;
   }
   .story-img::before{
@@ -432,9 +431,10 @@
     color:var(--charcoal);
     font-weight:500;
   }
-  .story-cta{ margin-top:36px; }
+  .story-cta{ margin-top:var(--section-detail-gap); }
   @media (max-width: 900px){
-    .story{ grid-template-columns:1fr; gap:48px; }
+    .story{ grid-template-columns:minmax(0, 1fr); gap:var(--section-detail-gap); }
+    .story-img img{ aspect-ratio:5/4; }
   }
 
   /* ---------- SERVICES ---------- */
@@ -494,8 +494,9 @@
   .svc-link:hover{ color:var(--gold-700); border-bottom-color:var(--gold-700); }
   .svc-link svg{ transition:transform .3s var(--ease); }
   .svc-link:hover svg{ transform:translateX(3px); }
-  @media (max-width: 900px){
-    .svc-grid{ grid-template-columns:1fr; gap:40px; }
+  @media (max-width: 700px){
+    .svc-grid{ grid-template-columns:1fr; gap:var(--section-head-gap); }
+    .svc-img{ aspect-ratio:4/3; }
   }
 
   /* ---------- PACKAGES (LIGHT GOLD) ---------- */
@@ -505,7 +506,7 @@
     padding: var(--pad-section) var(--pad-x);
   }
   .pkg-inner{ max-width:1320px; margin:0 auto; }
-  .pkg-head{ max-width:720px; margin:0 auto 56px; text-align:center; }
+  .pkg-head{ max-width:720px; margin:0 auto var(--section-head-gap); text-align:center; }
   .pkg-head .sec-title{ color:var(--charcoal); }
   .pkg-head .sec-lede{ color:var(--charcoal-light); }
   .pkg-mark{
@@ -540,6 +541,7 @@
   }
   .pkg-card.featured .pkg-label{ color:var(--gold-300); }
   .pkg-title{
+    overflow-wrap:anywhere;
     font-family:var(--font-serif);
     font-size:var(--text-heading-feature); font-weight:500;
     color:var(--charcoal);
@@ -700,7 +702,7 @@
     position:relative;
   }
   .banana-head{
-    max-width:880px; margin:0 auto 64px;
+    max-width:880px; margin:0 auto var(--section-head-gap);
     text-align:center; position:relative;
   }
   .banana-head .sec-lede{ margin:20px auto 0; }
@@ -943,7 +945,7 @@
   .g-item:hover .g-caption{ opacity:1; transform:translateY(0); }
   .g-tall{ grid-row:span 2; }
   .g-wide{ grid-column:span 2; }
-  .gallery-cta{ text-align:center; margin-top:56px; }
+  .gallery-cta{ text-align:center; margin-top:var(--section-detail-gap); }
   @media (max-width: 900px){
     .gallery{ grid-template-columns:repeat(2, 1fr); grid-auto-rows:180px; }
     .g-wide{ grid-column:span 2; }
@@ -954,7 +956,7 @@
   .why{ background:var(--cream-100); }
   .why-grid{
     display:grid; grid-template-columns:repeat(3, 1fr);
-    gap:40px; margin-top:56px;
+    gap:var(--section-detail-gap); margin-top:var(--section-head-gap);
   }
   .why-item{
     text-align:center;
@@ -988,9 +990,21 @@
     margin-top:10px;
     line-height:1.65;
   }
-  @media (max-width: 900px){
-    .why-grid{ grid-template-columns:1fr; gap:40px; }
+  @media (max-width: 600px){
+    .why-grid{ grid-template-columns:minmax(0, 1fr); }
+    .why-item{
+      display:grid;
+      grid-template-columns:minmax(72px, auto) minmax(0, 1fr);
+      column-gap:16px;
+      align-items:center;
+      padding:0;
+      text-align:start;
+      overflow-wrap:anywhere;
+    }
     .why-item + .why-item::before{ display:none; }
+    .why-num{ grid-row:span 2; font-size:clamp(2rem, 8vw, 3rem); }
+    .why-lbl{ margin-top:0; }
+    .why-desc{ margin-top:4px; }
   }
 
   /* ---------- VENUES ---------- */
@@ -1014,48 +1028,55 @@
   .venue-card::after{
     content:"";
     position:absolute; inset:0;
-    background:linear-gradient(to top, rgba(31,29,26,0.85) 0%, rgba(31,29,26,0.1) 45%, transparent 70%);
+    background:linear-gradient(to top, rgba(31,29,26,.97), rgba(31,29,26,.79) 43%, transparent 76%);
   }
   .venue-meta{
     position:absolute;
-    left:20px; right:20px; bottom:22px;
+    inset-inline:clamp(8px, 1.25vw, 20px);
+    inset-block-end:18px;
     z-index:2;
+    display:grid;
+    gap:4px;
     color:var(--cream-50);
     text-align:center;
   }
   .venue-tag{
-    font-family:var(--font-mono);
-    font-size:var(--text-label); letter-spacing:0.22em;
+    color:var(--cream-50);
+    font:700 var(--text-label)/1.5 var(--font-mono);
+    letter-spacing:.18em;
     text-transform:uppercase;
-    color:var(--gold-300);
   }
   .venue-name{
-    font-family:var(--font-serif);
-    font-size:1.25rem;
-    font-weight:500;
-    margin-top:8px;
-    letter-spacing:-0.01em;
-    line-height:1.2;
+    display:grid;
+    place-content:center;
+    font:500 clamp(1.0625rem, 1.55vw, 1.25rem)/1.2 var(--font-serif);
+    letter-spacing:-.01em;
   }
   .venue-sub{
-    font-size:0.85rem;
+    font-size:.85rem;
+    line-height:1.45;
     color:var(--cream-300);
-    margin-top:4px;
   }
+  .venue-meta{ overflow-wrap:anywhere; }
+  .venue-sub span{ display:block; }
   @media (max-width: 900px){
-    .venues-grid{ grid-template-columns:repeat(2, 1fr); }
+    .venues-grid{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
   }
-
+  @media (max-width: 385px), (901px <= width <= 1120px){
+    .venue-name{ min-block-size:2.4em; }
+  }
   @media (max-width: 600px){
+    .venues-grid{ gap:12px; }
     .venue-card{
       display:grid;
+      grid-template-columns:minmax(0, 1fr);
       grid-template-rows:auto 1fr;
       aspect-ratio:auto;
       background:var(--charcoal);
     }
     .venue-card img{ display:block; height:auto; aspect-ratio:3/4; }
     .venue-card::after{ content:none; }
-    .venue-meta{ position:static; padding:12px 8px 14px; }
+    .venue-meta{ position:static; align-content:start; padding:10px 8px 12px; }
   }
 
   /* ---------- TESTIMONIALS ---------- */
@@ -1138,7 +1159,7 @@
   .footer{
     background:var(--charcoal);
     color:var(--cream-300);
-    padding: 72px var(--pad-x) 32px;
+    padding:var(--pad-section) var(--pad-x) 24px;
   }
   .footer-inner{
     max-width:1320px; margin:0 auto;
@@ -1146,8 +1167,8 @@
   .footer-top{
     display:grid;
     grid-template-columns: 2.2fr 1fr 1fr 1.2fr;
-    gap:48px;
-    padding-bottom:48px;
+    gap:var(--section-detail-gap);
+    padding-bottom:var(--section-detail-gap);
     border-bottom:1px solid rgba(250,247,240,0.08);
   }
   .f-brand .logo-word{ color:var(--cream-50); }
@@ -1224,7 +1245,7 @@
   @media (max-width: 600px){
     .banana-tab{font-size:14px !important;padding-top:10px;padding-bottom:10px}
     .banana-tabs{gap:2px 18px}
-    .footer-top{gap:36px 24px}
+    .footer-top{gap:24px 20px}
     .f-col li{margin-bottom:2px}
     .f-col a{display:inline-flex;align-items:center;min-height:40px}
     .banana-tab{min-height:44px}
@@ -1286,8 +1307,8 @@
   }
 
 </style>
-<link rel="stylesheet" href="refinements.css?v=regional-photos-1">
-<link rel="stylesheet" href="growth.css?v=event-reels-1">
+<link rel="stylesheet" href="refinements.css?v=compact-spacing-1">
+<link rel="stylesheet" href="growth.css?v=compact-spacing-1">
 <script src="/navigation.js?v=clean-links-1" defer></script>
 <script src="growth.js?v=1" defer></script>
 <script type="application/ld+json">
@@ -2350,9 +2371,9 @@ Executed Perfectly.</h2>
     <div class="venue-card">
       <img src="images/optimized/photo-1519167758481-83f550bb49b3.webp" width="800" height="517" srcset="images/optimized/photo-1519167758481-83f550bb49b3-480.webp 480w, images/optimized/photo-1519167758481-83f550bb49b3.webp 800w" sizes="(max-width: 600px) 80vw, (max-width: 900px) 80vw, 45vw" decoding="async" alt="Banquet halls" loading="lazy">
       <div class="venue-meta">
-        <div class="venue-tag" style="font-weight: 700; color: #FDFCF8">VENUE TYPE</div>
-        <div class="venue-name">Banquet Halls</div>
-        <div class="venue-sub">Grand Wedding halls &amp; Reception Venues</div>
+        <div class="venue-tag">Venue Type</div>
+        <h3 class="venue-name">Banquet Halls</h3>
+        <p class="venue-sub"><span>Wedding halls</span> <span>Receptions</span></p>
       </div>
     </div>
     <div class="venue-card">
@@ -2360,9 +2381,9 @@ Executed Perfectly.</h2>
         srcset="images/optimized/venue-corporate-party-480.webp 480w, images/optimized/venue-corporate-party.webp 800w"
         sizes="auto, (max-width: 900px) 45vw, 22vw" loading="lazy" decoding="async" alt="Corporate dinner buffet with serving trays beside floor-to-ceiling windows at dusk">
       <div class="venue-meta">
-        <div class="venue-tag" style="font-weight: 800; color: #FDFCF8">VENUE TYPE</div>
-        <div class="venue-name">Corporate Offices</div>
-        <div class="venue-sub">Boardrooms &amp; Office Event Spaces</div>
+        <div class="venue-tag">Venue Type</div>
+        <h3 class="venue-name">Corporate Offices</h3>
+        <p class="venue-sub"><span>Boardrooms</span> <span>Office events</span></p>
       </div>
     </div>
     <div class="venue-card">
@@ -2370,17 +2391,17 @@ Executed Perfectly.</h2>
         srcset="images/optimized/venue-home-party-480.webp 480w, images/optimized/venue-home-party.webp 800w"
         sizes="auto, (max-width: 900px) 45vw, 22vw" loading="lazy" decoding="async" alt="House-party entrance decorated with floral garlands, brass vessels, candles, and pink and white petals">
       <div class="venue-meta">
-        <div class="venue-tag" style="font-weight: 800; color: #FDFCF8">VENUE TYPE</div>
-        <div class="venue-name">Home Celebrations</div>
-        <div class="venue-sub">Apartments, Bungalows &amp; Terraces</div>
+        <div class="venue-tag">Venue Type</div>
+        <h3 class="venue-name">Home Celebrations</h3>
+        <p class="venue-sub"><span>Home gatherings</span> <span>Terrace events</span></p>
       </div>
     </div>
     <div class="venue-card">
       <img src="images/optimized/photo-1464366400600-7168b8af9bc3.webp" width="800" height="534" srcset="images/optimized/photo-1464366400600-7168b8af9bc3-480.webp 480w, images/optimized/photo-1464366400600-7168b8af9bc3.webp 800w" sizes="(max-width: 600px) 80vw, (max-width: 900px) 80vw, 45vw" decoding="async" alt="Outdoor venues" loading="lazy">
       <div class="venue-meta">
-        <div class="venue-tag" style="font-weight: 800; color: #FDFCF8">VENUE TYPE</div>
-        <div class="venue-name">Outdoor &amp; Garden</div>
-        <div class="venue-sub">Lawns, Gardens, Resorts &amp; Wedding Destinations</div>
+        <div class="venue-tag">Venue Type</div>
+        <h3 class="venue-name">Outdoor &amp; Garden</h3>
+        <p class="venue-sub"><span>Lawns &amp; gardens</span> <span>Resort events</span></p>
       </div>
     </div>
   </div>
