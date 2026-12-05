@@ -46,6 +46,9 @@ a:focus-visible { outline: 2px solid #755a2f; outline-offset: 4px; }
   .service-hero img { aspect-ratio: 1.5; }
 }
 
+.service-hero-buffet > img { object-position: center 65%; }
+.service-hero-portrait > img { aspect-ratio: 4 / 5; }
+
 .service-menu-detail {
   display: grid;
   grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
