@@ -1,0 +1,9 @@
+# Keep old section documents in Git while the clean URLs serve the homepage.
+/about/
+/approach/
+/services/
+/menu/
+/venues/
+/gallery/
+/testimonials/
+/contact/
