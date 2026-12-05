@@ -26,6 +26,8 @@ The homepage has canonical, robots, Open Graph, Twitter Card, FoodEstablishment,
 
 Service page quote links select an occasion on the home page. The quote form validates an estimated guest count, area and menu preference, then prepares a message on WhatsApp for the visitor to review and send. The site has no form backend. A direct WhatsApp link is available if JavaScript is unavailable.
 
+The customer review link is `https://www.flavorfusioncaterer.com/review`. The matching printable QR is `images/flavor-fusion-review-qr.svg`. Guests send the drafted message to the existing business WhatsApp. Publish a guest's review in the Testimonials section of `index.html` after verifying it and confirming their permission. Share the link or download the QR from the review section for printed cards.
+
 `vercel.json` sets security headers, permanent legacy redirects and one-year immutable caching for `images/optimized/`. Give replacement optimized assets new filenames so visitors receive the updated files.
 
 ## Verification
