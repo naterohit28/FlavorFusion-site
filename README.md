@@ -8,7 +8,7 @@ Preview locally with `python -m http.server 4175`, then open http://localhost:41
 
 The base design is **Flavor Fusion Refined Standalone Source.html** from the supplied FF website.zip dated 18 October 2026. The warm editorial palette, typography, mobile menu and swipe layouts remain. The subsequent menu brief replaces price-led cards with Classic, Signature and Royal tasting menus.
 
-All current HTML pages omit currency values. Package cards show occasion fit, service format, course flow, signature highlights and menu-specific WhatsApp quote links. The seven traditional-menu panels group the supplied dishes into four courses; every source item was assigned once. Raw counts were simplified where useful. The photo, caption and alt text follow the selected regional tab and are explicitly labelled as serving inspiration.
+All current HTML pages omit currency values. Package cards show occasion fit, service format, course flow, signature highlights and menu-specific WhatsApp quote links. The six traditional-menu panels group the dishes into four courses. Raw counts were simplified where useful. The photo, caption and alt text follow the selected regional tab and are explicitly labelled as serving inspiration.
 
 A single culinary trust line accompanies the traditional menus. Operational terms are in a native, initially collapsed **Planning & Service Details** disclosure. Vercel serves homepage sections at paths such as `/menu` and `/approach`. Legacy page URLs redirect to the matching clean path, and the navigation script also accepts old hash links. The basic Python preview supports in-page navigation. Use the Vercel preview to test opening or reloading section paths directly.
 
@@ -34,7 +34,7 @@ Review submissions use the Vercel Function at `/api/reviews` and private Vercel 
 
 ## Verification
 
-Checked 1440×900, 1024×768, 862×698 and 390×844: no horizontal overflow, displayed prices, console/runtime errors or failed requests. All seven menu/photo/quote pairings, package quote links, course groups, signature counts and native disclosure keyboard operation passed. Axe WCAG A/AA scans report no violations at those viewports. Local asset references, image aspect ratios, dimensions, nonempty links, SEO metadata, sitemap XML and structured JSON passed static checks. JavaScript syntax and git whitespace checks pass. Desktop/mobile screenshots were visually inspected.
+Checked 1440×900, 1024×768, 862×698 and 390×844: no horizontal overflow, displayed prices, console/runtime errors or failed requests. Regional menu/photo/quote pairings, package quote links, course groups, signature counts and native disclosure keyboard operation passed. Axe WCAG A/AA scans report no violations at those viewports. Local asset references, image aspect ratios, dimensions, nonempty links, SEO metadata, sitemap XML and structured JSON passed static checks. JavaScript syntax and git whitespace checks pass. Desktop/mobile screenshots were visually inspected.
 
 Earlier checks also cover 320px reflow, desktop navigation wrapping, mobile overlay focus, footer shortcut hiding, and all carousel end positions. Automated checks do not certify Google rankings, rich-result eligibility or production field Core Web Vitals. Screen-reader testing and Search Console submission remain manual/post-deployment work.
 
