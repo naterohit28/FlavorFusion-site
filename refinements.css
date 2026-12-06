@@ -103,7 +103,7 @@ html{scroll-padding-top:calc(var(--header-height) + 16px);scroll-padding-bottom:
 }
 
 /* Match the frame to the regional photo so cover keeps the full serving in view. */
-.banana-image-wrap:is([data-menu="udupi-basic"], [data-menu="udupi-special"], [data-menu="gsb"]) .banana-image {
+.banana-image-wrap:is([data-menu="udupi-special"], [data-menu="gsb"]) .banana-image {
   aspect-ratio: 3 / 2;
   max-height: none;
 }
@@ -116,6 +116,6 @@ html{scroll-padding-top:calc(var(--header-height) + 16px);scroll-padding-bottom:
   aspect-ratio: 4 / 5;
   max-height: none;
 }
-.banana-image-wrap:is([data-menu="udupi-basic"], [data-menu="udupi-special"], [data-menu="gsb"], [data-menu="maharashtrian"], [data-menu="tamil"]) .banana-image img {
+.banana-image-wrap:is([data-menu="udupi-special"], [data-menu="gsb"], [data-menu="maharashtrian"], [data-menu="tamil"]) .banana-image img {
   object-fit: cover;
 }
