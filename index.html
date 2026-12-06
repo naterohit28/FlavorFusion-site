@@ -225,11 +225,9 @@
 
   /* ---------- HERO ---------- */
   .hero{
-    position:relative;
     min-height:72svh;
     display:grid;
     align-items:center;
-    overflow:hidden;
     padding-block:calc(var(--header-height) + 20px) var(--pad-section);
   }
   .hero-grid{
@@ -237,20 +235,19 @@
     margin:0 auto;
     padding:0 var(--pad-x);
     display:grid;
-    grid-template-columns: 1.1fr 1fr;
-    gap:64px;
+    grid-template-columns:minmax(0, 1fr) minmax(0, 1.1fr);
+    gap:clamp(24px, 4vw, 56px);
     align-items:center;
     width:100%;
   }
-  .hero-copy{ position:relative; z-index:2; }
   .hero-title{
     font-family:var(--font-serif);
     font-weight:500;
-    font-size:clamp(3rem, 6.2vw, 5.2rem);
+    font-size:clamp(2.5rem, 4.35vw, 4.2rem);
     line-height:1.02;
     letter-spacing:-0.03em;
     color:var(--charcoal);
-    margin:22px 0 0;
+    margin:0;
   }
   .hero-title em{
     font-style:italic; font-weight:500;
@@ -260,7 +257,7 @@
     font-family:var(--font-sans);
     font-size:var(--text-body);
     color:var(--charcoal-light);
-    margin-top:28px;
+    margin-top:20px;
     max-width:44ch;
     line-height:1.7;
   }
@@ -276,6 +273,7 @@
     display:flex; gap:14px; flex-wrap:wrap;
     margin-top:var(--section-detail-gap);
   }
+  .hero-cta .btn{ max-width:100%; white-space:normal; }
   .hero-urg{
     font-family:var(--font-mono);
     font-size:var(--text-label); letter-spacing:0.2em;
@@ -285,62 +283,20 @@
   }
 
   .hero-visual{
-    position:relative;
-    aspect-ratio: 4/5;
+    display:block;
     width:100%;
-  }
-  .hero-visual img{
-    position:absolute; inset:0;
-    width:100%; height:100%;
+    height:auto;
     object-fit:cover;
     border-radius:2px;
   }
-  .hero-visual::before{
-    content:""; position:absolute;
-    inset: -24px auto auto -24px;
-    width:60%; height:60%;
-    border:1px solid var(--gold-400);
-    z-index:-1;
-    border-radius:2px;
-  }
-  .hero-visual::after{
-    content:""; position:absolute;
-    inset: auto -24px -24px auto;
-    width:40%; height:40%;
-    background:var(--cream-200);
-    z-index:-1;
-    border-radius:2px;
-  }
 
-  .hero-bg-accent{
-    position:absolute; inset:0;
-    background: radial-gradient(circle at 85% 15%, rgba(212,184,150,0.18), transparent 50%);
-    pointer-events:none;
-  }
-  .hero-bg-image{
-    position:absolute; inset:0;
-    z-index:-2;
-    overflow:hidden;
-    pointer-events:none;
-  }
-  .hero-bg-image img{
-    width:100%; height:100%;
-    object-fit:cover;
-    opacity:0.28;
-    filter:blur(1.5px) saturate(0.85);
-    transform:scale(1.05);
-  }
-  .hero-bg-image::after{
-    content:""; position:absolute; inset:0;
-    background:
-      radial-gradient(ellipse at center, rgba(253,252,248,0.72) 0%, rgba(253,252,248,0.88) 50%, rgba(253,252,248,0.98) 100%),
-      linear-gradient(to bottom, rgba(253,252,248,0.4), rgba(253,252,248,0.6));
-  }
-
-  @media (max-width: 900px){
+  @media (max-width: 760px){
     .hero{ min-height:auto; }
-    .hero-grid{ grid-template-columns:1fr; gap:48px; }
-    .hero-visual{ aspect-ratio: 4/3; }
+    .hero-grid{ grid-template-columns:minmax(0, 1fr); max-width:640px; text-align:center; }
+    .hero-title{ font-size:clamp(1.875rem, 9vw, 3rem); }
+    .hero-sub, .hero-trust{ margin-inline:auto; }
+    .hero-cta{ justify-content:center; }
+    .hero-visual{ aspect-ratio:16 / 10; }
   }
 
   /* ---------- TRUST BAR ---------- */
@@ -1310,7 +1266,7 @@
   }
 
 </style>
-<link rel="stylesheet" href="refinements.css?v=nav-type-2">
+<link rel="stylesheet" href="refinements.css?v=garden-hero-1">
 <link rel="stylesheet" href="growth.css?v=review-publishing-1">
 <script src="/navigation.js?v=clean-links-1" defer></script>
 <script src="growth.js?v=review-publishing-1" defer></script>
@@ -1472,12 +1428,6 @@
 <main id="main-content">
 <!-- HERO -->
 <section class="hero" id="top" data-section-route>
-  <div class="hero-bg-image">
-    <img src="images/optimized/event-buffet-hero.webp" width="720" height="450"
-        srcset="images/optimized/event-buffet-hero-480.webp 480w, images/optimized/event-buffet-hero.webp 720w"
-        sizes="100vw" fetchpriority="high" decoding="async" alt="" aria-hidden="true">
-  </div>
-  <div class="hero-bg-accent"></div>
   <div class="hero-grid">
     <div class="hero-copy">
       <span class="sec-mark" style="font-weight: 700">The Home</span>
@@ -1494,7 +1444,10 @@ Celebrations.</h1>
       </div>
       <p class="hero-urg" style="font-weight: 700">Limited bookings per date — to ensure quality execution.</p>
     </div>
-
+    <img class="hero-visual" src="images/optimized/brass-garden-buffet.webp" width="960" height="720"
+      srcset="images/optimized/brass-garden-buffet-480.webp 480w, images/optimized/brass-garden-buffet.webp 960w"
+      sizes="(max-width: 640px) 90vw, (max-width: 760px) 570px, (max-width: 1320px) 46vw, 630px"
+      fetchpriority="high" decoding="async" alt="Brass serving dishes and hanging lamps along an outdoor garden buffet">
   </div>
 </section>
 
@@ -2427,9 +2380,21 @@ Executed Perfectly.</h2>
       <label><input type="radio" name="gallery-type" value="live">Live counters</label>
       <label><input type="radio" name="gallery-type" value="menu">Menu inspiration</label>
     </div>
-    <p class="gallery-count" id="gallery-status" role="status">17 photos shown</p>
+    <p class="gallery-count" id="gallery-status" role="status">19 photos shown</p>
   </fieldset>
   <div class="gallery-mosaic">
+    <div class="gm-item gm-3x2" data-gallery-type="reception">
+      <img src="images/optimized/cream-canopy-buffet.webp" width="960" height="646"
+        srcset="images/optimized/cream-canopy-buffet-480.webp 480w, images/optimized/cream-canopy-buffet.webp 960w"
+        sizes="(max-width: 600px) 80vw, (max-width: 900px) 90vw, 46vw" loading="lazy" decoding="async" alt="White buffet counters with copper serving dishes beneath a cream canopy">
+      <div class="g-caption">Cream canopy buffet · Setup inspiration</div>
+    </div>
+    <div class="gm-item gm-3x2" data-gallery-type="reception">
+      <img src="images/optimized/brass-garden-buffet.webp" width="960" height="720"
+        srcset="images/optimized/brass-garden-buffet-480.webp 480w, images/optimized/brass-garden-buffet.webp 960w"
+        sizes="(max-width: 600px) 80vw, (max-width: 900px) 90vw, 46vw" loading="lazy" decoding="async" alt="Brass serving dishes and hanging lamps along an outdoor garden buffet">
+      <div class="g-caption">Brass-lit garden buffet · Setup inspiration</div>
+    </div>
     <div class="gm-item gm-2x2" data-gallery-type="reception">
       <img src="images/optimized/canopied-garden-buffet.webp" width="736" height="920"
         srcset="images/optimized/canopied-garden-buffet-480.webp 480w, images/optimized/canopied-garden-buffet.webp 736w"
