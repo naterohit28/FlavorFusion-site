@@ -10,11 +10,11 @@ The base design is **Flavor Fusion Refined Standalone Source.html** from the sup
 
 All current HTML pages omit currency values. Package cards show occasion fit, service format, course flow, signature highlights and menu-specific WhatsApp quote links. The seven traditional-menu panels group the supplied dishes into four courses; every source item was assigned once. Raw counts were simplified where useful. The photo, caption and alt text follow the selected regional tab and are explicitly labelled as serving inspiration.
 
-A single culinary trust line accompanies the traditional menus. Operational terms are in a native, initially collapsed **Planning & Service Details** disclosure. Vercel serves homepage sections at paths such as `/menu` and `/approach`. Legacy page URLs redirect to the matching clean path, and the navigation script also accepts old hash links. The original static files remain in the repository and are excluded from Vercel builds. The basic Python preview supports in-page navigation. Use the Vercel preview to test opening or reloading section paths directly.
+A single culinary trust line accompanies the traditional menus. Operational terms are in a native, initially collapsed **Planning & Service Details** disclosure. Vercel serves homepage sections at paths such as `/menu` and `/approach`. Legacy page URLs redirect to the matching clean path, and the navigation script also accepts old hash links. The basic Python preview supports in-page navigation. Use the Vercel preview to test opening or reloading section paths directly.
 
 ## Assets and accessibility
 
-Original assets remain under `images/`. `images/optimized/` includes responsive WebP versions. Full-resolution WebP conversions of event-1 through event-6 preserve the PNG pixels exactly, verified as equal RGBA pixel data. Smaller responsive variants are scaled separately. Current unique full-size homepage images total approximately 3.39 MB. All displayed images have dimensions, valid local sources and purpose-appropriate alternatives; the hero is high priority and below-fold images are lazy.
+The current checkout contains the media used by the site, including responsive WebP images in `images/optimized/` and the printable review QR files. Superseded source images and page copies are available in Git history. All displayed images have dimensions, valid local sources and purpose-appropriate alternatives; the hero is high priority and below-fold images are lazy.
 
 The header is opaque, the footer logo has no extra box, and the floating WhatsApp shortcut is omitted on small screens and hidden near contact/footer content. Menu navigation traps focus, makes the background inert, supports Escape and offsets anchors by the measured header height. Swipe groups include previous/next buttons and keyboard support. Mismatched, duplicated and unsuitable gallery entries were removed.
 
@@ -26,7 +26,7 @@ The homepage has canonical, robots, Open Graph, Twitter Card, FoodEstablishment,
 
 Service page quote links select an occasion on the home page. The quote form validates an estimated guest count, area and menu preference, then prepares a message on WhatsApp for the visitor to review and send. The quote form needs no backend. A direct WhatsApp link is available if JavaScript is unavailable.
 
-The customer review link is `https://www.flavorfusioncaterer.com/review`. The matching printable QR is `images/flavor-fusion-review-qr.svg`. Guests submit directly on the site. Open `/review-admin/` with the moderation passcode to publish reviews with permission, remove entries, or read private feedback. Published reviews appear in Testimonials without another deployment. Share the link or download the QR from the review section for printed cards.
+The customer review link is `https://www.flavorfusioncaterer.com/review`. The matching printable QR is available as `images/flavor-fusion-review-qr.png` and `images/flavor-fusion-review-qr.svg`. Guests submit directly on the site. Open `/review-admin/` with the moderation passcode to publish reviews with permission, remove entries, or read private feedback. Published reviews appear in Testimonials without another deployment. Share the link or download the QR from the review section for printed cards.
 
 `vercel.json` sets security headers, permanent legacy redirects and one-year immutable caching for `images/optimized/`. Give replacement optimized assets new filenames so visitors receive the updated files.
 
