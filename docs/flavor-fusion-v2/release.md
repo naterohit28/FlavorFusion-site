@@ -23,6 +23,27 @@ Open `/review-admin/` on the environment you intend to use. Sign in with the cre
 
 The Preview omits the three hard-coded testimonials, the legacy gallery and reels, and the unconfirmed portraits, venue associations, statistics, establishment date and scarcity copy. Historical media remains in Git history. The title and text-led hero are intended for review with the original photo still outstanding.
 
+### Menu and culinary review
+
+The public website presents representative dishes and package highlights. Use the [unchanged menu catalogue from the initial V2 commit](https://github.com/naterohit28/FlavorFusion-site/blob/9a3422e3a54c1f8cb890e505492028fa24e6e85f/index.html#L1415) when reconciling the detailed menu cards for consultations. Confirm current rate cards, any exact dietary or service arrangements and additional named high-tea or dessert items with the owner.
+
+| Tradition | Preparations featured in Preview | Confirmation needed before expanding the list |
+| --- | --- | --- |
+| Udupi Signature | Kosambari, Tambuli, Ghasi, Huli, Saaru, Payasa | Majjige Huli as a separately named dish |
+| Onam Sadhya | Avial, Olan, Kalan, Thoran, Erissery, Sambar, Ada Pradhaman | Whether to describe Kerala weddings as an occasion for this specific offering |
+| Tamil Special | Paruppu, Aviyal, Vatha Kuzhambu, Mor Kuzhambu, Kadamba Sambar, Rasam, Pal Payasam | Kootu and Poriyal as named offerings |
+| Hubli–Dharwad | Kosambari, Mudde Palya, Huli, Saaru, Holige | Jolada Rotti, Ennegayi, Shenga Chutney, Kalu Palya and Dharwad Peda; confirm regional spellings |
+| GSB Tradition | Dalitoy, Upkari, Ghasi, Fruit Sasam, Khotto, Fodi | Valval, Pathrode and Madgane; confirm any family-specific cooking or serving practice described as a business offering |
+| Maharashtrian Pangat | Varan Bhaat, Masale Bhaat, Usal, Bhakri, Mattha, Solkadhi | Puran Poli and Shrikhand for this menu; confirm which sweets and alternative drinks customers can request |
+
+Supply an owner-approved original photograph for each regional tradition. The Preview uses text-led panels while those images are pending. General culinary context was checked against regional references. The commercial catalogue remains the source for what Flavor Fusion offers.
+
+- Udupi and Hubli–Dharwad food traditions. [Karnataka Tourism cuisine guide](https://karnatakatourism.org/wp-content/uploads/2020/05/Karnataka-Cuisine.pdf#page=52), [North Karnataka food trail](https://karnatakatourism.org/en/experiences/north-karnataka-food-trail/)
+- Onam meal composition, preparation and service. [Government of Kerala Onam publication](https://document.kerala.gov.in/Porteddata/extensionpdf/documents/10180/c7b9001c-8b3f-4434-b870-8ae897267ad2.pdf#page=18)
+- Tamil flavours and banana-leaf meals. [Tamil Nadu visitor brochure](https://www.cgijoburg.gov.in/pdf/VTN_Visitor%20Brochure_6Pages.pdf#page=6)
+- Konkani GSB preparations and ceremonial dining. [Karnataka Tourism cuisine guide](https://karnatakatourism.org/wp-content/uploads/2020/05/Karnataka-Cuisine.pdf#page=61), [GSB ceremonial lunch](https://www.konkanifoodrecipes.com/recipes/vade-tandul-duvche-ceremony-lunch-from-a-gsb-konkani-home), [Khotto preparation](https://www.konkanifoodrecipes.com/recipes/idlis-steamed-in-jackfruit-leaves-khotto-hittu-khotte-kadubu)
+- Maharashtrian pangat and regional preparations. [Maharashtrian wedding food and serving customs](https://vivahswapn.com/articles/marathi-wedding-food-guide)
+
 ## Back up and restore
 
 1. Use **Download private backup** in the owner dashboard and save the schema-versioned export encrypted and outside Git. The backup contains submitted review text, consent, event links, gallery metadata, settings and callback records. Restrict access to the owner and designated operator.

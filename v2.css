@@ -61,11 +61,49 @@
 #gallery-viewer img { max-width: 100%; max-height: 70dvh; object-fit: contain; }
 #gallery-viewer figcaption { margin-top: 8px; }
 #gallery-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 20px; }
-.banana-stage { display: block; max-width: 850px; }
-.banana-panel.active { padding: clamp(18px, 4vw, 38px); animation: none; }
-.banana-panel .course-flow { grid-template-columns: repeat(2, minmax(0,1fr)); }
-.banana-panel.active:hover { transform: none; box-shadow: none; }
-.banana-content { overflow-wrap: anywhere; }
+.menu-overview, .culinary-traditions { padding: var(--v2-space) 0; }
+.menu-overview { background: var(--v2-cream); }
+.menu-overview-home { background: var(--v2-ivory); }
+.menu-section-links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 16px; }
+.menu-section-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.package-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2.5vw, 28px); margin-top: 22px; }
+.package-options-home { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.package-option {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 14px;
+  padding: clamp(20px, 3vw, 32px); background: var(--v2-ivory); border: 1px solid var(--v2-rule);
+  border-top: 3px solid var(--v2-rule);
+}
+.package-option-featured { border-top-color: var(--v2-gold); }
+.package-option h3, .culinary-story h3 { font: 500 clamp(1.5rem, 2.5vw, 2.35rem)/1.18 var(--font-serif); }
+.package-option p, .culinary-story p { line-height: 1.65; }
+.package-highlight { color: var(--v2-gold); font-weight: 600; }
+.package-option .btn { margin-top: auto; }
+.package-option .btn, .culinary-highlights .btn { min-height: 44px; white-space: normal; text-align: center; }
+.menu-service-link { margin-top: 20px; }
+.culinary-traditions { background: var(--v2-cream); }
+.culinary-traditions .banana-tabs {
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin: 24px 0 16px;
+}
+.culinary-traditions .banana-tab {
+  grid-column: auto; min-width: 0; min-height: 46px; margin: 0; padding: 8px;
+  border: 1px solid var(--v2-rule); white-space: normal; text-align: center;
+}
+.culinary-traditions .banana-tab.active {
+  background: var(--v2-ink); color: var(--v2-ivory); border-color: var(--v2-ink);
+}
+.culinary-traditions .banana-panel.active {
+  padding: clamp(18px, 3.8vw, 42px); animation: none; transition: none;
+}
+.culinary-traditions .banana-panel.active:hover { transform: none; box-shadow: none; }
+.culinary-panel-body { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(20px, 5vw, 64px); }
+.culinary-story p { max-width: 60ch; margin-top: 14px; }
+.culinary-story .culinary-subtitle { color: var(--v2-gold); font-size: 1.05rem; font-weight: 600; margin-top: 8px; }
+.culinary-highlights { align-self: start; border-top: 2px solid var(--v2-rule); padding-top: 14px; }
+.culinary-highlights h4 { font: 500 1.15rem/1.35 var(--font-serif); letter-spacing: 0; text-transform: none; }
+.culinary-highlights ul { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; padding: 0; margin: 12px 0 18px; }
+.culinary-highlights li { border-top: 1px solid var(--v2-rule); padding-top: 6px; overflow-wrap: anywhere; }
+.culinary-highlights p { margin-bottom: 10px; }
+.quote-selection { margin: 0 0 16px; color: var(--v2-gold); }
 .review-extra, .v2-review-grid + button { margin-block: 16px; }
 .review-extra small { display: block; margin-top: 5px; }
 .v2-contact-methods { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 24px; margin-block: 28px; }
@@ -85,13 +123,24 @@
 .service-hero.v2-service-hero { grid-template-columns: minmax(0, 760px); gap: 0; padding-block: clamp(42px, 7vw, 96px); }
 .v2-service-hero p { max-width: 60ch; }
 .service-menu-detail { display: block; }
+.culinary-service-links {
+  display: flex; flex-wrap: wrap; gap: 4px 22px;
+  padding: 0; margin: 14px 0 26px; list-style: none;
+}
+.culinary-service-links a { display: inline-flex; align-items: center; min-height: 44px; }
 @media(max-width: 760px) {
   .v2-hero-grid, .v2-split, .v2-service-list article { grid-template-columns: minmax(0,1fr); gap: 16px; }
   .v2-hero-grid { gap: 28px; }
   .v2-hero-index { max-width: 560px; }
-  .banana-panel .course-flow, .v2-review-grid, .v2-gallery-grid { grid-template-columns: minmax(0,1fr); }
+  .package-options, .package-options-home, .culinary-panel-body,
+  .v2-review-grid, .v2-gallery-grid { grid-template-columns: minmax(0,1fr); }
+  .culinary-traditions .banana-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .v2-contact-methods, .v2-footer { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .v2-footer .f-brand { grid-column: 1/-1; }
+}
+@media(max-width: 540px) {
+  .culinary-traditions .banana-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .culinary-traditions .banana-tab { font-size: 12px; letter-spacing: 0; }
 }
 @media(max-width: 360px) {
   .v2-contact-methods, .v2-footer { grid-template-columns: minmax(0,1fr); }
