@@ -1,40 +1,77 @@
 <!doctype html>
 <html lang="en-IN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex,nofollow">
-  <title>Review moderation | Flavor Fusion</title>
-  <link rel="stylesheet" href="/brand.css?v=1">
-  <link rel="stylesheet" href="/service-page.css?v=compact-spacing-1">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow"><title>Website owner | Flavor Fusion</title>
+  <link rel="stylesheet" href="/brand.css"><link rel="stylesheet" href="/service-page.css">
   <link rel="stylesheet" href="/review-admin/admin.css">
-  <script src="/reviews.js?v=1" defer></script>
+  <script src="/review-admin/admin.js" defer></script>
 </head>
 <body>
-  <header class="service-header">
-    <a href="/" aria-label="Flavor Fusion home"><img src="/images/optimized/brand-wordmark-v1.svg" width="376" height="144" alt="Flavor Fusion"></a>
-    <a href="/testimonials">View testimonials</a>
-  </header>
-  <main class="moderation-page">
-    <h1>Review moderation</h1>
-    <noscript><p>Enable JavaScript to manage reviews.</p></noscript>
-    <form id="moderation-login" aria-label="Moderation sign-in" hidden>
-      <label for="moderation-passcode">Moderation passcode</label>
-      <input id="moderation-passcode" type="password" autocomplete="current-password" required>
-      <button class="service-button" type="submit">Open review queue</button>
+<header class="service-header">
+  <a href="/" aria-label="Flavor Fusion home"><img src="/images/optimized/brand-wordmark-v1.svg" width="376" height="144" alt="Flavor Fusion"></a>
+  <a href="/testimonials">View customer reviews</a>
+</header>
+<main class="owner-main">
+  <h1>Website owner</h1>
+  <p id="owner-status" role="status">Checking sign-in…</p>
+  <section id="owner-login" aria-label="Owner sign-in" hidden>
+    <form id="owner-password" hidden>
+      <label for="owner-key">Owner passphrase</label>
+      <input id="owner-key" name="passphrase" type="password" autocomplete="current-password" required>
+      <button type="submit" class="service-button">Sign in</button>
     </form>
-    <p id="moderation-status" role="status"></p>
-    <div id="moderation-queue" hidden>
-      <button type="button" class="service-button" id="moderation-sign-out">Sign out</button>
-      <section aria-labelledby="pending-title">
-        <h2 id="pending-title">Awaiting review</h2>
-        <div id="pending-reviews"></div>
-      </section>
-      <section aria-labelledby="published-title">
-        <h2 id="published-title">Published</h2>
-        <div id="published-reviews"></div>
-      </section>
-    </div>
-  </main>
-</body>
-</html>
+    <div id="owner-google" hidden></div>
+  </section>
+  <div id="owner-tools" hidden>
+    <nav aria-label="Owner tools"><a href="#reviews">Reviews</a><a href="#qr">QR codes</a><a href="#media">Gallery</a><a href="#leads">Enquiries</a><a href="#settings">Settings</a></nav>
+    <div class="owner-actions"><button id="owner-signout" type="button">Sign out</button><a href="/api/owner?action=backup">Download private data snapshot</a></div>
+    <section id="reviews" aria-labelledby="owner-review-title">
+      <h2 id="owner-review-title">Reviews</h2>
+      <label for="review-state">Show</label><select id="review-state"><option value="pending">Awaiting review</option><option value="published">Published</option><option value="private">Private feedback</option><option value="closed">Rejected or withdrawn</option></select>
+      <div id="owner-reviews"></div>
+    </section>
+    <section id="qr" aria-labelledby="qr-title">
+      <h2 id="qr-title">QR codes</h2>
+      <div class="owner-actions"><a href="/images/flavor-fusion-review-qr.png" download>Permanent PNG</a><a href="/images/flavor-fusion-review-qr.svg" download>Permanent SVG</a></div>
+      <form id="owner-event" aria-label="Create event QR">
+        <label>Event date<input type="date" name="date" required></label>
+        <label>Category<select name="category" required><option>Wedding</option><option>Corporate event</option><option>House party</option><option>Traditional celebration</option><option>Other</option></select></label>
+        <label>Internal reference (optional)<input name="reference" maxlength="80"></label>
+        <button type="submit" class="service-button">Create event QR</button>
+      </form>
+      <div id="owner-events"></div>
+      <dialog id="qr-print" aria-labelledby="qr-print-title">
+        <h2 id="qr-print-title">Leave a review</h2><p>Scan to share your feedback with Flavor Fusion.</p>
+        <img alt="QR code for Flavor Fusion reviews" width="250" height="250">
+        <div class="owner-actions"><button type="button" id="print-qr-button">Print</button><form method="dialog"><button>Close</button></form></div>
+      </dialog>
+    </section>
+    <section id="media" aria-labelledby="owner-media-title">
+      <h2 id="owner-media-title">Gallery</h2>
+      <div class="owner-columns">
+        <form id="owner-upload" aria-label="Upload an original photo"><label>Original photo, up to 3 MiB<input name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/avif" required></label><button type="submit" class="service-button">Upload photo</button></form>
+        <form id="owner-video" aria-label="Add an official video"><label>Official YouTube or Vimeo link<input name="videoUrl" type="url" maxlength="450" required></label><button type="submit" class="service-button">Add video link</button></form>
+      </div>
+      <p>New items are private until you confirm their originality and publication permission and mark them as published.</p>
+      <div id="owner-media"></div>
+    </section>
+    <section id="leads" aria-labelledby="owner-leads-title">
+      <h2 id="owner-leads-title">Callback enquiries</h2><button id="export-leads" type="button">Export CSV</button>
+      <div id="owner-leads"></div>
+    </section>
+    <section id="settings" aria-labelledby="owner-settings-title">
+      <h2 id="owner-settings-title">Website settings</h2>
+      <form id="owner-settings" aria-labelledby="owner-settings-title">
+        <label>Primary phone (country code 91)<input name="primary" type="tel" maxlength="25"></label>
+        <label>Secondary phone (country code 91)<input name="secondary" type="tel" maxlength="25"></label>
+        <label>Approved business email<input name="email" type="email" maxlength="150"></label>
+        <label>Approved business address<input name="address" maxlength="240"></label>
+        <label>Official Instagram profile URL<input name="instagram" type="url" maxlength="160"></label>
+        <label>Approved public venue information<textarea name="venueNote" maxlength="350" rows="3"></textarea></label>
+        <button type="submit" class="service-button">Save public settings</button>
+      </form>
+    </section>
+  </div>
+  <noscript><p>JavaScript is needed for owner sign-in and website management.</p></noscript>
+</main></body></html>

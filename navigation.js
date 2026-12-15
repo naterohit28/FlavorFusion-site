@@ -47,7 +47,7 @@ if (toggle && mobileMenu) {
   window.matchMedia('(max-width: 1100px)').addEventListener('change', () => setOpen(false));
 }
 
-// Traditional menus keep the supplied content with linked tabs and panels.
+// Regional traditions keep each tab linked to its own panel.
 const menuTabs = [...document.querySelectorAll('.banana-tab')];
 const menuPanels = [...document.querySelectorAll('.banana-panel')];
 function selectTraditionalMenu(tab) {
@@ -62,18 +62,6 @@ function selectTraditionalMenu(tab) {
     panel.classList.toggle('active', selected);
     panel.hidden = !selected;
   });
-  const panel = menuPanels.find(item => item.dataset.menu === tab.dataset.menu);
-  const photo = document.querySelector('#traditional-photo');
-  const caption = document.querySelector('#traditional-photo-caption');
-  if (panel && photo) {
-    photo.width = Number(panel.dataset.photoWidth);
-    photo.height = Number(panel.dataset.photoHeight);
-    photo.alt = panel.dataset.photoAlt;
-    photo.closest('.banana-image-wrap').dataset.menu = panel.dataset.menu;
-    photo.srcset = `${panel.dataset.photo.replace('.webp', '-480.webp')} 480w, ${panel.dataset.photo} ${panel.dataset.photoWidth}w`;
-    photo.src = panel.dataset.photo;
-    if (caption) caption.textContent = panel.dataset.photoCaption;
-  }
 }
 menuTabs.forEach((tab, index) => {
   tab.addEventListener('click', () => selectTraditionalMenu(tab));
@@ -89,6 +77,9 @@ menuTabs.forEach((tab, index) => {
     menuTabs[next].focus();
   });
 });
+const requestedCuisine = new URLSearchParams(location.search).get('region');
+const requestedMenuTab = menuTabs.find(tab => tab.dataset.menu === requestedCuisine);
+if (requestedMenuTab) selectTraditionalMenu(requestedMenuTab);
 
 // Keep focused anchors clear of the header at every viewport and zoom level.
 const header = document.querySelector('.header');

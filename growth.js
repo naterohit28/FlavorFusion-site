@@ -2,51 +2,49 @@ const quoteForm = document.querySelector('#quote-form');
 if (quoteForm) {
   const occasion = quoteForm.elements.namedItem('occasion');
   const area = quoteForm.elements.namedItem('area');
-  const selectedOccasion = new URLSearchParams(window.location.search).get('occasion');
-  if ([...occasion.options].some(option => option.value && option.value === selectedOccasion)) {
-    occasion.value = selectedOccasion;
+  const date = quoteForm.elements.namedItem('event-date');
+  const undecided = quoteForm.elements.namedItem('date-undecided');
+  const quoteParams = new URLSearchParams(location.search);
+  const selected = quoteParams.get('occasion');
+  const menuId = quoteParams.get('menu');
+  const menuLink = [...document.querySelectorAll('a[data-quote-menu]')].find(link =>
+    new URL(link.href).searchParams.get('menu') === menuId
+  );
+  const selectedMenu = menuLink?.dataset.quoteMenu;
+  if ([...occasion.options].some(option => option.value && option.value === selected)) occasion.value = selected;
+  if (selectedMenu) {
+    const summary = document.querySelector('#quote-selection');
+    document.querySelector('#quote-menu-name').textContent = selectedMenu;
+    summary.hidden = false;
+    quoteForm.setAttribute('aria-describedby', 'quote-help quote-selection');
   }
 
-  const validateArea = () => area.setCustomValidity(area.value.trim().length < 2 ? 'Enter the area or neighbourhood where your event will take place.' : '');
-  area.addEventListener('invalid', validateArea);
+  function updateDate() {
+    date.disabled = undecided.checked;
+    date.required = !undecided.checked;
+  }
+  undecided.addEventListener('change', updateDate);
+  updateDate();
   area.addEventListener('input', () => area.setCustomValidity(''));
-
   quoteForm.addEventListener('submit', event => {
     event.preventDefault();
-    validateArea();
+    area.setCustomValidity(area.value.trim().length < 2 ? 'Enter the area or venue.' : '');
     if (!quoteForm.reportValidity()) return;
-
     const data = new FormData(quoteForm);
-    const guests = quoteForm.elements.namedItem('guests').valueAsNumber;
+    const whatsapp = new URL(quoteForm.action);
     const message = [
       'Hi Flavor Fusion, I’d like a catering quote.',
-      `Occasion: ${occasion.selectedOptions[0].textContent.trim()}`,
-      `Estimated guests: ${guests}`,
-      `Area: ${area.value.trim()}`,
-      `Menu style / dietary needs: ${data.get('menu-style')}`,
+      'Occasion: ' + occasion.selectedOptions[0].textContent.trim(),
+      'Event date: ' + (undecided.checked ? 'Not yet decided' : date.value),
+      'Estimated guests: ' + data.get('guests'),
+      'Area: ' + area.value.trim(),
     ];
-    const whatsapp = new URL(quoteForm.action);
+    if (selectedMenu) message.push('Menu to discuss: ' + selectedMenu);
+    message.push('Menu style / dietary needs: ' + data.get('menu-style'));
     whatsapp.searchParams.set('text', message.join('\n'));
-    window.location.assign(whatsapp.href);
+    window.ffTrack?.('whatsapp_click');
+    location.assign(whatsapp.href);
   });
-
   quoteForm.hidden = false;
   document.querySelector('#quote-fallback').hidden = true;
-}
-
-const gallery = document.querySelector('.gallery-mosaic');
-const galleryFilters = document.querySelector('[data-gallery-filters]');
-if (gallery && galleryFilters) {
-  galleryFilters.addEventListener('change', event => {
-    const filter = event.target;
-    if (!filter.matches('input[name="gallery-type"]')) return;
-    let visible = 0;
-    gallery.querySelectorAll('[data-gallery-type]').forEach(card => {
-      card.hidden = filter.value !== 'all' && card.dataset.galleryType !== filter.value;
-      if (!card.hidden) visible++;
-    });
-    gallery.dispatchEvent(new Event('gallery-filter'));
-    document.querySelector('#gallery-status').textContent = `${visible} ${visible === 1 ? 'photo' : 'photos'} shown`;
-  });
-  galleryFilters.hidden = false;
 }
