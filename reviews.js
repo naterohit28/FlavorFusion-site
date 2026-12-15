@@ -13,6 +13,16 @@ if (reviewForm) {
   const receipt = document.querySelector('#review-receipt');
   const eventNotice = document.querySelector('#review-event');
   const withdrawal = document.querySelector('#review-withdraw');
+  let linkedEvent;
+  // An event QR already carries these answers, so guests only see the questions left to them.
+  function applyEvent() {
+    if (!linkedEvent) return;
+    reviewForm.elements.namedItem('occasion').value = linkedEvent.category;
+    reviewForm.elements.namedItem('event-date').value = linkedEvent.date;
+    for (const name of ['occasion', 'event-date', 'event-reference']) {
+      reviewForm.elements.namedItem(name).parentElement.hidden = true;
+    }
+  }
   if (withdrawalCode) {
     withdrawal.hidden = false;
     const withdrawButton = withdrawal.querySelector('button');
@@ -32,8 +42,8 @@ if (reviewForm) {
       button.disabled = true;
       ffJson('/api/reviews?event=' + encodeURIComponent(eventToken)).then(({ event }) => {
         if (event) {
-          reviewForm.elements.namedItem('occasion').value = event.category;
-          reviewForm.elements.namedItem('event-date').value = event.date;
+          linkedEvent = event;
+          applyEvent();
           eventNotice.textContent = 'Event: ' + event.category + ' · ' + new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(event.date));
         } else {
           eventToken = null;
@@ -66,6 +76,7 @@ if (reviewForm) {
       receipt.querySelector('a').href = '/review#withdraw=' + encodeURIComponent(result.withdrawalCode);
       receipt.hidden = false;
       reviewForm.reset();
+      applyEvent();
       ids = undefined;
       window.ffTrack?.('review_submitted');
     } catch (error) {

@@ -21,7 +21,7 @@ function ffSettings(settings) {
     const number = settings.phones?.[Number(link.dataset.phone)];
     if (!number) return;
     link.href = link.href.startsWith('tel:') ? 'tel:+' + number : 'https://wa.me/' + number;
-    link.textContent = '+91 ' + number.slice(2, 7) + ' ' + number.slice(7);
+    if (!('keepLabel' in link.dataset)) link.textContent = '+91 ' + number.slice(2, 7) + ' ' + number.slice(7);
   });
   if (settings.phones?.[0]) {
     const quote = document.querySelector('#quote-form');
@@ -55,10 +55,11 @@ function renderGallery(media) {
   const section = document.querySelector('#gallery');
   if (!section) return;
   const direct = location.pathname === '/gallery' || location.hash === '#gallery';
-  section.hidden = !media.length && !direct;
+  const wall = section.querySelector('.photo-wall');
+  section.hidden = !wall && !media.length && !direct;
   if (direct) section.scrollIntoView();
   if (!media.length) {
-    document.querySelector('#gallery-alternative').hidden = false;
+    document.querySelector('#gallery-alternative').hidden = Boolean(wall);
     return;
   }
   document.querySelectorAll('[data-gallery-link]').forEach(link => { link.hidden = false; });
