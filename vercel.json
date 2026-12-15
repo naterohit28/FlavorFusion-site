@@ -35,6 +35,23 @@
           "value": "public, max-age=31536000, immutable"
         }
       ]
+    },
+    {
+      "source": "/review-admin/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin-allow-popups"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
     }
   ],
   "redirects": [
@@ -49,7 +66,7 @@
       "statusCode": 301
     },
     {
-      "source": "/:section(about|approach|services|menu|banana-menu|venues|gallery|testimonials|contact|weddings|corporate|house-party|faq|quick-quote|review)/",
+      "source": "/:section(about|approach|services|menu|banana-menu|venues|gallery|testimonials|contact|weddings|corporate|house-party|faq|quick-quote|review|callback)/",
       "destination": "/:section",
       "statusCode": 301
     },
@@ -72,11 +89,16 @@
       "source": "/traditional-banana-leaf-catering/index.html",
       "destination": "/traditional-banana-leaf-catering/",
       "statusCode": 301
+    },
+    {
+      "source": "/images/review-qr.svg",
+      "destination": "/images/flavor-fusion-review-qr.svg",
+      "statusCode": 301
     }
   ],
   "rewrites": [
     {
-      "source": "/:section(about|approach|services|menu|banana-menu|venues|gallery|testimonials|contact|weddings|corporate|house-party|faq|quick-quote|review)",
+      "source": "/:section(about|approach|services|menu|banana-menu|venues|gallery|testimonials|contact|weddings|corporate|house-party|faq|quick-quote|review|callback)",
       "destination": "/index.html"
     }
   ]
