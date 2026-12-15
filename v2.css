@@ -86,11 +86,15 @@
 }
 .culinary-traditions .banana-tab {
   grid-column: auto; min-width: 0; min-height: 46px; margin: 0; padding: 8px;
-  border: 1px solid var(--v2-rule); white-space: normal; text-align: center;
+  border: 1px solid var(--v2-rule); white-space: normal; text-align: center; transition: none;
 }
 .culinary-traditions .banana-tab.active {
   background: var(--v2-ink); color: var(--v2-ivory); border-color: var(--v2-ink);
 }
+.culinary-traditions .banana-tab:hover:not(.active) {
+  background: #ede4d3; border: 1px solid var(--v2-gold);
+}
+.culinary-traditions .banana-tab:focus-visible { outline: 2px solid var(--v2-gold); outline-offset: 2px; }
 .culinary-traditions .banana-panel.active {
   padding: clamp(18px, 3.8vw, 42px); animation: none; transition: none;
 }
