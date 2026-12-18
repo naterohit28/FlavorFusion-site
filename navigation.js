@@ -119,7 +119,26 @@ const sectionPaths = new Map([...document.querySelectorAll('[data-section-route]
   section.id === 'top' ? '/' : `/${section.id}`, section
 ]));
 
+function keepReviewInView(section) {
+  // Fonts, the gallery and the review list can finish loading after the initial jump.
+  // Stop following layout changes as soon as the visitor takes control.
+  if (!('ResizeObserver' in window)) return;
+  const controller = new AbortController();
+  const observer = new ResizeObserver(() => {
+    if (location.pathname === '/review') section.scrollIntoView({ block: 'start', behavior: 'instant' });
+  });
+  const stop = () => {
+    observer.disconnect();
+    controller.abort();
+  };
+  for (const event of ['pointerdown', 'touchstart', 'wheel', 'keydown', 'popstate', 'hashchange', 'pagehide']) {
+    window.addEventListener(event, stop, { signal: controller.signal, passive: true });
+  }
+  observer.observe(section.closest('main'));
+}
+
 function scrollToSection(section, behavior, moveFocus = false) {
+  if (section.id === 'review') keepReviewInView(section);
   if (moveFocus) {
     section.setAttribute('tabindex', '-1');
     section.focus({ preventScroll: true });
@@ -177,7 +196,7 @@ if (sectionPaths.size) {
 // The footer and contact section already provide WhatsApp links.
 const floatingContact = document.querySelector('.wa-float');
 const contactSection = document.querySelector('#contact');
-if (floatingContact && contactSection && 'IntersectionObserver' in window) {
+if (floatingContact && 'IntersectionObserver' in window) {
   const visibleSections = new Set();
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
@@ -186,7 +205,7 @@ if (floatingContact && contactSection && 'IntersectionObserver' in window) {
     });
     floatingContact.hidden = visibleSections.size > 0;
   });
-  observer.observe(contactSection);
+  if (contactSection) observer.observe(contactSection);
   const footer = document.querySelector('footer');
   if (footer) observer.observe(footer);
 }

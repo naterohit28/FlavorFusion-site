@@ -121,7 +121,8 @@ if (publicReviews) {
     }
   }
   more.addEventListener('click', loadReviews);
-  if (location.pathname === '/faq' || location.hash === '#faq') {
+  // Reserve the review list before navigation positions a direct review or FAQ link.
+  if (['/review', '/faq'].includes(location.pathname) || ['#review', '#faq'].includes(location.hash)) {
     loadReviews();
   } else if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {
