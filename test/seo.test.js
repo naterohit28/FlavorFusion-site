@@ -7,7 +7,7 @@ import { json } from '../lib/v2-http.js';
 const origin = 'https://www.flavorfusioncaterer.com';
 const read = path => readFileSync(new URL('..' + path, import.meta.url), 'utf8');
 const paths = ['/', '/wedding-catering-mumbai/', '/corporate-event-catering/',
-  '/house-party-catering/', '/traditional-banana-leaf-catering/', '/privacy/'];
+  '/house-party-catering/', '/traditional-banana-leaf-catering/', '/privacy/', '/premium-catering-mumbai/'];
 const pages = paths.map(path => read(path + 'index.html'));
 const attr = (tag, key) => tag.match(new RegExp(' ' + key + '="([^"]*)"'))?.[1];
 const schema = html => JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
@@ -113,4 +113,28 @@ test('regional menu and FAQ markup reflect actual tabs and customer answers', ()
 
 test('API JSON responses opt out of indexing', () => {
   assert.equal(json({}).headers.get('X-Robots-Tag'), 'noindex');
+});
+
+test('premium menu links, WhatsApp menu names and structured data stay in sync', () => {
+  const path = '/premium-catering-mumbai/';
+  assert.ok(pages[0].includes('href="' + path + '">Premium Menus</a>'));
+  const html = read(path + 'index.html');
+  const service = graph.find(item => item.hasOfferCatalog).hasOfferCatalog.itemListElement
+    .find(o => o.itemOffered.url === origin + path).itemOffered;
+  const entities = schema(html)['@graph'];
+  assert.equal(service['@id'], entities.find(item => item['@type'] === 'Service')['@id']);
+  const menu = entities.find(item => item['@type'] === 'Menu');
+  const cards = [...html.matchAll(/<details class="full-menu">([\s\S]*?)<\/details>/g)];
+  assert.equal(cards.length, 6);
+  const quoteScript = read('/growth.js');
+  const ids = cards.map(([, card], index) => {
+    const [, name, description] = card.match(/<summary><span>(.*?)<\/span><small>(.*?)<\/small><\/summary>/);
+    const [, id] = card.match(/href="\/quick-quote\?menu=([a-z-]+)"/);
+    assert.equal(menu.hasMenuSection[index].name, clean(name));
+    assert.equal(menu.hasMenuSection[index].description, clean(description));
+    assert.ok(quoteScript.includes("['" + id + "', '" + clean(name) + "']"), id);
+    return id;
+  });
+  assert.equal(new Set(ids).size, cards.length);
+  assert.doesNotMatch(html, /₹|\.pdf\b|per guest|per plate/i);
 });
