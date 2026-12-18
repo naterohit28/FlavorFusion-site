@@ -120,6 +120,7 @@ body.menu-open { overflow: hidden; }
 /* ---------- 5. Hero and about ---------- */
 .hero { padding-block: clamp(32px, 4.5vw, 68px) var(--space); }
 .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(28px, 4.5vw, 64px); align-items: center; }
+.hero h1 { font-size: clamp(2.125rem, 4.5vw, 3.875rem); }
 .hero-lead { max-width: 42ch; margin-top: 22px; font-size: 1.125rem; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
 .hero-art { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
@@ -431,6 +432,7 @@ textarea { resize: vertical; }
   .header-inner { min-height: 74px; gap: 12px; }
   .logo-img { width: 134px; }
   .hero .wrap, .story, .package-grid, .culinary-panel-body, .service-hero-inner, .service-columns, .service-extras, .steps, .review-panel, .contact-methods { grid-template-columns: minmax(0, 1fr); }
+  .hero h1 { font-size: clamp(1.875rem, 9.5vw, 2.25rem); }
   .hero-actions .btn { flex: 1 1 200px; }
   .story .framed img, .culinary-photo img { aspect-ratio: 1; }
   .framed::before { right: -10px; bottom: -10px; }
