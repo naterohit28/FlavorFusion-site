@@ -164,6 +164,41 @@ body.menu-open { overflow: hidden; }
 .package.dark .package-highlight { color: var(--gold-band); }
 .menu-section-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 28px; margin-top: 10px; }
 
+.premium-preview { margin-top: clamp(36px, 4vw, 56px); text-align: center; }
+.premium-preview h2 { font-size: clamp(2rem, 3.2vw, 2.625rem); }
+.premium-preview > p { margin-top: 10px; color: var(--charcoal); }
+.premium-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 14px;
+  margin-block: 26px;
+}
+.premium-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: center;
+  gap: 8px 12px;
+  padding: clamp(18px, 2vw, 26px);
+  background: var(--cream);
+  text-decoration: none;
+  text-align: left;
+}
+.premium-card h3 { max-width: 10.6em; font-size: clamp(1.25rem, 1.75vw, 1.5rem); line-height: 1.25; }
+.premium-card p { grid-column: 1 / -1; color: var(--text); font-size: .975rem; line-height: 1.45; }
+.premium-card::after { grid-area: 1 / 2; align-self: center; color: var(--gold-text); }
+.premium-card:is(:hover, :focus-visible) { box-shadow: inset 0 0 0 1px var(--gold-text); }
+.premium-card:is(:hover, :focus-visible) h3 { color: var(--gold-text); }
+@media (max-width: 980px) {
+  .premium-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 670px) {
+  .premium-grid { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; gap: 10px; margin-block: 20px; }
+  .premium-card { padding: 16px 18px; gap: 6px 10px; }
+  .premium-card h3 { max-width: none; }
+  .premium-preview .btn { width: 100%; }
+}
+
 .table-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .table-card { display: flex; flex-direction: column; gap: 14px; padding: clamp(26px, 2.6vw, 34px); border: 1px solid var(--rule); background: var(--white); }
 .table-card.dark { border-color: var(--charcoal); background: var(--charcoal); }

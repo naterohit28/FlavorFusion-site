@@ -171,6 +171,11 @@ if (sectionPaths.size) {
 
   document.addEventListener('click', event => {
     const link = followedLink(event);
+    // Back from a full menu should return to the preview, even when the link has a query.
+    if (link?.closest('.premium-preview')) {
+      history.replaceState({ ...history.state, sectionScrollY: window.scrollY }, '');
+      return;
+    }
     if (!link || link.origin !== location.origin || link.hash || link.search) return;
     const section = sectionPaths.get(link.pathname);
     if (!section) return;

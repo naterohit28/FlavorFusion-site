@@ -126,10 +126,18 @@ test('premium menu links, WhatsApp menu names and structured data stay in sync',
   const menu = entities.find(item => item['@type'] === 'Menu');
   const cards = [...html.matchAll(/<details class="full-menu">([\s\S]*?)<\/details>/g)];
   assert.equal(cards.length, 6);
+  const preview = pages[0].match(/<section class="premium-preview"[^>]*>([\s\S]*?)<\/section>/)[1];
+  assert.ok(preview.includes('href="' + path + '">Explore Full Premium Menus</a>'));
+  assert.ok(preview.includes('include a grazing table setup'));
+  const links = [...preview.matchAll(/<a class="premium-card arrow" href="([^"]+)">\s*<h3>([^<]+)<\/h3>\s*<p>([^<]+)<\/p>/g)];
+  assert.equal(links.length, cards.length);
   const quoteScript = read('/growth.js');
   const ids = cards.map(([, card], index) => {
     const [, name, description] = card.match(/<summary><span>(.*?)<\/span><small>(.*?)<\/small><\/summary>/);
     const [, id] = card.match(/href="\/quick-quote\?menu=([a-z-]+)"/);
+    assert.equal(links[index][1], path + '?menu=' + id);
+    assert.equal(links[index][2], name);
+    assert.ok(card.includes('<li>Grazing table setup</li>'));
     assert.equal(menu.hasMenuSection[index].name, clean(name));
     assert.equal(menu.hasMenuSection[index].description, clean(description));
     assert.ok(quoteScript.includes("['" + id + "', '" + clean(name) + "']"), id);
