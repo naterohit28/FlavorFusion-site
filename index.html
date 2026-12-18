@@ -26,8 +26,16 @@
 <link rel="preload" as="image" imagesrcset="/images/optimized/brass-garden-buffet-400-4a82a6fe.webp 400w, /images/optimized/brass-garden-buffet-640-73bcab95.webp 640w, /images/optimized/brass-garden-buffet-720-a9260b93.webp 720w, /images/optimized/brass-garden-buffet.webp 960w" imagesizes="(max-width: 760px) 90vw, (max-width: 1333px) 45vw, 600px" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>
+// Reserve space before deferred forms initialise above a direct section link.
+if (['/faq', '/quick-quote', '/callback', '/contact'].includes(location.pathname)) {
+  const root = document.documentElement;
+  root.dataset.initialSection = location.pathname.slice(1);
+  document.addEventListener('DOMContentLoaded', () => { delete root.dataset.initialSection; }, { once: true });
+}
+</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&amp;family=Public+Sans:wght@400;500;600&amp;display=swap">
-<link rel="stylesheet" href="/site.css?v=10">
+<link rel="stylesheet" href="/site.css?v=11">
 <meta name="theme-color" content="#fdfcf8">
 <link rel="icon" type="image/svg+xml" href="/images/logo.svg">
 <script src="/v2-public.js?v=3" defer></script>

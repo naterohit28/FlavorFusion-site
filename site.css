@@ -278,9 +278,9 @@ textarea { resize: vertical; }
 .review-qr figcaption { display: grid; gap: 0; padding-top: 8px; }
 .review-qr figcaption a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; }
 /* Keep deep links below the review form stable during initialisation. */
-@media (scripting: enabled) {
-  #review-withdraw[hidden] + #review-form[hidden] { display: block !important; visibility: hidden; }
-}
+[data-initial-section] #review-withdraw[hidden] + #review-form[hidden],
+[data-initial-section] #quote-form[hidden],
+[data-initial-section="faq"] #reviews-empty[hidden],
 #published-reviews[aria-busy="true"]:empty + .reviews-empty[hidden] { display: block !important; visibility: hidden; }
 .reviews-empty { max-width: 60ch; margin: 0 auto 32px; text-align: center; }
 
