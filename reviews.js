@@ -92,6 +92,7 @@ if (publicReviews) {
   const more = document.querySelector('#more-reviews');
   let cursor = null;
   async function loadReviews() {
+    publicReviews.setAttribute('aria-busy', 'true');
     more.disabled = true;
     try {
       const result = await ffJson('/api/reviews' + (cursor ? '?after=' + encodeURIComponent(cursor) : ''));
@@ -115,11 +116,14 @@ if (publicReviews) {
     } catch {
       // The submission form and static contact details remain available.
     } finally {
+      publicReviews.removeAttribute('aria-busy');
       more.disabled = false;
     }
   }
   more.addEventListener('click', loadReviews);
-  if ('IntersectionObserver' in window) {
+  if (location.pathname === '/faq' || location.hash === '#faq') {
+    loadReviews();
+  } else if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {
       if (entries.some(entry => entry.isIntersecting)) {
         observer.disconnect();

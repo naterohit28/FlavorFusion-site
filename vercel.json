@@ -91,6 +91,16 @@
       "statusCode": 301
     },
     {
+      "source": "/privacy/index.html",
+      "destination": "/privacy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:page(wedding-catering-mumbai|corporate-event-catering|house-party-catering|traditional-banana-leaf-catering|privacy)",
+      "destination": "/:page/",
+      "statusCode": 301
+    },
+    {
       "source": "/images/review-qr.svg",
       "destination": "/images/flavor-fusion-review-qr.svg",
       "statusCode": 301
