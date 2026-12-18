@@ -138,3 +138,13 @@ test('premium menu links, WhatsApp menu names and structured data stay in sync',
   assert.equal(new Set(ids).size, cards.length);
   assert.doesNotMatch(html, /₹|\.pdf\b|per guest|per plate/i);
 });
+
+test('service links in every footer match the homepage destinations and labels', () => {
+  function services(html) {
+    const nav = html.match(/<nav aria-labelledby="footer-services">([\s\S]+?)<\/nav>/)[1];
+    return [...nav.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)].map(([, path, name]) => [path, name]);
+  }
+  const expected = services(pages[0]);
+  assert.ok(expected.length);
+  pages.forEach((html, index) => assert.deepEqual(services(html), expected, paths[index]));
+});
