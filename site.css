@@ -264,8 +264,11 @@ textarea { resize: vertical; }
 .contact-methods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; max-width: 900px; margin: 34px auto; text-align: center; }
 .contact-methods h3 { margin-bottom: 4px; font-size: 1.35rem; }
 .contact-methods a { display: inline-block; padding-block: 6px; }
-/* Offset review links in addition to the shared sticky header scroll padding. */
-#review, #review-title { scroll-margin-top: 12px; }
+/* Review jumps use the full offset. Native fragment jumps must count the header only once. */
+#review, #review-title { scroll-margin-top: calc(var(--header-height) + 28px); }
+@media (scripting: none) {
+  html:has(#review:target, #review-title:target) { scroll-padding-top: 0; }
+}
 .review-panel { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: clamp(24px, 4vw, 44px); align-items: start; }
 .review-rating { margin-bottom: 18px; border: 0; }
 .review-rating-options { display: flex; flex-wrap: wrap; gap: 8px; }

@@ -119,13 +119,19 @@ const sectionPaths = new Map([...document.querySelectorAll('[data-section-route]
   section.id === 'top' ? '/' : `/${section.id}`, section
 ]));
 
+function alignReview(section, behavior) {
+  // Use a document coordinate so this jump works even when root scroll padding is ignored.
+  const offset = parseFloat(getComputedStyle(section).scrollMarginTop);
+  window.scrollTo({ top: window.scrollY + section.getBoundingClientRect().top - offset, behavior });
+}
+
 function keepReviewInView(section) {
   // Fonts, the gallery and the review list can finish loading after the initial jump.
   // Stop following layout changes as soon as the visitor takes control.
   if (!('ResizeObserver' in window)) return;
   const controller = new AbortController();
   const observer = new ResizeObserver(() => {
-    if (location.pathname === '/review') section.scrollIntoView({ block: 'start', behavior: 'instant' });
+    if (location.pathname === '/review') alignReview(section, 'instant');
   });
   const stop = () => {
     observer.disconnect();
@@ -135,6 +141,7 @@ function keepReviewInView(section) {
     window.addEventListener(event, stop, { signal: controller.signal, passive: true });
   }
   observer.observe(section.closest('main'));
+  if (header) observer.observe(header);
 }
 
 function scrollToSection(section, behavior, moveFocus = false) {
@@ -144,12 +151,13 @@ function scrollToSection(section, behavior, moveFocus = false) {
     section.focus({ preventScroll: true });
   }
   if (section.id === 'top') window.scrollTo({ top: 0, behavior });
+  else if (section.id === 'review') alignReview(section, behavior);
   else section.scrollIntoView({ block: 'start', behavior });
 }
 
 function sectionAtCurrentUrl() {
   if (location.hash) {
-    const legacyId = location.hash.slice(1);
+    const legacyId = location.hash === '#review-title' ? 'review' : location.hash.slice(1);
     const path = legacyId === 'top' ? '/' : legacyId === 'social' ? '/house-party' : `/${legacyId}`;
     const section = sectionPaths.get(path);
     if (section) history.replaceState(history.state, '', path + location.search);
