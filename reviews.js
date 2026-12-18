@@ -111,6 +111,7 @@ if (publicReviews) {
       }));
       cursor = result.next;
       more.hidden = !cursor;
+      document.querySelector('#reviews-empty').hidden = publicReviews.childElementCount > 0;
     } catch {
       // The submission form and static contact details remain available.
     } finally {
