@@ -81,6 +81,29 @@ const requestedCuisine = new URLSearchParams(location.search).get('region');
 const requestedMenuTab = menuTabs.find(tab => tab.dataset.menu === requestedCuisine);
 if (requestedMenuTab) selectTraditionalMenu(requestedMenuTab);
 
+// Small tab groups, such as the grazing table explorer.
+document.querySelectorAll('[data-tabs]').forEach(group => {
+  const tabs = [...group.querySelectorAll('[role="tab"]')];
+  const select = tab => tabs.forEach(item => {
+    const on = item === tab;
+    item.classList.toggle('active', on);
+    item.setAttribute('aria-selected', String(on));
+    item.tabIndex = on ? 0 : -1;
+    document.getElementById(item.getAttribute('aria-controls')).hidden = !on;
+  });
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => select(tab));
+    tab.addEventListener('keydown', event => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+      if (!step) return;
+      event.preventDefault();
+      const next = tabs[(index + step + tabs.length) % tabs.length];
+      select(next);
+      next.focus();
+    });
+  });
+});
+
 // Keep focused anchors clear of the header at every viewport and zoom level.
 const header = document.querySelector('.header');
 if (header) {

@@ -19,11 +19,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&amp;family=Public+Sans:wght@400;500;600&amp;display=swap">
-<link rel="stylesheet" href="/site.css?v=7">
+<link rel="stylesheet" href="/site.css?v=8">
 <meta name="theme-color" content="#fdfcf8">
 <link rel="icon" type="image/svg+xml" href="/images/logo.svg">
 <script src="/v2-public.js?v=3" defer></script>
-<script src="/navigation.js?v=v2-culinary" defer></script>
+<script src="/navigation.js?v=v3" defer></script>
 <script src="/growth.js?v=v2-culinary" defer></script>
 <script src="/reviews.js?v=v4" defer></script>
 <script type="application/ld+json">
@@ -167,6 +167,14 @@
         <img src="/images/optimized/maharashtrian-banana-leaf.webp" width="500" height="601" alt="Maharashtrian meal on a banana leaf" loading="lazy">
       </article>
     </div>
+    <div class="upcoming-bar">
+      <div>
+        <p class="upcoming-badge">Upcoming · Enquiries Open</p>
+        <h3>Grazing Tables and Styled Food Counters</h3>
+        <p>Intimate gatherings, cocktail evenings and premium buffet counter upgrades across Mumbai, Navi Mumbai and Thane.</p>
+      </div>
+      <a class="text-link arrow" href="/grazing-tables">Discuss Your Grazing Table</a>
+    </div>
     <div class="service-extras">
       <article><h3><a href="/menu">Live Counters</a></h3><p>Chaat made to order while guests chat in the queue. Tell us how much space the venue has and we’ll work out which counters fit.</p></article>
       <article><h3><a href="/house-party">Desserts</a></h3><p>A warm payasa on the leaf, or a full dessert table. It’s the part of the meal people talk about on the way home.</p></article>
@@ -232,6 +240,63 @@
       </article>
     </div>
     <p class="menu-service-link"><a class="text-link arrow" href="/house-party-catering/">More on House Party Catering</a></p>
+  </div>
+</section>
+
+<section class="section" id="grazing-tables" data-section-route aria-labelledby="grazing-title">
+  <div class="wrap">
+    <div class="grazing">
+      <div class="grazing-copy">
+        <p class="grazing-eyebrow">Grazing and Styled Tables by Flavor Fusion</p>
+        <h2 id="grazing-title">Grazing Tables and Styled Food Counters</h2>
+        <p class="grazing-lead">A different way to bring people together over food.</p>
+        <p>Small bites, Indian favourites, international flavours and food displays that become part of the celebration.</p>
+        <p>We’re putting together a grazing table collection for house parties, cocktail evenings, festive gatherings and bigger events across Mumbai, Navi Mumbai and Thane.</p>
+        <ul>
+          <li>Indian, Continental and fusion menu ideas</li>
+          <li>Jain selections, planned and prepared separately</li>
+          <li>Welcome drinks, starters, chaat and dessert displays</li>
+          <li>Table styling planned around your occasion</li>
+          <li>A grazing table on its own, or added to a full buffet</li>
+        </ul>
+        <p class="grazing-notice">We’re taking enquiries now for our upcoming grazing table collection. Menus and availability are still to be confirmed.</p>
+        <p class="grazing-quote-note">Every grazing table is designed around your guest count, menu, venue and preferred style. Please contact us for a customised quotation.</p>
+        <a class="btn btn-primary" href="/quick-quote?occasion=grazing&amp;menu=grazing-table" data-quote-menu="Grazing Table / Styled Food Counter (Upcoming)">Discuss Your Grazing Table</a>
+      </div>
+      <div class="grazing-photos">
+        <figure class="wide"><img src="/images/optimized/dessert-display.webp" width="800" height="869" alt="Dessert counter with tiered stands of small sweets" loading="lazy"><figcaption>Tiered dessert counter</figcaption></figure>
+        <figure><img src="/images/optimized/pani-puri-station.webp" width="735" height="936" alt="Pani puri served in small glasses at a live counter" loading="lazy"><figcaption>Chaat in individual glasses</figcaption></figure>
+        <figure><img src="/images/optimized/event-6.webp" width="680" height="811" alt="Chef finishing a fruit platter beside towers of sweets" loading="lazy"><figcaption>Fruit platter and sweet towers</figcaption></figure>
+      </div>
+    </div>
+    <div class="grazing-explorer" data-tabs>
+      <div class="grazing-tabs" role="tablist" aria-label="Grazing tables and counters">
+        <button class="grazing-tab active" type="button" role="tab" id="grazing-tab-collections" aria-controls="grazing-panel-collections" aria-selected="true">Grazing Collections</button>
+        <button class="grazing-tab" type="button" role="tab" id="grazing-tab-counters" aria-controls="grazing-panel-counters" aria-selected="false" tabindex="-1">Styled Buffet Counters</button>
+      </div>
+      <div class="grazing-panel" role="tabpanel" id="grazing-panel-collections" aria-labelledby="grazing-tab-collections">
+        <div class="grazing-grid">
+          <article><h4>Indian Grazing Table</h4><p class="grazing-stage">First to launch</p><p>Farsan, kebabs, chaat, regional snacks and Indian sweets.</p></article>
+          <article><h4>Fusion Grazing Table</h4><p class="grazing-stage">First to launch · Limited</p><p>Indian flavours with international presentation.</p></article>
+          <article><h4>Styled Buffet Counters</h4><p class="grazing-stage">First to launch</p><p>Individual food counters, dressed up for 50 to 500 guests.</p></article>
+          <article><h4>Continental Grazing Table</h4><p class="grazing-stage">Coming later</p><p>Cheese, crackers, dips, breads, tartlets and small bites.</p></article>
+          <article><h4>Jain Grazing Table</h4><p class="grazing-stage">Coming later</p><p>Jain selections, planned and prepared separately.</p></article>
+        </div>
+      </div>
+      <div class="grazing-panel" role="tabpanel" id="grazing-panel-counters" aria-labelledby="grazing-tab-counters" hidden>
+        <div class="grazing-grid">
+          <article><h4>Welcome Drinks</h4><p>Botanical and tropical mocktail bar.</p></article>
+          <article><h4>Starters</h4><p>Indian and fusion small bites.</p></article>
+          <article><h4>Chaat</h4><p>Mumbai chaat in individual portions.</p></article>
+          <article><h4>Salads</h4><p>Mediterranean, Indian and international salad bar.</p></article>
+          <article><h4>Desserts</h4><p>Mini dessert cups, pastries and fusion sweets.</p></article>
+          <article><h4>Mithai</h4><p>Indian mithai, laid out in a modern way.</p></article>
+          <article><h4>Fruits</h4><p>Seasonal and exotic fruit.</p></article>
+          <article><h4>Ice Cream</h4><p>Ice cream and kulfi station.</p></article>
+          <article><h4>Mukhwas</h4><p>Mouth fresheners for after the meal.</p></article>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -641,6 +706,7 @@
             <option value="corporate">Corporate event</option>
             <option value="home">House party or family celebration</option>
             <option value="traditional">Traditional or festive gathering</option>
+            <option value="grazing">Grazing table (upcoming)</option>
             <option value="other">Other occasion</option>
           </select>
         </div>
