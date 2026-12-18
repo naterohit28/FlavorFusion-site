@@ -138,10 +138,11 @@ body.menu-open { overflow: hidden; }
 /* ---------- 6. Services and packages ---------- */
 .service-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(18px, 2vw, 28px); }
 .service-card { position: relative; display: flex; flex-direction: column; }
-.service-card > div { order: 2; flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding-top: 20px; }
+.service-card > .service-link { color: inherit; text-decoration: none; order: 2; flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding-top: 20px; }
 .service-card h3 { font-size: 1.5rem; }
 .service-card p { font-size: 1rem; line-height: 1.65; }
-.service-card .text-link { margin-top: auto; }
+.service-card .text-link { margin-top: auto; color: var(--charcoal); }
+.service-link:hover .text-link { color: var(--gold-text); }
 .service-card .text-link::before { content: ""; position: absolute; inset: 0; }
 .service-card img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
 .service-extras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px clamp(26px, 4vw, 56px); margin-top: clamp(36px, 4.5vw, 60px); padding-top: clamp(28px, 3vw, 40px); border-top: 1px solid var(--rule); }
@@ -276,6 +277,11 @@ textarea { resize: vertical; }
 .review-qr img { width: 100%; max-width: 240px; margin-inline: auto; padding: 14px; border: 1px solid var(--rule); background: var(--white); }
 .review-qr figcaption { display: grid; gap: 0; padding-top: 8px; }
 .review-qr figcaption a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; }
+/* Keep deep links below the review form stable during initialisation. */
+@media (scripting: enabled) {
+  #review-withdraw[hidden] + #review-form[hidden] { display: block !important; visibility: hidden; }
+}
+#published-reviews[aria-busy="true"]:empty + .reviews-empty[hidden] { display: block !important; visibility: hidden; }
 .reviews-empty { max-width: 60ch; margin: 0 auto 32px; text-align: center; }
 
 /* ---------- 10. Footer ---------- */

@@ -1,0 +1,116 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+import sharp from 'sharp';
+import { json } from '../lib/v2-http.js';
+
+const origin = 'https://www.flavorfusioncaterer.com';
+const read = path => readFileSync(new URL('..' + path, import.meta.url), 'utf8');
+const paths = ['/', '/wedding-catering-mumbai/', '/corporate-event-catering/',
+  '/house-party-catering/', '/traditional-banana-leaf-catering/', '/privacy/'];
+const pages = paths.map(path => read(path + 'index.html'));
+const attr = (tag, key) => tag.match(new RegExp(' ' + key + '="([^"]*)"'))?.[1];
+const schema = html => JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
+const clean = text => text.replace(/<[^>]*>/g, '').replaceAll('&amp;', '&');
+const graph = schema(pages[0])['@graph'];
+
+test('sitemap covers canonical public pages and their content photos', () => {
+  const sitemap = read('/sitemap.xml');
+  assert.ok(read('/robots.txt').includes('Sitemap: ' + origin + '/sitemap.xml'));
+  const entries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(m => m[1]);
+  const urls = entries.map(entry => entry.match(/<loc>(.*?)<\/loc>/)[1]);
+  assert.deepEqual(urls.toSorted(), paths.map(p => origin + p).sort());
+  pages.forEach((html, i) => {
+    const url = origin + paths[i];
+    assert.ok(html.includes('<link rel="canonical" href="' + url + '">'));
+    const photos = [...html.matchAll(/<img [^>]*\.webp[^>]*>/g)]
+      .filter(([tag]) => attr(tag, 'alt')).map(([tag]) => origin + attr(tag, 'src'));
+    const indexed = [...entries[urls.indexOf(url)].matchAll(/<image:loc>(.*?)<\/image:loc>/g)].map(m => m[1]);
+    assert.deepEqual(indexed.sort(), [...new Set(photos)].sort());
+  });
+});
+
+test('unique titles and summaries, indexability and correct share images', async () => {
+  const titles = new Set(), summaries = new Set();
+  for (const [i, html] of pages.entries()) {
+    const meta = Object.fromEntries([...html.matchAll(/<meta (?:name|property)="([^"]+)" content="([^"]+)">/g)]
+      .map(([, key, value]) => [key, value]));
+    const title = html.match(/<title>([^<]+)<\/title>/)[1];
+    titles.add(title);
+    summaries.add(meta.description);
+    assert.equal(html.match(/<h1\b/g).length, 1);
+    assert.match(meta.robots, /^index, follow, max-image-preview:large$/);
+    assert.equal(meta['og:url'], origin + paths[i]);
+    for (const key of ['og', 'twitter']) {
+      assert.equal(meta[key + ':title'], title);
+      assert.equal(meta[key + ':description'], meta.description);
+      assert.ok(meta[key + ':image:alt']);
+      assert.equal(meta[key + ':image'], meta['og:image']);
+    }
+    const image = new URL(meta['og:image']);
+    assert.equal(image.origin, origin);
+    const photo = await sharp('.' + image.pathname).metadata();
+    assert.equal(photo.format, 'jpeg');
+    assert.equal(photo.width, Number(meta['og:image:width']));
+    assert.equal(photo.height, Number(meta['og:image:height']));
+  }
+  assert.equal(titles.size, pages.length);
+  assert.equal(summaries.size, pages.length);
+});
+
+test('responsive source widths, fallback dimensions and hero preload match', async () => {
+  for (const html of pages) {
+    for (const [tag] of html.matchAll(/<img src="[^"]+\.webp"[^>]*>/g)) {
+      const photo = await sharp('.' + attr(tag, 'src')).metadata();
+      assert.equal(photo.width, Number(attr(tag, 'width')));
+      assert.equal(photo.height, Number(attr(tag, 'height')));
+      assert.ok(attr(tag, 'sizes'));
+      assert.notEqual(attr(tag, 'alt'), undefined);
+      for (const candidate of attr(tag, 'srcset').split(', ')) {
+        const [file, width] = candidate.split(' ');
+        const variant = await sharp('.' + file).metadata();
+        assert.equal(variant.width + 'w', width, file);
+        assert.ok(Math.abs(variant.height - variant.width * photo.height / photo.width) < 1);
+      }
+      if (attr(tag, 'fetchpriority') === 'high') {
+        const preload = html.match(/<link rel="preload" as="image"[^>]+>/)[0];
+        assert.equal(attr(preload, 'imagesrcset'), attr(tag, 'srcset'));
+        assert.equal(attr(preload, 'imagesizes'), attr(tag, 'sizes'));
+      } else assert.equal(attr(tag, 'loading'), 'lazy');
+    }
+  }
+});
+
+test('service links, business catalogue and breadcrumb paths agree', () => {
+  const business = graph.find(item => item['@type'] === 'FoodEstablishment');
+  const offers = business.hasOfferCatalog.itemListElement.map(o => o.itemOffered);
+  const links = [...pages[0].matchAll(/<a class="service-link" href="([^"]+)"><h3>([^<]+)<\/h3>/g)];
+  assert.equal(links.length, 4);
+  for (const [, path, heading] of links) {
+    assert.ok(heading.length > 8);
+    const url = origin + path;
+    const entities = schema(read(path + 'index.html'))['@graph'];
+    const service = entities.find(item => item['@type'] === 'Service');
+    const crumbs = entities.find(item => item['@type'] === 'BreadcrumbList');
+    assert.equal(service.provider['@id'], business['@id']);
+    assert.equal(service['@id'], offers.find(item => item.url === url)['@id']);
+    assert.deepEqual(crumbs.itemListElement.map(item => item.item), [origin + '/', url]);
+  }
+});
+
+test('regional menu and FAQ markup reflect actual tabs and customer answers', () => {
+  const menu = graph.find(item => item.hasMenu).hasMenu;
+  const tabs = [...pages[0].matchAll(/<button [^>]*data-menu="([^"]+)"[^>]*>([^<]+)<\/button>/g)];
+  assert.equal(tabs.length, 6);
+  assert.deepEqual(menu.hasMenuSection.map(s => [s.name, s.url]),
+    tabs.map(([, key, title]) => [title, origin + '/banana-menu?region=' + key]));
+  const faq = graph.find(item => item['@type'] === 'FAQPage');
+  const answers = [...pages[0].matchAll(/<details><summary>(.*?)<\/summary><p>(.*?)<\/p><\/details>/g)];
+  assert.ok(answers.length);
+  assert.deepEqual(faq.mainEntity.map(q => [q.name, q.acceptedAnswer.text]),
+    answers.map(([, q, answer]) => [clean(q), clean(answer)]));
+});
+
+test('API JSON responses opt out of indexing', () => {
+  assert.equal(json({}).headers.get('X-Robots-Tag'), 'noindex');
+});
