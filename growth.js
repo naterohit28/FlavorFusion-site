@@ -10,7 +10,16 @@ if (quoteForm) {
   const menuLink = [...document.querySelectorAll('a[data-quote-menu]')].find(link =>
     new URL(link.href).searchParams.get('menu') === menuId
   );
-  const selectedMenu = menuLink?.dataset.quoteMenu;
+  // The premium links live on a separate page. Only accept known menu IDs.
+  const premiumMenus = new Map([
+    ['royal-heritage', 'The Royal Heritage Experience'],
+    ['imperial-fusion', 'The Imperial Fusion Feast'],
+    ['satvik-heritage', 'The Satvik Heritage Collection'],
+    ['grand-luxe', 'The Grand Luxe Celebration'],
+    ['banana-leaf-heritage', 'The Banana Leaf Heritage Experience'],
+    ['maratha-feast', 'A Time-Honoured Maratha Feast'],
+  ]);
+  const selectedMenu = menuLink?.dataset.quoteMenu ?? premiumMenus.get(menuId);
   if ([...occasion.options].some(option => option.value && option.value === selected)) occasion.value = selected;
   if (selectedMenu) {
     const summary = document.querySelector('#quote-selection');
