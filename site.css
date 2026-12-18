@@ -265,7 +265,7 @@ textarea { resize: vertical; }
 .contact-methods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; max-width: 900px; margin: 34px auto; text-align: center; }
 .contact-methods h3 { margin-bottom: 4px; font-size: 1.35rem; }
 .contact-methods a { display: inline-block; padding-block: 6px; }
-.review-panel { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: clamp(24px, 4vw, 44px); align-items: start; }
+.review-panel { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: clamp(24px, 4vw, 44px); align-items: start; }
 .review-rating { margin-bottom: 18px; border: 0; }
 .review-rating-options { display: flex; flex-wrap: wrap; gap: 8px; }
 .review-rating-options label { position: relative; margin: 0; cursor: pointer; }
@@ -275,7 +275,7 @@ textarea { resize: vertical; }
 .review-comment { grid-column: 1 / -1; }
 .review-status { margin-top: 10px; }
 .review-qr { text-align: center; font-size: .9375rem; line-height: 1.5; }
-.review-qr img { width: 150px; margin-inline: auto; padding: 8px; background: var(--white); }
+.review-qr img { width: 100%; max-width: 240px; margin-inline: auto; padding: 14px; border: 1px solid var(--rule); background: var(--white); }
 .review-qr figcaption { display: grid; gap: 0; padding-top: 8px; }
 .review-qr figcaption a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; }
 .reviews-empty { max-width: 60ch; margin: 0 auto 32px; text-align: center; }
