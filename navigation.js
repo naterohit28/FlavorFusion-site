@@ -111,6 +111,14 @@ if (header) {
     document.documentElement.style.setProperty('--header-height', `${header.getBoundingClientRect().height}px`);
   };
   syncHeaderHeight();
+  // Only the homepage header sits over a photograph.
+  const hero = document.querySelector('.hero');
+  if (hero && 'IntersectionObserver' in window) {
+    const backdrop = new IntersectionObserver(([entry]) => {
+      header.classList.toggle('over-photo', entry.isIntersecting);
+    }, { rootMargin: '-100px 0px 0px' });
+    backdrop.observe(hero);
+  }
   if ('ResizeObserver' in window) new ResizeObserver(syncHeaderHeight).observe(header);
 }
 
