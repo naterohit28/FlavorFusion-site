@@ -31,7 +31,7 @@ img, .btn { border-radius: 0; }
 .header { background: #101110; }
 .header.over-photo { background: linear-gradient(#080806cc, #08080677); border-color: #fff5da45; }
 .menu-open .header { background: var(--cream); }
-.header .logo-img { filter: brightness(0) invert(1); }
+.header .logo-img { background: #fff; padding: 4px 8px; }
 .header-inner { min-height: 86px; }
 .header-actions .btn-primary { background: transparent; color: var(--gold-band); border-color: var(--gold); }
 .header-actions .btn-primary:hover { background: var(--gold); color: var(--cream); }
@@ -121,7 +121,7 @@ img, .btn { border-radius: 0; }
 input, select, textarea { accent-color: var(--gold); }
 .footer { background: #090a09; border-top: 1px solid var(--rule); }
 .footer h2 { color: var(--gold-band); }
-.footer .logo-img { background: #fdfcf8; }
+.footer .logo-img { background: #fff; }
 
 @media (min-width: 981px) {
   #contact .wrap { display: grid; grid-template-columns: minmax(0, 2.4fr) minmax(240px, 1fr); column-gap: 26px; max-width: 1080px; }

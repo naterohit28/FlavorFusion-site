@@ -1,0 +1,79 @@
+/* Daylight option, applied after evening.css. Ivory and sage surfaces, forest and brass details. */
+:root {
+  color-scheme: light;
+  --cream: #fcf8ef;
+  --cream-2: #e0e8da;
+  --cream-3: #edf1e6;
+  --white: #fffdf7;
+  --charcoal: #153e32;
+  --text: #34463d;
+  --gold: #92662d;
+  --gold-text: #795123;
+  --gold-line: #b99b65;
+  --gold-band: #244d3c;
+  --rule: #bac5b3;
+  --field: #687869;
+  --pine: #144033;
+  --brass: #eecb8c;
+}
+a:hover, .nav a:hover { color: var(--gold-text); }
+.header, .header.over-photo { background: #fff; border-color: #d9dace; }
+.nav a { color: var(--charcoal); }
+.header-actions .btn-primary, .btn-primary, .btn-gold, .btn-outline:hover {
+  background: var(--pine); color: #fff; border-color: var(--pine);
+}
+.header-actions .btn-primary:hover, .btn-primary:hover, .btn-gold:hover {
+  color: #fff; background: #275844; border-color: #275844;
+}
+.btn-outline { color: var(--pine); border-color: currentColor; }
+.wa-float .wa-chat:hover { color: #fff; }
+::placeholder { color: #5d6a60; }
+.hero { background: var(--cream); margin: 0; padding: 0; min-height: 0; }
+.hero .wrap {
+  width: 100%; display: grid; grid-template-columns: 52fr 48fr;
+  gap: 0; min-height: clamp(530px, 70svh, 775px); align-items: stretch;
+}
+.hero .wrap > div { padding: 68px 3vw 90px; align-self: center; }
+.hero::before { content: none; }
+.hero-art { position: static; aspect-ratio: auto; min-height: 100%; height: 0; object-position: 50% 58%; }
+.hero h1 { color: var(--pine); font-size: clamp(2.3rem, 4.65vw, 5rem); }
+.hero h1 em { display: block; color: var(--gold-text); }
+.hero-lead { text-shadow: none; color: var(--text); max-width: 43ch; }
+.hero-actions .btn-outline { color: var(--pine); border-color: var(--pine); background: transparent; }
+.hero-actions .btn-outline:hover { color: white; background: var(--pine); }
+.story-jump { left: 26%; color: var(--pine); }
+.story .chapter, .section-head .chapter { color: var(--gold-text); }
+.about, .grazing-grid article, .service-article, #gallery, .other-services a { background: var(--cream-2); }
+#house-party, #faq, .service-columns article { background: var(--cream); }
+#testimonials { background: var(--cream); }
+.numbers { background: var(--pine); border-color: var(--pine); }
+.numbers p, .footer h2 { color: var(--cream); }
+.numbers .text-link, .footer a:hover { color: var(--brass); }
+.package, .premium-card, .culinary-card, .v2-review-grid article,
+#contact .contact-methods, .quote-panel { background: var(--white); }
+.table-card, .review-panel { background: var(--cream-2); }
+.dark, .table-card.dark, .cta-band, .footer {
+  background: var(--pine); color: #f6f2e7;
+  --gold-band: var(--brass); --gold: var(--brass); --charcoal: var(--cream);
+}
+.dark .btn-gold, .cta-band .btn-gold { color: var(--pine); background: var(--brass); border-color: var(--brass); }
+.dark .btn-gold:hover, .cta-band .btn-gold:hover { background: var(--cream); }
+.cta-band h2, .footer a { color: var(--cream); }
+.footer .footer-bottom { border-color: #52705e; }
+@media (min-width: 761px) and (max-width: 1000px) {
+  .hero .wrap > div { padding-inline: 22px; }
+  .hero h1 { font-size: 4.7vw; }
+  .hero-actions { gap: 10px; }
+  .hero-actions .btn { padding-inline: 14px; font-size: .875rem; }
+}
+@media (max-width: 760px) {
+  .hero .wrap { display: flex; flex-direction: column; min-height: 0; }
+  .hero .wrap > div { padding: 36px 20px 32px; width: 100%; }
+  .hero h1 { font-size: clamp(1.875rem, 9.1vw, 3.125rem); }
+  .flourish { margin-bottom: 14px; }
+  .hero-art { height: clamp(230px, 66vw, 390px); min-height: 0; object-position: 50% 54%; }
+  .story-jump { left: 50%; color: #fff; background: #112d23b5; }
+  .story-jump:hover { color: #fff; }
+  .hero-lead { margin-top: 16px; }
+  .hero-actions { margin-top: 20px; }
+}
