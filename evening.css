@@ -105,11 +105,9 @@ img, .btn { border-radius: 0; }
 .service-card img { aspect-ratio: 4 / 5; }
 .upcoming-badge { padding: 0; border: none; background: none; }
 .packages { background: var(--cream-2); }
-.package, .premium-card, .table-card, .culinary-card, .grazing-grid article { background: #212220; }
+.package, .table-card, .culinary-card, .grazing-grid article { background: #212220; }
 .dark, .table-card.dark { background: #30291e; border-color: var(--gold-line); }
 .dark :is(h3, h4) { color: var(--gold-band); }
-.premium-card { border: 1px solid var(--rule); }
-.premium-card::after { color: var(--gold); }
 .banana-tab.active, .grazing-tab.active { color: var(--gold-band); }
 .venue-photos figcaption { text-align: center; }
 .cta-band { background: var(--cream); border: 1px solid var(--gold-line); }
@@ -163,4 +161,12 @@ input, select, textarea { accent-color: var(--gold); }
   .header-inner { padding-inline: 12px; }
   .header .logo-img { width: 108px; }
   .header-actions .btn-primary { padding-inline: 8px; }
+}
+
+.nav { gap: clamp(14px, 1.6vw, 28px); }
+.nav a[href="/premium-catering-mumbai/"] { font-weight: 700; }
+@media (min-width: 1101px) and (max-width: 1200px) {
+  .header-inner { gap: 14px; padding-inline: 18px; }
+  .nav { gap: 13px; }
+  .nav a { font-size: .9rem; }
 }

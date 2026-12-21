@@ -49,7 +49,7 @@ a:hover, .nav a:hover { color: var(--gold-text); }
 .numbers { background: var(--pine); border-color: var(--pine); }
 .numbers p, .footer h2 { color: var(--cream); }
 .numbers .text-link, .footer a:hover { color: var(--brass); }
-.package, .premium-card, .culinary-card, .v2-review-grid article,
+.package, .culinary-card, .v2-review-grid article,
 #contact .contact-methods, .quote-panel { background: var(--white); }
 .table-card, .review-panel { background: var(--cream-2); }
 .dark, .table-card.dark, .cta-band, .footer {

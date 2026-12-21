@@ -179,6 +179,11 @@ if (sectionPaths.size) {
 
   document.addEventListener('click', event => {
     const link = followedLink(event);
+    if (link?.hasAttribute('data-show-collection')) {
+      event.preventDefault();
+      scrollToSection(document.querySelector('.premium-preview'), 'auto', true);
+      return;
+    }
     // Back from a full menu should return to the preview, even when the link has a query.
     if (link?.closest('.premium-preview')) {
       history.replaceState({ ...history.state, sectionScrollY: window.scrollY }, '');
