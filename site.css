@@ -146,10 +146,6 @@ body.menu-open { overflow: hidden; }
 .service-link:hover .text-link { color: var(--gold-text); }
 .service-card .text-link::before { content: ""; position: absolute; inset: 0; }
 .service-card img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
-.service-extras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px clamp(26px, 4vw, 56px); margin-top: clamp(36px, 4.5vw, 60px); padding-top: clamp(28px, 3vw, 40px); border-top: 1px solid var(--rule); }
-.service-extras h3 { font-size: 1.35rem; }
-.service-extras h3 a { text-decoration-color: var(--gold); }
-.service-extras p { margin-top: 8px; font-size: 1rem; }
 
 .packages { background: var(--gold-band); }
 .package-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; }
@@ -482,7 +478,7 @@ textarea { resize: vertical; }
 @media (max-width: 760px) {
   .header-inner { min-height: 74px; gap: 12px; }
   .logo-img { width: 134px; }
-  .hero .wrap, .story, .package-grid, .culinary-panel-body, .service-hero-inner, .service-columns, .service-extras, .steps, .review-panel, .contact-methods { grid-template-columns: minmax(0, 1fr); }
+  .hero .wrap, .story, .package-grid, .culinary-panel-body, .service-hero-inner, .service-columns, .steps, .review-panel, .contact-methods { grid-template-columns: minmax(0, 1fr); }
   .hero h1 { font-size: clamp(1.875rem, 9.5vw, 2.25rem); }
   .hero-actions .btn { flex: 1 1 200px; }
   .story .framed img, .culinary-photo img { aspect-ratio: 1; }

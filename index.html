@@ -37,9 +37,9 @@ if (['/faq', '/quick-quote', '/callback', '/contact'].includes(location.pathname
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&amp;family=Public+Sans:wght@400;500;600&amp;display=swap">
 <link rel="stylesheet" href="/site.css?v=form-icons-1">
 <link rel="stylesheet" href="/form-icons.css?v=1">
-<link rel="stylesheet" href="/evening.css?v=enquiry-1">
+<link rel="stylesheet" href="/evening.css?v=contact-2">
 <link rel="stylesheet" href="/sage.css?v=3">
-<link rel="stylesheet" href="/refinements.css?v=1">
+<link rel="stylesheet" href="/refinements.css?v=2">
 <meta name="theme-color" content="#fcf8ef">
 <link rel="icon" type="image/svg+xml" href="/images/logo.svg">
 <script src="/v2-public.js?v=enquiry-1" defer></script>
@@ -293,7 +293,7 @@ if (['/faq', '/quick-quote', '/callback', '/contact'].includes(location.pathname
 <header class="header" id="header">
   <div class="header-inner">
     <a href="/" class="logo" aria-label="Flavor Fusion home"><img src="/images/optimized/brand-wordmark-v1.svg" class="logo-img" width="376" height="144" alt="Flavor Fusion"></a>
-    <nav class="nav" aria-label="Main navigation"><a href="/about">About</a><a href="/services">Services</a><a href="/premium-catering-mumbai/">Premium Menus</a><a href="/menu">Packages</a><a href="/banana-menu">Regional Menus</a><a href="/venues">Venues</a><a href="/gallery">Gallery</a><a href="/testimonials">Reviews</a></nav>
+    <nav class="nav" aria-label="Main navigation"><a href="/about">About</a><a href="/services">Services</a><a href="/menu">Packages</a><a href="/menu?collection=premium">Premium Menus</a><a href="/banana-menu">Regional Menus</a><a href="/venues">Venues</a><a href="/gallery">Gallery</a><a href="/testimonials">Reviews</a></nav>
     <div class="header-actions">
       <a class="btn btn-outline btn-phone" href="tel:+919819576256" data-phone="0">+91 98195 76256</a>
       <a class="btn btn-primary nav-cta" href="/contact">Plan Your Event</a>
@@ -302,7 +302,7 @@ if (['/faq', '/quick-quote', '/callback', '/contact'].includes(location.pathname
   </div>
 </header>
 <div class="mobile-menu" id="mobileMenu" aria-hidden="true" inert>
-  <nav aria-label="Mobile navigation"><a href="/">Home</a><a href="/about">About</a><a href="/services">Services</a><a href="/premium-catering-mumbai/">Premium Menus</a><a href="/menu">Packages</a><a href="/banana-menu">Regional Menus</a><a href="/venues">Venues</a><a href="/gallery">Gallery</a><a href="/testimonials">Reviews</a></nav>
+  <nav aria-label="Mobile navigation"><a href="/">Home</a><a href="/about">About</a><a href="/services">Services</a><a href="/menu">Packages</a><a href="/menu?collection=premium">Premium Menus</a><a href="/banana-menu">Regional Menus</a><a href="/venues">Venues</a><a href="/gallery">Gallery</a><a href="/testimonials">Reviews</a></nav>
   <a class="btn btn-primary mm-cta" href="/contact">Plan Your Event</a>
 </div>
 <main id="main-content">
@@ -379,11 +379,6 @@ if (['/faq', '/quick-quote', '/callback', '/contact'].includes(location.pathname
       </div>
       <a class="text-link arrow" href="/grazing-tables">Discuss Your Grazing Table</a>
     </div>
-    <div class="service-extras">
-      <article><h3><a href="/menu">Live Counters</a></h3><p>Chaat made to order while guests chat in the queue. Tell us how much space the venue has and we’ll work out which counters fit.</p></article>
-      <article><h3><a href="/house-party">Desserts</a></h3><p>A warm payasa on the leaf, or a full dessert table. It’s the part of the meal people talk about on the way home.</p></article>
-      <article><h3><a href="/corporate-event-catering/">High Tea</a></h3><p>Tea and snacks for a meeting or a get-together. Give us the time and the headcount, and we’ll have it ready for the break.</p></article>
-    </div>
   </div>
 </section>
 
@@ -392,9 +387,9 @@ if (['/faq', '/quick-quote', '/callback', '/contact'].includes(location.pathname
     <div class="section-head"><h2 id="menu-title">Explore Our Menus</h2></div>
     <div class="menu-tabs" role="tablist" aria-label="Catering menus">
         <a role="tab" id="menu-tab-packages" href="/menu" aria-controls="packages" aria-selected="true">Packages</a>
-        <a role="tab" id="menu-tab-premium" href="/menu?collection=premium" aria-controls="premium" aria-selected="false" tabindex="-1">Premium Menus (6)</a>
+        <a role="tab" id="menu-tab-premium" href="/menu?collection=premium" aria-controls="premium" aria-selected="false" tabindex="-1">Premium Menus</a>
         <a role="tab" id="menu-tab-house-party" href="/house-party" aria-controls="house-party" aria-selected="false" tabindex="-1">House Party</a>
-        <a role="tab" id="menu-tab-banana-menu" href="/banana-menu" aria-controls="banana-menu" aria-selected="false" tabindex="-1">Regional Banana-Leaf (6)</a>
+        <a role="tab" id="menu-tab-banana-menu" href="/banana-menu" aria-controls="banana-menu" aria-selected="false" tabindex="-1">Regional Banana-Leaf</a>
         <a role="tab" id="menu-tab-grazing-tables" href="/grazing-tables" aria-controls="grazing-tables" aria-selected="false" tabindex="-1">Grazing Tables (Upcoming)</a>
     </div>
   </div>
@@ -794,7 +789,13 @@ if (['/faq', '/quick-quote', '/callback', '/contact'].includes(location.pathname
         <button id="more-reviews" type="button" class="btn btn-outline" hidden>More Reviews</button>
       </div>
       <div class="review-invite">
-        <img src="/images/flavor-fusion-review-qr.svg" width="240" height="240" loading="lazy" decoding="async" alt="Scan to leave a Flavor Fusion review">
+        <figure class="review-downloads">
+          <img src="/images/flavor-fusion-review-qr.svg" width="240" height="240" loading="lazy" decoding="async" alt="Scan to leave a Flavor Fusion review">
+          <figcaption>
+            <a href="/images/flavor-fusion-review-qr.png" download>Download QR (PNG)</a>
+            <a href="/images/flavor-fusion-review-qr.svg" download aria-label="Download QR as SVG for print">SVG for print</a>
+          </figcaption>
+        </figure>
         <div>
           <h3>Share Your Experience</h3>
           <p>Did we cater for you? Tell us how it went.</p>
@@ -1008,7 +1009,7 @@ if (['/faq', '/quick-quote', '/callback', '/contact'].includes(location.pathname
     <div class="footer-grid">
       <div><a href="/" class="logo" aria-label="Flavor Fusion home"><img src="/images/optimized/brand-wordmark-v1.svg" class="logo-img" alt="Flavor Fusion" width="376" height="144" loading="lazy"></a><p>A Suresh Caterers Enterprise</p><p>Catering across Mumbai, Navi Mumbai and Thane.</p></div>
       <nav aria-labelledby="footer-services"><h2 id="footer-services">Services</h2><a href="/wedding-catering-mumbai/">Weddings and Receptions</a><a href="/corporate-event-catering/">Corporate Catering</a><a href="/house-party-catering/">House Parties</a><a href="/traditional-banana-leaf-catering/">Banana-Leaf Catering</a></nav>
-      <nav aria-labelledby="footer-explore"><h2 id="footer-explore">Explore</h2><a href="/premium-catering-mumbai/">Premium Menus</a><a href="/menu">Packages</a><a href="/banana-menu">Regional Banana-Leaf Menus</a><a href="/venues">Venue Enquiries</a><a href="/faq">Catering Questions</a><a href="/review">Leave a Review</a></nav>
+      <nav aria-labelledby="footer-explore"><h2 id="footer-explore">Explore</h2><a href="/menu">Packages</a><a href="/premium-catering-mumbai/">Premium Menus</a><a href="/banana-menu">Regional Banana-Leaf Menus</a><a href="/venues">Venue Enquiries</a><a href="/faq">Catering Questions</a><a href="/review">Leave a Review</a></nav>
       <address><h2>Reach Us</h2><a href="tel:+919819576256" data-phone="0">+91 98195 76256</a><a href="tel:+918104334307" data-phone="1">+91 81043 34307</a><a data-setting="email" hidden></a><p data-setting="address" hidden></p><a data-setting="instagram" hidden>Instagram</a></address>
     </div>
     <p class="footer-bottom">© <span data-year>2026</span> Flavor Fusion · <a href="/privacy/">Privacy</a></p>
