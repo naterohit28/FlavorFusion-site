@@ -351,7 +351,8 @@ textarea { resize: vertical; }
 .review-comment { grid-column: 1 / -1; }
 .review-status { margin-top: 10px; }
 .review-qr { text-align: center; font-size: .9375rem; line-height: 1.5; }
-.review-qr img { width: 100%; max-width: 240px; margin-inline: auto; padding: 14px; border: 1px solid var(--rule); background: var(--white); }
+/* The 37-module SVG includes the clear margin needed for scanning. */
+.review-qr img { width: 100%; max-width: 222px; margin-inline: auto; }
 .review-qr figcaption { display: grid; gap: 0; padding-top: 8px; }
 .review-qr figcaption a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; }
 /* Keep deep links below the review form stable during initialisation. */

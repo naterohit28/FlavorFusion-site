@@ -72,7 +72,10 @@ a:hover, .nav a:hover { color: var(--gold-text); }
   background: var(--pine); color: #f6f2e7;
   --gold-band: var(--brass); --gold: var(--brass); --charcoal: var(--cream);
 }
-.dark .btn-gold, .cta-band .btn-gold { color: var(--pine); background: var(--brass); border-color: var(--brass); }
-.dark .btn-gold:hover, .cta-band .btn-gold:hover { background: var(--cream); }
+.table-card.dark { --gold-band: var(--cream); border-color: var(--pine); }
+.table-card.dark :is(ul, li) { border-color: #52705e; }
+.btn-ivory { color: var(--pine); background: var(--cream); border-color: var(--cream); }
+.btn-ivory:hover { color: var(--pine); background: var(--cream-2); border-color: var(--cream-2); }
+.btn-ivory:focus-visible { outline-color: var(--cream); }
 .cta-band h2, .footer a { color: var(--cream); }
 .footer .footer-bottom { border-color: #52705e; }
