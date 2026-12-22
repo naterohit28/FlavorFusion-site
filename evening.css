@@ -121,14 +121,21 @@ input, select, textarea { accent-color: var(--gold); }
 .footer .logo-img { background: #fff; }
 
 @media (min-width: 981px) {
-  #contact .wrap { display: grid; grid-template-columns: minmax(0, 2.4fr) minmax(240px, 1fr); column-gap: 26px; max-width: 1080px; }
-  #contact .section-head { grid-column: 1 / -1; }
-  #contact .quote-panel { width: 100%; max-width: none; }
+  #contact .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.85fr);
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(28px, 4vw, 60px);
+    max-width: 1120px;
+  }
+  #contact .section-head { margin-inline: 0; text-align: left; }
+  #contact .quote-panel { grid-area: 1 / 2 / 3 / 3; width: 100%; max-width: none; }
   #contact .contact-methods {
-    margin: 0; padding: 32px 18px; grid-template-columns: 1fr; align-content: center;
+    align-self: start; margin: 0; padding: 24px; grid-template-columns: 1fr;
+    gap: 16px; text-align: left;
     background: var(--cream); border: 1px solid var(--rule);
   }
-  .contact-methods > div + div { border-top: 1px solid var(--rule); padding-top: 24px; }
+  .contact-methods > div + div { border-top: 1px solid var(--rule); padding-top: 16px; }
   .contact-methods h3 { color: var(--gold-band); }
   .quote-panel .btn { width: 100%; }
 }
@@ -161,7 +168,6 @@ input, select, textarea { accent-color: var(--gold); }
 }
 
 .nav { gap: clamp(14px, 1.6vw, 28px); }
-.nav a[href="/premium-catering-mumbai/"] { font-weight: 700; }
 @media (min-width: 1101px) and (max-width: 1200px) {
   .header-inner { gap: 14px; padding-inline: 18px; }
   .nav { gap: 13px; }
