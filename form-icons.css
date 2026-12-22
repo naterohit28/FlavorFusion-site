@@ -1,0 +1,39 @@
+/* Use the same icon box for public forms, the gallery filter and owner tools. */
+@media (forced-colors: none) {
+  :is(form, #gallery-filters, .owner-main) :is(select, input[type="date"]) {
+    --icon-inset: 15px;
+    --icon-size: 16px;
+    --icon-space: calc(var(--icon-inset) + var(--icon-size) + 9px);
+    background-position: right var(--icon-inset) center;
+    background-size: var(--icon-size) var(--icon-size);
+    background-repeat: no-repeat;
+    padding-right: var(--icon-inset);
+  }
+
+  :is(form, #gallery-filters, .owner-main) select:not([multiple]) {
+    appearance: none;
+    padding-right: var(--icon-space);
+    text-overflow: ellipsis;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 5l6 6 6-6' fill='none' stroke='%23153e32' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+
+  /* Keep the native picker button clickable. Other engines keep their own calendar. */
+  @supports selector(input::-webkit-calendar-picker-indicator) {
+    :is(form, #gallery-filters, .owner-main) input[type="date"] {
+      position: relative;
+      padding-right: var(--icon-space);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cg fill='none' stroke='%23153e32' stroke-width='1.6' stroke-linecap='round'%3E%3Crect x='2' y='3' width='12' height='11.5' rx='1.5'/%3E%3Cpath d='M5 1.5v3M11 1.5v3M2 7h12'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      position: absolute;
+      right: 0;
+      width: var(--icon-space);
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+  }
+}
