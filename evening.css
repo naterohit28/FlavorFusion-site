@@ -29,7 +29,6 @@ img, .btn { border-radius: 0; }
 .btn-outline { border-color: var(--gold); color: var(--gold-band); }
 .text-link { color: var(--gold-text); text-underline-offset: .4em; }
 .header { background: #101110; }
-.header.over-photo { background: linear-gradient(#080806cc, #08080677); border-color: #fff5da45; }
 .menu-open .header { background: var(--cream); }
 .header .logo-img { background: #fff; padding: 4px 8px; }
 .header-inner { min-height: 86px; }
@@ -74,8 +73,8 @@ img, .btn { border-radius: 0; }
 .hero h1 em { font-weight: 400; color: #ffe2aa; }
 .hero-lead { text-shadow: 0 1px 4px #000; color: #fff; margin: 24px auto 0; max-width: 59ch; line-height: 1.65; text-wrap: balance; }
 .hero-actions { justify-content: center; margin-top: 32px; }
-.hero-actions .btn-outline { border-color: #fff9e1c9; color: #fff; background: #09080459; }
-.hero-actions .btn-outline:hover { color: var(--cream); background: var(--charcoal); }
+.hero .hero-actions .btn-outline { border-color: #fff9e1c9; color: #fff; background: #09080459; }
+.hero .hero-actions .btn-outline:hover { color: var(--cream); background: var(--charcoal); }
 .story-jump {
   position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%);
   width: 48px; height: 48px; display: grid; place-items: center; color: var(--gold-band);

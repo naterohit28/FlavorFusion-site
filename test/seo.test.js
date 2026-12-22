@@ -115,6 +115,14 @@ test('API JSON responses opt out of indexing', () => {
   assert.equal(json({}).headers.get('X-Robots-Tag'), 'noindex');
 });
 
+test('every public page loads the ivory and sage theme last', () => {
+  for (const html of pages) {
+    const styles = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)];
+    assert.equal(styles.at(-1)[1].split('?')[0], '/sage.css');
+    assert.ok(html.includes('<meta name="theme-color" content="#fcf8ef">'));
+  }
+});
+
 test('homepage follows the main menu order and the hero arrow leads to About', () => {
   const html = pages[0];
   const sections = [...html.matchAll(/<section [^>]*>/g)].map(([tag]) =>
