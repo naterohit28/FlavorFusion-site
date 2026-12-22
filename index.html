@@ -39,12 +39,13 @@ if (['/faq', '/quick-quote', '/callback', '/contact'].includes(location.pathname
 <link rel="stylesheet" href="/form-icons.css?v=1">
 <link rel="stylesheet" href="/evening.css?v=enquiry-1">
 <link rel="stylesheet" href="/sage.css?v=3">
+<link rel="stylesheet" href="/refinements.css?v=1">
 <meta name="theme-color" content="#fcf8ef">
 <link rel="icon" type="image/svg+xml" href="/images/logo.svg">
 <script src="/v2-public.js?v=enquiry-1" defer></script>
-<script src="/navigation.js?v=enquiry-1" defer></script>
+<script src="/navigation.js?v=explorer-1" defer></script>
 <script src="/growth.js?v=enquiry-1" defer></script>
-<script src="/reviews.js?v=v6" defer></script>
+<script src="/reviews.js?v=summary-1" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -318,7 +319,7 @@ if (['/faq', '/quick-quote', '/callback', '/contact'].includes(location.pathname
       <p class="hero-lead">Catering for weddings, corporate events and house parties across Mumbai, Navi&nbsp;Mumbai and Thane.</p>
       <div class="hero-actions">
         <a class="btn btn-primary arrow" href="/quick-quote">Get a Catering Quote</a>
-        <a class="btn btn-outline" href="/premium-catering-mumbai/" data-show-collection>Explore Premium Menus</a>
+        <a class="btn btn-outline" href="/menu?collection=premium">Explore Premium Menus</a>
       </div>
     </div>
     <img src="/images/optimized/canopied-garden-buffet.webp" srcset="/images/optimized/canopied-garden-buffet-400-68d81353.webp 400w, /images/optimized/canopied-garden-buffet-640-565ba9da.webp 640w, /images/optimized/canopied-garden-buffet.webp 736w" sizes="(max-width: 580px) 580px, 100vw" width="736" height="920" alt="Canopied buffet counters lit up on a lawn at night" class="hero-art" fetchpriority="high">
@@ -342,7 +343,7 @@ if (['/faq', '/quick-quote', '/callback', '/contact'].includes(location.pathname
 </section>
 
 <div class="numbers">
-  <p class="wrap">Four decades of Suresh Caterers’ kitchen craft, now serving weddings, corporate events and six regional banana-leaf traditions across Mumbai, Navi Mumbai and Thane. <a href="/banana-menu" class="text-link arrow">Explore Regional Menus</a></p>
+  <p class="wrap"><span class="legacy-note">Four decades of Suresh Caterers’ kitchen craft, now serving weddings, corporate events and six regional banana-leaf traditions across Mumbai, Navi Mumbai and Thane.</span> <a href="/banana-menu" class="text-link arrow">Explore Regional Menus</a></p>
 </div>
 
 <section class="section" id="services" data-section-route>
@@ -350,19 +351,23 @@ if (['/faq', '/quick-quote', '/callback', '/contact'].includes(location.pathname
     <div class="section-head"><p class="chapter">Our services</p><h2>What Are You Planning?</h2><p>A haldi lunch at home and a reception on a lawn need very different food. Start with yours.</p></div>
     <div class="service-cards">
       <article class="service-card" id="weddings" data-section-route>
-        <a class="service-link" href="/wedding-catering-mumbai/"><h3>Weddings and Receptions</h3><p>We cater weddings in Mumbai, from the haldi lunch to the reception dinner.</p><span class="text-link arrow">See More</span></a>
+        <a class="service-link" href="/wedding-catering-mumbai/"><h3>Weddings and Receptions</h3><p>We cater weddings in Mumbai, from the haldi lunch to the reception dinner.</p></a>
+        <a class="service-menu text-link arrow" href="/menu?collection=premium">Premium menus</a>
         <img src="/images/optimized/brass-garden-buffet.webp" srcset="/images/optimized/brass-garden-buffet-400-4a82a6fe.webp 400w, /images/optimized/brass-garden-buffet-640-73bcab95.webp 640w, /images/optimized/brass-garden-buffet-720-a9260b93.webp 720w, /images/optimized/brass-garden-buffet.webp 960w" sizes="(max-width: 560px) 90vw, (max-width: 980px) 44vw, (max-width: 1333px) 22vw, 282px" width="960" height="720" alt="Brass serving dishes along a garden buffet counter" loading="lazy" decoding="async">
       </article>
       <article class="service-card" id="corporate" data-section-route>
-        <a class="service-link" href="/corporate-event-catering/"><h3>Corporate Catering</h3><p>Office lunches, conferences, client dinners and high tea in Mumbai and Navi Mumbai.</p><span class="text-link arrow">See More</span></a>
+        <a class="service-link" href="/corporate-event-catering/"><h3>Corporate Catering</h3><p>Office lunches, conferences, client dinners and high tea in Mumbai and Navi Mumbai.</p></a>
+        <a class="service-menu text-link arrow" href="/menu">Compare packages</a>
         <img src="/images/optimized/venue-corporate-party.webp" srcset="/images/optimized/venue-corporate-party-400-e74263e4.webp 400w, /images/optimized/venue-corporate-party-640-dfeade15.webp 640w, /images/optimized/venue-corporate-party.webp 800w" sizes="(max-width: 560px) 90vw, (max-width: 980px) 44vw, (max-width: 1333px) 22vw, 282px" width="800" height="800" alt="Corporate dinner buffet set beside office windows overlooking the city" data-crop="corporate" loading="lazy" decoding="async">
       </article>
       <article class="service-card">
-        <a class="service-link" href="/house-party-catering/"><h3>House Parties and Private Functions</h3><p>Vegetarian house party catering for birthdays, anniversaries and family lunches.</p><span class="text-link arrow">See More</span></a>
+        <a class="service-link" href="/house-party-catering/"><h3>House Parties and Private Functions</h3><p>Vegetarian house party catering for birthdays, anniversaries and family lunches.</p></a>
+        <a class="service-menu text-link arrow" href="/house-party">House party menus</a>
         <img src="/images/optimized/buffet-spread.webp" srcset="/images/optimized/buffet-spread-400-9e74ebc8.webp 400w, /images/optimized/buffet-spread-640-82ec53dd.webp 640w, /images/optimized/buffet-spread.webp 736w" sizes="(max-width: 560px) 90vw, (max-width: 980px) 44vw, (max-width: 1333px) 22vw, 282px" width="736" height="981" alt="Buffet of curries and rice with a basket of fresh rotis" loading="lazy" decoding="async">
       </article>
       <article class="service-card">
-        <a class="service-link" href="/traditional-banana-leaf-catering/"><h3>Regional and Traditional Meals</h3><p>Banana-leaf meals and seated pangat, served the way your family does it.</p><span class="text-link arrow">See More</span></a>
+        <a class="service-link" href="/traditional-banana-leaf-catering/"><h3>Regional and Traditional Meals</h3><p>Banana-leaf meals and seated pangat, served the way your family does it.</p></a>
+        <a class="service-menu text-link arrow" href="/banana-menu">Regional menus</a>
         <img src="/images/optimized/maharashtrian-banana-leaf.webp" srcset="/images/optimized/maharashtrian-banana-leaf-400-43067b69.webp 400w, /images/optimized/maharashtrian-banana-leaf.webp 500w" sizes="(max-width: 560px) 90vw, (max-width: 980px) 44vw, (max-width: 1333px) 22vw, 282px" width="500" height="601" alt="Maharashtrian meal on a banana leaf" loading="lazy" decoding="async">
       </article>
     </div>
@@ -382,11 +387,52 @@ if (['/faq', '/quick-quote', '/callback', '/contact'].includes(location.pathname
   </div>
 </section>
 
-<section class="premium-preview" aria-labelledby="premium-title">
+<section class="section soft" id="menu" data-section-route aria-labelledby="menu-title">
+  <div class="wrap">
+    <div class="section-head"><h2 id="menu-title">Explore Our Menus</h2></div>
+    <div class="menu-tabs" role="tablist" aria-label="Catering menus">
+        <a role="tab" id="menu-tab-packages" href="/menu" aria-controls="packages" aria-selected="true">Packages</a>
+        <a role="tab" id="menu-tab-premium" href="/menu?collection=premium" aria-controls="premium" aria-selected="false" tabindex="-1">Premium Menus (6)</a>
+        <a role="tab" id="menu-tab-house-party" href="/house-party" aria-controls="house-party" aria-selected="false" tabindex="-1">House Party</a>
+        <a role="tab" id="menu-tab-banana-menu" href="/banana-menu" aria-controls="banana-menu" aria-selected="false" tabindex="-1">Regional Banana-Leaf (6)</a>
+        <a role="tab" id="menu-tab-grazing-tables" href="/grazing-tables" aria-controls="grazing-tables" aria-selected="false" tabindex="-1">Grazing Tables (Upcoming)</a>
+    </div>
+  </div>
+
+<section class="packages" id="packages" role="tabpanel" aria-labelledby="menu-tab-packages" tabindex="0">
   <div class="wrap">
     <div class="section-head">
-      <p class="chapter">Our collection</p>
-      <h2 id="premium-title">Premium Menus</h2>
+      <h2 class="sr-only" id="packages-title">Catering Packages</h2>
+      <p>Choose a starting point for your wedding, reception or corporate event. We’ll tailor the menu to your guests.</p>
+    </div>
+    <div class="package-grid">
+      <article class="package">
+        <img src="/images/optimized/wooden-banquet-buffet.webp" srcset="/images/optimized/wooden-banquet-buffet-400-c8ee17e2.webp 400w, /images/optimized/wooden-banquet-buffet-640-f93db422.webp 640w, /images/optimized/wooden-banquet-buffet.webp 960w" sizes="(max-width: 760px) 90vw, (max-width: 1333px) 45vw, 600px" width="960" height="641" alt="Wooden buffet counter with warm lighting and covered serving dishes" loading="lazy" decoding="async">
+        <div>
+          <h3>Classic Hospitality</h3>
+          <p>A proper buffet of regional favourites, without the fuss. It works well for an office lunch or a smaller family function.</p>
+          <p class="package-highlight">Seasonal starters, regional mains and a dessert.</p>
+          <a class="btn btn-outline" href="/quick-quote?menu=classic-hospitality" data-quote-menu="Classic hospitality">Get a Classic Hospitality Quote</a>
+        </div>
+      </article>
+      <article class="package">
+        <img src="/images/optimized/lit-counter-evening.webp" srcset="/images/optimized/lit-counter-evening-400-1a0a3aa7.webp 400w, /images/optimized/lit-counter-evening-640-f02daef2.webp 640w, /images/optimized/lit-counter-evening.webp 800w" sizes="(max-width: 760px) 90vw, (max-width: 1333px) 45vw, 600px" width="800" height="600" alt="Lit serving counters with lamps and flowers at an evening function" loading="lazy" decoding="async">
+        <div>
+          <h3>Signature Celebrations</h3>
+          <p>For weddings and the big birthdays. Mix regional dishes with fusion ones, add live counters, and we’ll plan the service around the rest of your event.</p>
+          <p class="package-highlight">Live counters, regional and fusion dishes, and a dessert menu.</p>
+          <a class="btn btn-outline" href="/quick-quote?menu=signature-celebrations" data-quote-menu="Signature celebrations">Get a Signature Celebrations Quote</a>
+        </div>
+      </article>
+    </div>
+
+  </div>
+</section>
+
+<section class="premium-preview" id="premium" role="tabpanel" aria-labelledby="menu-tab-premium" tabindex="0" hidden>
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="sr-only" id="premium-title">Premium Menus</h2>
       <p>All six premium menus include a grazing table setup.</p>
     </div>
     <div class="premium-grid">
@@ -430,50 +476,12 @@ if (['/faq', '/quick-quote', '/callback', '/contact'].includes(location.pathname
     <a class="btn btn-primary arrow" href="/premium-catering-mumbai/">Explore Full Premium Menus</a>
   </div>
 </section>
-<nav class="menu-section-links" aria-label="Explore more menus">
-  <a href="/menu">Catering Packages</a>
-  <a href="/house-party">House Party Menus</a>
-  <a href="/grazing-tables">Grazing Tables</a>
-  <a href="/banana-menu">Regional Menus</a>
-</nav>
 
-<section class="section packages" id="menu" data-section-route aria-labelledby="packages-title">
+<section class="white" id="house-party" role="tabpanel" aria-labelledby="menu-tab-house-party" tabindex="0" data-section-route hidden>
   <div class="wrap">
     <div class="section-head">
-      <p class="chapter">Weddings &amp; events</p>
-      <h2 id="packages-title">Catering Packages</h2>
-      <p>Two places to start. Nothing is fixed, and your quote comes with a menu written for your event.</p>
-    </div>
-    <div class="package-grid">
-      <article class="package">
-        <img src="/images/optimized/wooden-banquet-buffet.webp" srcset="/images/optimized/wooden-banquet-buffet-400-c8ee17e2.webp 400w, /images/optimized/wooden-banquet-buffet-640-f93db422.webp 640w, /images/optimized/wooden-banquet-buffet.webp 960w" sizes="(max-width: 760px) 90vw, (max-width: 1333px) 45vw, 600px" width="960" height="641" alt="Wooden buffet counter with warm lighting and covered serving dishes" loading="lazy" decoding="async">
-        <div>
-          <h3>Classic Hospitality</h3>
-          <p>A proper buffet of regional favourites, without the fuss. It works well for an office lunch or a smaller family function.</p>
-          <p class="package-highlight">Seasonal starters, regional mains and a dessert.</p>
-          <a class="btn btn-outline" href="/quick-quote?menu=classic-hospitality" data-quote-menu="Classic hospitality">Get a Classic Hospitality Quote</a>
-        </div>
-      </article>
-      <article class="package">
-        <img src="/images/optimized/lit-counter-evening.webp" srcset="/images/optimized/lit-counter-evening-400-1a0a3aa7.webp 400w, /images/optimized/lit-counter-evening-640-f02daef2.webp 640w, /images/optimized/lit-counter-evening.webp 800w" sizes="(max-width: 760px) 90vw, (max-width: 1333px) 45vw, 600px" width="800" height="600" alt="Lit serving counters with lamps and flowers at an evening function" loading="lazy" decoding="async">
-        <div>
-          <h3>Signature Celebrations</h3>
-          <p>For weddings and the big birthdays. Mix regional dishes with fusion ones, add live counters, and we’ll plan the service around the rest of your event.</p>
-          <p class="package-highlight">Live counters, regional and fusion dishes, and a dessert menu.</p>
-          <a class="btn btn-outline" href="/quick-quote?menu=signature-celebrations" data-quote-menu="Signature celebrations">Get a Signature Celebrations Quote</a>
-        </div>
-      </article>
-    </div>
-
-  </div>
-</section>
-
-<section class="section white" id="house-party" data-section-route aria-labelledby="home-menus-title">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="chapter">At home</p>
-      <h2 id="home-menus-title">House Party Menus</h2>
-      <p>For 20 to 200 guests, at home or in your society. All three menus come with buffet setup, service staff and crockery.</p>
+      <h2 class="sr-only" id="home-menus-title">House Party Menus</h2>
+      <p>Vegetarian menus for 20 to 200 guests at home or in your society. Buffet setup, service staff and crockery are included.</p>
     </div>
     <div class="table-cards">
       <article class="table-card">
@@ -499,68 +507,10 @@ if (['/faq', '/quick-quote', '/callback', '/contact'].includes(location.pathname
   </div>
 </section>
 
-<section class="section" id="grazing-tables" data-section-route aria-labelledby="grazing-title">
-  <div class="wrap">
-    <div class="grazing">
-      <div class="grazing-copy">
-        <p class="grazing-eyebrow">Grazing and Styled Tables by Flavor Fusion</p>
-        <h2 id="grazing-title">Grazing Tables and Styled Food Counters</h2>
-        <p class="grazing-lead">A little chaat while everyone catches up.</p>
-        <p>Think pani puri in individual glasses, a selection of farsan and a bite of mithai.</p>
-        <p>All six <a href="/premium-catering-mumbai/">premium menus</a> include a grazing table setup. We plan the table around your space and the number of guests.</p>
-        <ul>
-          <li>Indian, Continental, fusion and Jain grazing table ideas</li>
-          <li>Separate preparation for Jain selections</li>
-          <li>Welcome drinks, starters, chaat and dessert displays</li>
-          <li>Table styling planned around your occasion</li>
-          <li>Grazing tables alongside a full buffet</li>
-        </ul>
-        <p class="grazing-notice">For a standalone grazing table or styled counter, enquiries are open. Menus and availability are still to be confirmed.</p>
-        <p class="grazing-quote-note">For a quote, tell us your guest count, venue and preferred menu.</p>
-        <a class="btn btn-primary" href="/quick-quote?occasion=grazing&amp;menu=grazing-table" data-quote-menu="Standalone Grazing Table / Styled Food Counter (Upcoming)">Discuss Your Grazing Table</a>
-      </div>
-      <div class="grazing-photos">
-        <figure class="wide"><img src="/images/optimized/dessert-display.webp" srcset="/images/optimized/dessert-display-400-dff9cd6e.webp 400w, /images/optimized/dessert-display-640-3afbc31a.webp 640w, /images/optimized/dessert-display.webp 800w" sizes="(max-width: 760px) 90vw, (max-width: 1333px) 45vw, 600px" width="800" height="869" alt="Tiered dessert counter with layered puddings, fruit tarts and macarons on gold stands" loading="lazy" decoding="async"><figcaption>Tiered dessert counter</figcaption></figure>
-        <figure><img src="/images/optimized/pani-puri-station.webp" srcset="/images/optimized/pani-puri-station-400-7426004a.webp 400w, /images/optimized/pani-puri-station.webp 735w" sizes="(max-width: 760px) 44vw, (max-width: 1333px) 23vw, 300px" width="735" height="936" alt="Pani puri served in individual glasses at a live chaat counter" loading="lazy" decoding="async"><figcaption>Chaat in individual glasses</figcaption></figure>
-        <figure><img src="/images/optimized/event-6.webp" srcset="/images/optimized/event-6-400-3dc67f37.webp 400w, /images/optimized/event-6-680-45505ff5.webp 680w" sizes="(max-width: 760px) 44vw, (max-width: 1333px) 23vw, 300px" width="680" height="811" alt="Chef finishing a fresh fruit platter beside tiered sweet towers" loading="lazy" decoding="async"><figcaption>Fruit platter and sweet towers</figcaption></figure>
-      </div>
-    </div>
-    <div class="grazing-explorer" data-tabs>
-      <div class="grazing-tabs" role="tablist" aria-label="Grazing tables and counters">
-        <button class="grazing-tab active" type="button" role="tab" id="grazing-tab-collections" aria-controls="grazing-panel-collections" aria-selected="true">Grazing Collections</button>
-        <button class="grazing-tab" type="button" role="tab" id="grazing-tab-counters" aria-controls="grazing-panel-counters" aria-selected="false" tabindex="-1">Styled Buffet Counters</button>
-      </div>
-      <div class="grazing-panel" role="tabpanel" id="grazing-panel-collections" aria-labelledby="grazing-tab-collections">
-        <div class="grazing-grid">
-          <article><h3>Indian Grazing Table</h3><p class="grazing-stage">First to launch</p><p>Farsan, kebabs, chaat, regional snacks and Indian sweets.</p></article>
-          <article><h3>Fusion Grazing Table</h3><p class="grazing-stage">First to launch · Limited</p><p>Indian flavours with international presentation.</p></article>
-          <article><h3>Styled Buffet Counters</h3><p class="grazing-stage">First to launch</p><p>Individual food counters, dressed up for 50 to 500 guests.</p></article>
-          <article><h3>Continental Grazing Table</h3><p class="grazing-stage">Coming later</p><p>Cheese, crackers, dips, breads, tartlets and small bites.</p></article>
-          <article><h3>Jain Grazing Table</h3><p class="grazing-stage">Coming later</p><p>Jain selections, planned and prepared separately.</p></article>
-        </div>
-      </div>
-      <div class="grazing-panel" role="tabpanel" id="grazing-panel-counters" aria-labelledby="grazing-tab-counters" hidden>
-        <div class="grazing-grid">
-          <article><h3>Welcome Drinks</h3><p>Botanical and tropical mocktail bar.</p></article>
-          <article><h3>Starters</h3><p>Indian and fusion small bites.</p></article>
-          <article><h3>Chaat</h3><p>Mumbai chaat in individual portions.</p></article>
-          <article><h3>Salads</h3><p>Mediterranean, Indian and international salad bar.</p></article>
-          <article><h3>Desserts</h3><p>Mini dessert cups, pastries and fusion sweets.</p></article>
-          <article><h3>Mithai</h3><p>Indian mithai, laid out in a modern way.</p></article>
-          <article><h3>Fruits</h3><p>Seasonal and exotic fruit.</p></article>
-          <article><h3>Ice Cream</h3><p>Ice cream and kulfi station.</p></article>
-          <article><h3>Mukhwas</h3><p>Mouth fresheners for after the meal.</p></article>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section soft" id="banana-menu" data-section-route aria-labelledby="traditional-title">
+<section class="soft" id="banana-menu" role="tabpanel" aria-labelledby="menu-tab-banana-menu" tabindex="0" data-section-route hidden>
   <div class="wrap">
     <div class="section-head">
-      <p class="chapter">Traditions</p>
-      <h2 id="traditional-title">Six Regional Banana-Leaf Menus</h2>
+      <h2 class="sr-only" id="traditional-title">Six Regional Banana-Leaf Menus</h2>
       <p>What goes on the leaf at a GSB wedding? How do Udupi and Tamil meals differ? Choose a tradition to see the dishes and how they’re served.</p>
     </div>
     <div class="banana-tabs" role="tablist" aria-label="Regional culinary traditions">
@@ -735,7 +685,66 @@ if (['/faq', '/quick-quote', '/callback', '/contact'].includes(location.pathname
         </div>
       </div>
     </div>
+    <p class="menu-service-link"><a class="text-link arrow" href="/traditional-banana-leaf-catering/">More on Banana-Leaf Catering</a></p>
   </div>
+</section>
+
+<section class="grazing-section" id="grazing-tables" role="tabpanel" aria-labelledby="menu-tab-grazing-tables" tabindex="0" data-section-route hidden>
+  <div class="wrap">
+    <div class="grazing">
+      <div class="grazing-copy">
+        <p class="grazing-eyebrow">Taking enquiries now</p>
+        <h2 id="grazing-title">Grazing Tables and Styled Food Counters</h2>
+        <p class="grazing-lead">A little chaat while everyone catches up.</p>
+        <p>Think pani puri in individual glasses, a selection of farsan and a bite of mithai.</p>
+        <p>All six <a href="/premium-catering-mumbai/">premium menus</a> include a grazing table setup. We plan the table around your space and the number of guests.</p>
+        <ul>
+          <li>Indian, Continental, fusion and Jain grazing table ideas</li>
+          <li>Separate preparation for Jain selections</li>
+          <li>Welcome drinks, starters, chaat and dessert displays</li>
+          <li>Table styling planned around your occasion</li>
+          <li>Grazing tables alongside a full buffet</li>
+        </ul>
+        <p class="grazing-notice">For a standalone grazing table or styled counter, enquiries are open. Menus and availability are still to be confirmed.</p>
+        <p class="grazing-quote-note">For a quote, tell us your guest count, venue and preferred menu.</p>
+        <a class="btn btn-primary" href="/quick-quote?occasion=grazing&amp;menu=grazing-table" data-quote-menu="Standalone Grazing Table / Styled Food Counter (Upcoming)">Discuss Your Grazing Table</a>
+      </div>
+      <div class="grazing-photos">
+        <figure class="wide"><img src="/images/optimized/dessert-display.webp" srcset="/images/optimized/dessert-display-400-dff9cd6e.webp 400w, /images/optimized/dessert-display-640-3afbc31a.webp 640w, /images/optimized/dessert-display.webp 800w" sizes="(max-width: 760px) 90vw, (max-width: 1333px) 45vw, 600px" width="800" height="869" alt="Tiered dessert counter with layered puddings, fruit tarts and macarons on gold stands" loading="lazy" decoding="async"><figcaption>Tiered dessert counter</figcaption></figure>
+        <figure><img src="/images/optimized/pani-puri-station.webp" srcset="/images/optimized/pani-puri-station-400-7426004a.webp 400w, /images/optimized/pani-puri-station.webp 735w" sizes="(max-width: 760px) 44vw, (max-width: 1333px) 23vw, 300px" width="735" height="936" alt="Pani puri served in individual glasses at a live chaat counter" loading="lazy" decoding="async"><figcaption>Chaat in individual glasses</figcaption></figure>
+        <figure><img src="/images/optimized/event-6.webp" srcset="/images/optimized/event-6-400-3dc67f37.webp 400w, /images/optimized/event-6-680-45505ff5.webp 680w" sizes="(max-width: 760px) 44vw, (max-width: 1333px) 23vw, 300px" width="680" height="811" alt="Chef finishing a fresh fruit platter beside tiered sweet towers" loading="lazy" decoding="async"><figcaption>Fruit platter and sweet towers</figcaption></figure>
+      </div>
+    </div>
+    <div class="grazing-explorer" data-tabs>
+      <div class="grazing-tabs" role="tablist" aria-label="Grazing tables and counters">
+        <button class="grazing-tab active" type="button" role="tab" id="grazing-tab-collections" aria-controls="grazing-panel-collections" aria-selected="true">Grazing Collections</button>
+        <button class="grazing-tab" type="button" role="tab" id="grazing-tab-counters" aria-controls="grazing-panel-counters" aria-selected="false" tabindex="-1">Styled Buffet Counters</button>
+      </div>
+      <div class="grazing-panel" role="tabpanel" id="grazing-panel-collections" aria-labelledby="grazing-tab-collections">
+        <div class="grazing-grid">
+          <article><h3>Indian Grazing Table</h3><p class="grazing-stage">First to launch</p><p>Farsan, kebabs, chaat, regional snacks and Indian sweets.</p></article>
+          <article><h3>Fusion Grazing Table</h3><p class="grazing-stage">First to launch · Limited</p><p>Indian flavours with international presentation.</p></article>
+          <article><h3>Styled Buffet Counters</h3><p class="grazing-stage">First to launch</p><p>Individual food counters, dressed up for 50 to 500 guests.</p></article>
+          <article><h3>Continental Grazing Table</h3><p class="grazing-stage">Coming later</p><p>Cheese, crackers, dips, breads, tartlets and small bites.</p></article>
+          <article><h3>Jain Grazing Table</h3><p class="grazing-stage">Coming later</p><p>Jain selections, planned and prepared separately.</p></article>
+        </div>
+      </div>
+      <div class="grazing-panel" role="tabpanel" id="grazing-panel-counters" aria-labelledby="grazing-tab-counters" hidden>
+        <div class="grazing-grid">
+          <article><h3>Welcome Drinks</h3><p>Botanical and tropical mocktail bar.</p></article>
+          <article><h3>Starters</h3><p>Indian and fusion small bites.</p></article>
+          <article><h3>Chaat</h3><p>Mumbai chaat in individual portions.</p></article>
+          <article><h3>Salads</h3><p>Mediterranean, Indian and international salad bar.</p></article>
+          <article><h3>Desserts</h3><p>Mini dessert cups, pastries and fusion sweets.</p></article>
+          <article><h3>Mithai</h3><p>Indian mithai, laid out in a modern way.</p></article>
+          <article><h3>Fruits</h3><p>Seasonal and exotic fruit.</p></article>
+          <article><h3>Ice Cream</h3><p>Ice cream and kulfi station.</p></article>
+          <article><h3>Mukhwas</h3><p>Mouth fresheners for after the meal.</p></article>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 </section>
 
 <section class="section" id="venues" data-section-route aria-labelledby="venues-title">
@@ -777,11 +786,23 @@ if (['/faq', '/quick-quote', '/callback', '/contact'].includes(location.pathname
 
 <section class="section soft" id="testimonials" data-section-route>
   <div class="wrap">
-    <div class="section-head"><h2>Customer Reviews</h2></div>
-    <div id="published-reviews" class="v2-review-grid"></div>
-    <p id="reviews-empty" class="reviews-empty" hidden><span data-nosnippet>We publish reviews only after checking them against the event, so there aren’t any here yet. If we’ve catered for you, we’d love to hear how it went.</span></p>
-    <button id="more-reviews" type="button" class="btn btn-outline" hidden>More Reviews</button>
-    <section data-nosnippet class="review-panel" id="review" data-section-route aria-labelledby="review-title">
+    <div class="review-summary">
+      <div class="review-list">
+        <h2>Customer Reviews</h2>
+        <div id="published-reviews" class="v2-review-grid"></div>
+        <p id="reviews-empty" class="reviews-empty" hidden data-nosnippet>We check reviews against the event before publishing them. There are no published reviews yet.</p>
+        <button id="more-reviews" type="button" class="btn btn-outline" hidden>More Reviews</button>
+      </div>
+      <div class="review-invite">
+        <img src="/images/flavor-fusion-review-qr.svg" width="240" height="240" loading="lazy" decoding="async" alt="Scan to leave a Flavor Fusion review">
+        <div>
+          <h3>Share Your Experience</h3>
+          <p>Did we cater for you? Tell us how it went.</p>
+          <a class="btn btn-primary arrow" href="/review">Leave a Review</a>
+        </div>
+      </div>
+    </div>
+    <section data-nosnippet class="review-panel" id="review" hidden data-section-route aria-labelledby="review-title">
         <div>
           <h3 id="review-title">Leave a Review</h3>
           <p id="review-intro">Your review stays private until we’ve checked the event and confirmed you’re happy for us to publish it.</p>
@@ -891,60 +912,74 @@ if (['/faq', '/quick-quote', '/callback', '/contact'].includes(location.pathname
   <div class="wrap" id="quick-quote" data-section-route>
     <div class="section-head" id="callback" data-section-route>
       <h2 id="contact-title">Tell Us About Your Event</h2>
-      <p id="quote-help">Get a quote on WhatsApp or ask us to call you.</p>
+      <p id="quote-help">Catering across Mumbai, Navi Mumbai and Thane. Get a WhatsApp quote or request a callback.</p>
     </div>
     <div data-nosnippet class="quote-panel">
       <p class="quote-selection" id="quote-selection" hidden>Menu to discuss <strong id="quote-menu-name"></strong></p>
       <form id="quote-form" aria-labelledby="contact-title" aria-describedby="quote-help" action="/api/callback" method="post" hidden>
-        <div class="quote-fields" id="event-fields">
-          <div>
-            <label for="quote-occasion">Occasion</label>
-            <select id="quote-occasion" name="occasion" required>
-              <option value="" disabled selected>Select an occasion</option>
-              <option value="wedding" data-callback="Wedding">Wedding or reception</option>
-              <option value="corporate" data-callback="Corporate event">Corporate event</option>
-              <option value="home" data-callback="House party">House party or family celebration</option>
-              <option value="traditional" data-callback="Traditional celebration">Traditional or festive gathering</option>
-              <option value="grazing" data-callback="Other">Standalone grazing table (upcoming)</option>
-              <option value="other" data-callback="Other">Other occasion</option>
-            </select>
-          </div>
-          <div>
-            <label for="quote-guests">Estimated guests</label>
-            <input id="quote-guests" name="guests" type="number" inputmode="numeric" min="1" max="100000" step="1" placeholder="e.g. 80" required>
-          </div>
-          <div>
-            <label for="quote-area">Area or venue</label>
-            <input id="quote-area" name="area" type="text" minlength="2" maxlength="150" placeholder="e.g. Lower Parel" required>
-          </div>
-          <div>
-            <label for="quote-date">Event date <span>(if known)</span></label>
-            <input id="quote-date" type="date" name="date">
-          </div>
-          <details class="quote-extras">
-            <summary>Menu preferences &amp; notes <span>(optional)</span></summary>
-            <div>
-              <label for="quote-style">Menu style or dietary needs</label>
-              <select id="quote-style" name="menu-style">
-                <option value="">Select a preference</option>
-                <option>Jain menu</option>
-                <option>Traditional banana-leaf meal</option>
-                <option>Buffet with live counters</option>
-                <option>Specific dietary needs</option>
-                <option>Help me choose</option>
-              </select>
+        <div id="event-fields">
+          <fieldset class="quote-step">
+            <legend>Occasion &amp; service</legend>
+            <div class="quote-fields">
+              <div>
+                <label for="quote-occasion">Occasion</label>
+                <select id="quote-occasion" name="occasion" required>
+                  <option value="" disabled selected>Select an occasion</option>
+                  <option value="wedding" data-callback="Wedding">Wedding or reception</option>
+                  <option value="corporate" data-callback="Corporate event">Corporate event</option>
+                  <option value="home" data-callback="House party">House party or family celebration</option>
+                  <option value="traditional" data-callback="Traditional celebration">Traditional or festive gathering</option>
+                  <option value="grazing" data-callback="Other">Grazing Table / Styled Food Counter (Upcoming)</option>
+                  <option value="other" data-callback="Other">Other occasion</option>
+                </select>
+              </div>
+              <div>
+                <label for="quote-style">Menu preference <span>(optional)</span></label>
+                <select id="quote-style" name="menu-style">
+                  <option value="">Select a preference</option>
+                  <option>Jain menu</option>
+                  <option>Traditional banana-leaf meal</option>
+                  <option>Buffet with live counters</option>
+                  <option>Specific dietary needs</option>
+                  <option>Help me choose</option>
+                </select>
+              </div>
             </div>
-            <div>
-              <label for="quote-notes">Additional requirements</label>
+            <details class="quote-extras">
+              <summary>Additional requirements <span>(optional)</span></summary>
+              <label for="quote-notes" class="sr-only">Additional requirements</label>
               <textarea id="quote-notes" name="notes" maxlength="600" rows="2"></textarea>
+            </details>
+          </fieldset>
+          <fieldset class="quote-step">
+            <legend>Guests &amp; location</legend>
+            <div class="quote-fields">
+              <div>
+                <label for="quote-guests">Estimated guests</label>
+                <input id="quote-guests" name="guests" type="number" inputmode="numeric" min="1" max="100000" step="1" placeholder="e.g. 80" required>
+              </div>
+              <div>
+                <label for="quote-area">Area or venue</label>
+                <input id="quote-area" name="area" type="text" minlength="2" maxlength="150" placeholder="e.g. Lower Parel, Mumbai" required>
+              </div>
             </div>
-          </details>
+          </fieldset>
+          <fieldset class="quote-step">
+            <legend>Date &amp; contact details</legend>
+            <div class="quote-fields">
+              <div>
+                <label for="quote-date">Event date <span>(if known)</span></label>
+                <input id="quote-date" type="date" name="date">
+              </div>
+              <p class="contact-hint">No date yet? You can leave it blank.</p>
+            </div>
+          </fieldset>
         </div>
         <fieldset id="callback-fields" hidden disabled>
-          <legend>Where can we reach you?</legend>
+          <legend class="sr-only">Where can we reach you?</legend>
           <div class="quote-fields">
             <div><label for="callback-name">Name</label><input id="callback-name" name="name" autocomplete="name" maxlength="80" required></div>
-            <div><label for="callback-mobile">Mobile number</label><input id="callback-mobile" name="mobile" type="tel" autocomplete="tel" maxlength="25" required></div>
+            <div><label for="callback-mobile">Phone or WhatsApp number</label><input id="callback-mobile" name="mobile" type="tel" autocomplete="tel" maxlength="25" required></div>
           </div>
           <label class="v2-check"><input name="consent" type="checkbox" required> Flavor Fusion may contact me about this event.</label>
           <p><a href="/privacy/">Callback privacy information</a></p>

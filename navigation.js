@@ -47,59 +47,42 @@ if (toggle && mobileMenu) {
   window.matchMedia('(max-width: 1100px)').addEventListener('change', () => setOpen(false));
 }
 
-// Regional traditions keep each tab linked to its own panel.
-const menuTabs = [...document.querySelectorAll('.banana-tab')];
-const menuPanels = [...document.querySelectorAll('.banana-panel')];
-function selectTraditionalMenu(tab) {
-  menuTabs.forEach(item => {
+// Only update the panels owned by this tablist. The regional and grazing
+// controls are independent tablists inside the main menu explorer.
+function activateTab(tab) {
+  for (const item of tab.parentElement.querySelectorAll(':scope > [role="tab"]')) {
     const selected = item === tab;
     item.classList.toggle('active', selected);
     item.setAttribute('aria-selected', String(selected));
     item.tabIndex = selected ? 0 : -1;
-  });
-  menuPanels.forEach(panel => {
-    const selected = panel.dataset.menu === tab.dataset.menu;
-    panel.classList.toggle('active', selected);
+    const panel = document.getElementById(item.getAttribute('aria-controls'));
     panel.hidden = !selected;
-  });
+    panel.classList.toggle('active', selected);
+  }
 }
-menuTabs.forEach((tab, index) => {
-  tab.addEventListener('click', () => selectTraditionalMenu(tab));
-  tab.addEventListener('keydown', event => {
-    let next;
-    if (event.key === 'ArrowRight') next = (index + 1) % menuTabs.length;
-    if (event.key === 'ArrowLeft') next = (index - 1 + menuTabs.length) % menuTabs.length;
-    if (event.key === 'Home') next = 0;
-    if (event.key === 'End') next = menuTabs.length - 1;
-    if (next === undefined) return;
-    event.preventDefault();
-    selectTraditionalMenu(menuTabs[next]);
-    menuTabs[next].focus();
-  });
-});
-const requestedCuisine = new URLSearchParams(location.search).get('region');
-const requestedMenuTab = menuTabs.find(tab => tab.dataset.menu === requestedCuisine);
-if (requestedMenuTab) selectTraditionalMenu(requestedMenuTab);
 
-// Small tab groups, such as the grazing table explorer.
-document.querySelectorAll('[data-tabs]').forEach(group => {
-  const tabs = [...group.querySelectorAll('[role="tab"]')];
-  const select = tab => tabs.forEach(item => {
-    const on = item === tab;
-    item.classList.toggle('active', on);
-    item.setAttribute('aria-selected', String(on));
-    item.tabIndex = on ? 0 : -1;
-    document.getElementById(item.getAttribute('aria-controls')).hidden = !on;
-  });
+document.querySelectorAll('#menu [role="tablist"]').forEach(list => {
+  const tabs = [...list.querySelectorAll(':scope > [role="tab"]')];
   tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => select(tab));
+    // The explorer links also have clean URLs, handled by section navigation.
+    if (!tab.href) tab.addEventListener('click', () => {
+      activateTab(tab);
+      if (tab.dataset.menu && location.pathname === '/banana-menu') {
+        const url = new URL(location.href);
+        url.searchParams.set('region', tab.dataset.menu);
+        history.replaceState(history.state, '', url);
+      }
+    });
     tab.addEventListener('keydown', event => {
-      const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
-      if (!step) return;
+      const next = {
+        ArrowRight: (index + 1) % tabs.length,
+        ArrowLeft: (index + tabs.length - 1) % tabs.length,
+        Home: 0, End: tabs.length - 1, ' ': index,
+      }[event.key];
+      if (next === undefined) return;
       event.preventDefault();
-      const next = tabs[(index + step + tabs.length) % tabs.length];
-      select(next);
-      next.focus();
+      tabs[next].focus();
+      tabs[next].click();
     });
   });
 });
@@ -118,6 +101,25 @@ if (header) {
 const sectionPaths = new Map([...document.querySelectorAll('[data-section-route]')].map(section => [
   section.id === 'top' ? '/' : `/${section.id}`, section
 ]));
+
+function revealSection(section) {
+  const writingReview = section.id === 'review';
+  document.querySelector('#review').hidden = !writingReview;
+  document.querySelector('.review-summary').hidden = writingReview;
+
+  const explorer = section.closest('#menu');
+  if (!explorer) return section;
+  const params = new URLSearchParams(location.search);
+  const panel = section === explorer
+    ? (params.get('collection') === 'premium' ? 'premium' : 'packages')
+    : section.id;
+  activateTab(document.getElementById('menu-tab-' + panel));
+  if (panel === 'banana-menu') {
+    const cuisine = [...explorer.querySelectorAll('.banana-tab')].find(tab => tab.dataset.menu === params.get('region'));
+    if (cuisine) activateTab(cuisine);
+  }
+  return explorer;
+}
 
 function alignReview(section, behavior) {
   // Use a document coordinate so this jump works even when root scroll padding is ignored.
@@ -172,35 +174,37 @@ if (sectionPaths.size) {
 
   document.addEventListener('click', event => {
     const link = followedLink(event);
-    if (link?.hasAttribute('data-show-collection')) {
-      event.preventDefault();
-      scrollToSection(document.querySelector('.premium-preview'), 'auto', true);
-      return;
-    }
-    // Back from a full menu should return to the preview, even when the link has a query.
-    if (link?.closest('.premium-preview')) {
-      history.replaceState({ ...history.state, sectionScrollY: window.scrollY }, '');
-      return;
-    }
-    if (!link || link.origin !== location.origin || link.hash || link.search) return;
+    if (!link || link.origin !== location.origin || link.hash) return;
     const section = sectionPaths.get(link.pathname);
-    if (!section) return;
+    // Preserve the preview position when leaving for a full menu or a preset quote.
+    if (!section || (link.search && link.pathname !== '/menu')) {
+      if (link.closest('#menu')) history.replaceState({ ...history.state, sectionScrollY: window.scrollY }, '');
+      return;
+    }
 
     event.preventDefault();
-    if (link.pathname !== location.pathname || location.search || location.hash) {
-      history.replaceState({ ...history.state, sectionScrollY: window.scrollY }, '');
-      history.pushState(null, '', link.pathname);
+    const switchingTab = link.matches('.menu-tabs [role="tab"]');
+    if (link.href !== location.href) {
+      const destination = link.pathname + link.search;
+      if (switchingTab && sectionPaths.get(location.pathname)?.closest('#menu')) {
+        history.replaceState(null, '', destination);
+      } else {
+        history.replaceState({ ...history.state, sectionScrollY: window.scrollY }, '');
+        history.pushState(null, '', destination);
+      }
     }
-    scrollToSection(section, 'auto', true);
+    const target = revealSection(section);
+    if (!switchingTab) scrollToSection(target, 'auto', true);
   });
 
   function restoreSection() {
     const section = sectionAtCurrentUrl();
     if (!section) return;
+    const target = revealSection(section);
     if (Number.isFinite(history.state?.sectionScrollY)) {
       window.scrollTo({ top: history.state.sectionScrollY, behavior: 'instant' });
     } else {
-      scrollToSection(section, 'instant');
+      scrollToSection(target, 'instant');
     }
   }
 
@@ -208,7 +212,7 @@ if (sectionPaths.size) {
   window.addEventListener('popstate', restoreSection);
   window.addEventListener('hashchange', () => {
     const section = sectionAtCurrentUrl();
-    if (section) scrollToSection(section, 'instant');
+    if (section) scrollToSection(revealSection(section), 'instant');
   });
 }
 

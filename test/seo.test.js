@@ -138,10 +138,15 @@ test('API JSON responses opt out of indexing', () => {
   assert.equal(json({}).headers.get('X-Robots-Tag'), 'noindex');
 });
 
-test('every public page loads the ivory and sage theme last', () => {
-  for (const html of pages) {
+test('homepage refinements follow the shared theme and stay off service pages', () => {
+  for (const [index, html] of pages.entries()) {
     const styles = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)];
-    assert.equal(styles.at(-1)[1].split('?')[0], '/sage.css');
+    const files = styles.map(m => m[1].split('?')[0]);
+    if (index === 0) assert.deepEqual(files.slice(-2), ['/sage.css', '/refinements.css']);
+    else {
+      assert.equal(files.at(-1), '/sage.css');
+      assert.ok(!files.includes('/refinements.css'));
+    }
     assert.ok(html.includes('<meta name="theme-color" content="#fcf8ef">'));
   }
 });
@@ -150,11 +155,37 @@ test('homepage follows the main menu order and the hero arrow leads to About', (
   const html = pages[0];
   const sections = [...html.matchAll(/<section [^>]*>/g)].map(([tag]) =>
     attr(tag, 'id') || attr(tag, 'class'));
-  assert.deepEqual(sections.slice(0, 11), [
-    'top', 'about', 'services', 'premium-preview', 'menu', 'house-party',
-    'grazing-tables', 'banana-menu', 'venues', 'gallery', 'testimonials'
+  assert.deepEqual(sections.slice(0, 12), [
+    'top', 'about', 'services', 'menu', 'packages', 'premium', 'house-party',
+    'banana-menu', 'grazing-tables', 'venues', 'gallery', 'testimonials'
   ]);
   assert.match(html, /class="story-jump" href="\/about"/);
+});
+
+test('explorer tabs own five unique panels and use existing section routes', () => {
+  const html = pages[0];
+  const tabs = [...html.matchAll(/<a role="tab" [^>]+>/g)].map(m => m[0]);
+  assert.deepEqual(tabs.map(tab => attr(tab, 'href')),
+    ['/menu', '/menu?collection=premium', '/house-party', '/banana-menu', '/grazing-tables']);
+  const owners = tabs.map(t => attr(t, 'aria-controls'));
+  assert.equal(new Set(owners).size, 5);
+  tabs.forEach((tab, i) => {
+    const panel = html.match(new RegExp('<section [^>]*id="' + owners[i] + '"[^>]*>'))[0];
+    assert.equal(attr(panel, 'role'), 'tabpanel');
+    assert.equal(attr(panel, 'aria-labelledby'), attr(tab, 'id'));
+    assert.equal(attr(tab, 'aria-selected'), String(!i));
+    assert.equal(panel.includes(' hidden'), i > 0);
+  });
+});
+
+test('review invitation links to the full form and uses the permanent QR', () => {
+  const html = pages[0];
+  assert.equal(html.match(/class="logo-img"/g).length, 2);
+  assert.equal(html.split('src="/images/optimized/brand-wordmark-v1.svg"').length, 3);
+  assert.match(html, /class="review-invite">[\s\S]*?flavor-fusion-review-qr.svg" width="240" height="240"[\s\S]*?href="\/review">Leave a Review/);
+  assert.match(html, /id="review" hidden data-section-route/);
+  assert.match(html, /id="review-form" action="\/api\/reviews" method="post"/);
+  assert.equal(html.match(/class="quote-step"/g).length, 3);
 });
 
 test('premium menu links, WhatsApp menu names and structured data stay in sync', () => {
