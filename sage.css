@@ -67,6 +67,9 @@ a:hover, .nav a:hover { color: var(--gold-text); }
 .numbers .text-link, .footer a:hover { color: var(--brass); }
 .package, .culinary-card, .v2-review-grid article,
 #contact .contact-methods, .quote-panel { background: var(--white); }
+@media (max-width: 980px) {
+  #contact .contact-methods { padding-block: 24px; }
+}
 .table-card, .review-panel { background: var(--cream-2); }
 .dark, .table-card.dark, .cta-band, .footer {
   background: var(--pine); color: #f6f2e7;
