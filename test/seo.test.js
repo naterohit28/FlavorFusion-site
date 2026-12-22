@@ -102,6 +102,10 @@ test('regional menu and FAQ markup reflect actual tabs and customer answers', ()
   const menu = graph.find(item => item.hasMenu).hasMenu;
   const tabs = [...pages[0].matchAll(/<button [^>]*data-menu="([^"]+)"[^>]*>([^<]+)<\/button>/g)];
   assert.equal(tabs.length, 6);
+  const regional = pages[0].match(/<section [^>]*id="banana-menu"[^>]*>([\s\S]*?)<\/section>/)[1];
+  assert.doesNotMatch(regional, /<details\b|class="courses"/);
+  assert.equal(regional.match(/class="culinary-highlights"/g).length, tabs.length);
+  assert.equal(regional.match(/data-quote-menu=/g).length, tabs.length);
   assert.deepEqual(menu.hasMenuSection.map(s => [s.name, s.url]),
     tabs.map(([, key, title]) => [title, origin + '/banana-menu?region=' + key]));
   const faq = graph.find(item => item['@type'] === 'FAQPage');
