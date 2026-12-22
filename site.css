@@ -319,9 +319,11 @@ body.menu-open { overflow: hidden; }
 :is(.quote-panel, .review-panel, #gallery-filters) :is(input:not([type="checkbox"], [type="radio"]), select, textarea) { display: block; width: 100%; min-height: 50px; padding: 10px 14px; border: 1px solid var(--field); border-radius: 2px; background-color: var(--white); color: var(--charcoal); font-size: 1rem; }
 #gallery-filters select { width: auto; max-width: 100%; }
 @media (forced-colors: none) {
-  #review-form .review-fields select {
+  #review-form .review-fields select,
+  #quote-form .quote-fields select {
     appearance: none;
     padding-right: 40px;
+    text-overflow: ellipsis;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23153e32' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     background-position: right 15px center;
     background-repeat: no-repeat;
@@ -521,7 +523,7 @@ textarea { resize: vertical; }
   .footer-grid > :first-child { grid-column: 1 / -1; }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 510px) {
   .quote-fields { grid-template-columns: minmax(0, 1fr); }
 }
 
