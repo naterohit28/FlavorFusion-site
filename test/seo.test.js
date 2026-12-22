@@ -115,6 +115,25 @@ test('API JSON responses opt out of indexing', () => {
   assert.equal(json({}).headers.get('X-Robots-Tag'), 'noindex');
 });
 
+test('every public page loads the ivory and sage theme last', () => {
+  for (const html of pages) {
+    const styles = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)];
+    assert.equal(styles.at(-1)[1].split('?')[0], '/sage.css');
+    assert.ok(html.includes('<meta name="theme-color" content="#fcf8ef">'));
+  }
+});
+
+test('homepage follows the main menu order and the hero arrow leads to About', () => {
+  const html = pages[0];
+  const sections = [...html.matchAll(/<section [^>]*>/g)].map(([tag]) =>
+    attr(tag, 'id') || attr(tag, 'class'));
+  assert.deepEqual(sections.slice(0, 11), [
+    'top', 'about', 'services', 'premium-preview', 'menu', 'house-party',
+    'grazing-tables', 'banana-menu', 'venues', 'gallery', 'testimonials'
+  ]);
+  assert.match(html, /class="story-jump" href="\/about"/);
+});
+
 test('premium menu links, WhatsApp menu names and structured data stay in sync', () => {
   const path = '/premium-catering-mumbai/';
   assert.ok(pages[0].includes('href="' + path + '">Premium Menus</a>'));
@@ -129,14 +148,17 @@ test('premium menu links, WhatsApp menu names and structured data stay in sync',
   const preview = pages[0].match(/<section class="premium-preview"[^>]*>([\s\S]*?)<\/section>/)[1];
   assert.ok(preview.includes('href="' + path + '">Explore Full Premium Menus</a>'));
   assert.ok(preview.includes('include a grazing table setup'));
-  const links = [...preview.matchAll(/<a class="premium-card arrow" href="([^"]+)">\s*<h3>([^<]+)<\/h3>\s*<p>([^<]+)<\/p>/g)];
+  const links = [...preview.matchAll(/<a class="premium-card" href="([^"]+)">\s*<h3>([^<]+)<\/h3>\s*<p>([^<]+)<\/p>/g)];
   assert.equal(links.length, cards.length);
+  const photos = [...preview.matchAll(/<span class="menu-photo"><img src="([^"]+)"/g)].map(m => m[1]);
+  assert.equal(new Set(photos).size, cards.length);
   const quoteScript = read('/growth.js');
   const ids = cards.map(([, card], index) => {
     const [, name, description] = card.match(/<summary><span>(.*?)<\/span><small>(.*?)<\/small><\/summary>/);
     const [, id] = card.match(/href="\/quick-quote\?menu=([a-z-]+)"/);
     assert.equal(links[index][1], path + '?menu=' + id);
     assert.equal(links[index][2], name);
+    assert.ok(card.includes('<template><img src="' + photos[index] + '"'));
     assert.ok(card.includes('<li>Grazing table setup</li>'));
     assert.equal(menu.hasMenuSection[index].name, clean(name));
     assert.equal(menu.hasMenuSection[index].description, clean(description));

@@ -1,0 +1,78 @@
+/* Daylight theme, applied after evening.css. Ivory and sage surfaces, forest and brass details. */
+:root {
+  color-scheme: light;
+  --cream: #fcf8ef;
+  --cream-2: #e0e8da;
+  --cream-3: #edf1e6;
+  --white: #fffdf7;
+  --charcoal: #153e32;
+  --text: #34463d;
+  --gold: #92662d;
+  --gold-text: #795123;
+  --gold-line: #b99b65;
+  --gold-band: #244d3c;
+  --rule: #bac5b3;
+  --field: #687869;
+  --pine: #144033;
+  --brass: #eecb8c;
+}
+a:hover, .nav a:hover { color: var(--gold-text); }
+.header { background: #fff; border-color: #d9dace; }
+.nav a { color: var(--charcoal); }
+.header-actions .btn-primary, .btn-primary, .btn-gold, .btn-outline:hover {
+  background: var(--pine); color: #fff; border-color: var(--pine);
+}
+.header-actions .btn-primary:hover, .btn-primary:hover, .btn-gold:hover {
+  color: #fff; background: #275844; border-color: #275844;
+}
+.btn-outline { color: var(--pine); border-color: currentColor; }
+.wa-float .wa-chat:hover { color: #fff; }
+::placeholder { color: #5d6a60; }
+
+/* Use the full-width photo layer from evening.css below the solid white header. */
+.hero {
+  margin-top: 0;
+  background: var(--pine);
+  min-height: clamp(500px, 68svh, 720px);
+  padding-block: 60px 86px;
+}
+.hero-art { object-position: 50% 54%; }
+.hero::before {
+  background:
+    radial-gradient(ellipse at center, #051f17b3, #051b135c 60%, transparent 90%),
+    linear-gradient(#0a16113d, #08140e70 60%, #06170f99);
+}
+.hero .flourish, .hero h1 em { color: #ffe4b2; }
+.hero h1 { font-size: clamp(2.7rem, 5.2vw, 5rem); text-shadow: 0 2px 10px #05170f70; }
+.hero .hero-actions .btn-primary { background: var(--cream); color: var(--pine); border-color: var(--cream); }
+.hero .hero-actions .btn-primary:hover { background: var(--brass); border-color: var(--brass); }
+.hero .hero-actions .btn-outline { background: #0b2c23a6; }
+.hero .hero-actions .btn-outline:hover { background: var(--pine); border-color: var(--cream); }
+.hero :focus-visible { outline-color: #fff; }
+.story-jump, .story-jump:hover { color: var(--cream); }
+@media (max-width: 760px) {
+  .hero { min-height: clamp(460px, 69svh, 600px); padding-block: 36px 70px; }
+  .hero h1 { font-size: clamp(1.8rem, 9.1vw, 3.1rem); }
+  .hero h1 em { display: block; }
+  .hero .flourish { margin-bottom: 14px; }
+  .hero-lead { margin-top: 16px; }
+  .hero-actions { margin-top: 22px; }
+}
+.story .chapter, .section-head .chapter { color: var(--gold-text); }
+.about, .grazing-grid article, .service-article, #gallery, .other-services a { background: var(--cream-2); }
+#house-party, #faq, .service-columns article { background: var(--cream); }
+#testimonials { background: var(--cream); }
+.numbers { background: var(--pine); border-color: var(--pine); }
+.numbers p, .footer h2 { color: var(--cream); }
+.numbers .text-link, .footer a:hover { color: var(--brass); }
+.package, .culinary-card, .v2-review-grid article,
+#contact .contact-methods, .quote-panel { background: var(--white); }
+.table-card, .review-panel { background: var(--cream-2); }
+.dark, .table-card.dark, .cta-band, .footer {
+  background: var(--pine); color: #f6f2e7;
+  --gold-band: var(--brass); --gold: var(--brass); --charcoal: var(--cream);
+}
+.dark .btn-gold, .cta-band .btn-gold { color: var(--pine); background: var(--brass); border-color: var(--brass); }
+.dark .btn-gold:hover, .cta-band .btn-gold:hover { background: var(--cream); }
+.cta-band h2, .footer a { color: var(--cream); }
+.footer .footer-bottom { border-color: #52705e; }
