@@ -24,10 +24,6 @@ function ffSettings(settings) {
     if (!('keepLabel' in link.dataset)) link.textContent = '+91 ' + number.slice(2, 7) + ' ' + number.slice(7);
   });
   if (settings.phones?.[0]) {
-    const quote = document.querySelector('#quote-form');
-    const fallback = document.querySelector('#quote-fallback');
-    if (quote) quote.action = 'https://wa.me/' + settings.phones[0];
-    if (fallback) fallback.href = 'https://wa.me/' + settings.phones[0];
     for (const anchor of document.querySelectorAll('a[href^="https://wa.me/919819576256?"]')) {
       const url = new URL(anchor.href);
       url.pathname = '/' + settings.phones[0];
@@ -146,29 +142,3 @@ ffJson('/api/site').then(({ media, settings, analytics }) => {
   renderGallery(media);
   if (analytics) enableAnalytics();
 }).catch(() => renderGallery([]));
-
-const callbackForm = document.querySelector('#callback-form');
-if (callbackForm) {
-  let id;
-  callbackForm.addEventListener('submit', async event => {
-    event.preventDefault();
-    const button = callbackForm.querySelector('button[type=submit]');
-    const status = callbackForm.querySelector('[data-form-status]');
-    if (button.disabled) return;
-    const data = Object.fromEntries(new FormData(callbackForm));
-    id ??= crypto.randomUUID();
-    status.textContent = 'Saving your callback request…';
-    button.disabled = true;
-    try {
-      await ffPost(callbackForm.action, { ...data, submissionId: id, guests: Number(data.guests), consent: data.consent === 'on' });
-      status.textContent = 'Your callback request was received.';
-      callbackForm.reset();
-      id = undefined;
-      window.ffTrack?.('callback_submitted');
-    } catch (error) {
-      status.textContent = error.message;
-    } finally {
-      button.disabled = false;
-    }
-  });
-}

@@ -98,6 +98,25 @@ test('service links, business catalogue and breadcrumb paths agree', () => {
   }
 });
 
+test('quote and callback links share one event form with private callback fields', () => {
+  const contact = pages[0].match(/<section [^>]*id="contact"[^>]*>([\s\S]*?)<\/section>/)[1];
+  const forms = [...contact.matchAll(/<form [^>]*>[\s\S]*?<\/form>/g)];
+  assert.equal(forms.length, 1);
+  const form = forms[0][0];
+  assert.match(contact, /id="quick-quote" data-section-route/);
+  assert.match(contact, /id="callback" data-section-route/);
+  assert.match(form, /action="\/api\/callback" method="post"/);
+  for (const name of ['occasion', 'guests', 'area', 'date', 'menu-style', 'notes']) {
+    assert.equal(form.split('name="' + name + '"').length, 2, name);
+  }
+  const fields = form.match(/<fieldset id="callback-fields" hidden disabled>([\s\S]*?)<\/fieldset>/)[1];
+  for (const name of ['name', 'mobile', 'consent']) {
+    assert.match(fields, new RegExp('name="' + name + '"[^>]*required'));
+  }
+  assert.match(form, /id="quote-whatsapp" type="button"/);
+  assert.match(form, /id="quote-callback" type="submit"/);
+});
+
 test('regional menu and FAQ markup reflect actual tabs and customer answers', () => {
   const menu = graph.find(item => item.hasMenu).hasMenu;
   const tabs = [...pages[0].matchAll(/<button [^>]*data-menu="([^"]+)"[^>]*>([^<]+)<\/button>/g)];

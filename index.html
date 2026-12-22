@@ -35,14 +35,14 @@ if (['/faq', '/quick-quote', '/callback', '/contact'].includes(location.pathname
 }
 </script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&amp;family=Public+Sans:wght@400;500;600&amp;display=swap">
-<link rel="stylesheet" href="/site.css?v=collection-16">
-<link rel="stylesheet" href="/evening.css?v=2">
+<link rel="stylesheet" href="/site.css?v=enquiry-1">
+<link rel="stylesheet" href="/evening.css?v=enquiry-1">
 <link rel="stylesheet" href="/sage.css?v=2">
 <meta name="theme-color" content="#fcf8ef">
 <link rel="icon" type="image/svg+xml" href="/images/logo.svg">
-<script src="/v2-public.js?v=3" defer></script>
-<script src="/navigation.js?v=collection-1" defer></script>
-<script src="/growth.js?v=premium-1" defer></script>
+<script src="/v2-public.js?v=enquiry-1" defer></script>
+<script src="/navigation.js?v=enquiry-1" defer></script>
+<script src="/growth.js?v=enquiry-1" defer></script>
 <script src="/reviews.js?v=v6" defer></script>
 <script type="application/ld+json">
 {
@@ -887,84 +887,82 @@ if (['/faq', '/quick-quote', '/callback', '/contact'].includes(location.pathname
 </section>
 
 <section class="section soft" id="contact" data-section-route aria-labelledby="contact-title">
-  <div class="wrap">
-  <div class="section-head">
-    <h2 id="contact-title">Tell Us About Your Event</h2>
-    <p>Send a WhatsApp, ask for a callback or just ring us. Whichever’s easiest.</p>
-  </div>
-  <div data-nosnippet class="quote-panel" id="quick-quote" data-section-route>
-    <h3 id="quote-title">Quick Quote on WhatsApp</h3>
-    <p id="quote-help">Fill in what you know. It opens as a WhatsApp message you can read before you send.</p>
-    <p class="quote-selection" id="quote-selection" hidden>Menu to discuss <strong id="quote-menu-name"></strong></p>
-    <form id="quote-form" aria-labelledby="quote-title" aria-describedby="quote-help" action="https://wa.me/919819576256" hidden>
-      <div class="quote-fields">
-        <div>
-          <label for="quote-date">Event date</label>
-          <input id="quote-date" type="date" name="event-date" required>
-          <label class="v2-check"><input name="date-undecided" type="checkbox"> Date not yet decided</label>
+  <div class="wrap" id="quick-quote" data-section-route>
+    <div class="section-head" id="callback" data-section-route>
+      <h2 id="contact-title">Tell Us About Your Event</h2>
+      <p id="quote-help">Get a quote on WhatsApp or ask us to call you.</p>
+    </div>
+    <div data-nosnippet class="quote-panel">
+      <p class="quote-selection" id="quote-selection" hidden>Menu to discuss <strong id="quote-menu-name"></strong></p>
+      <form id="quote-form" aria-labelledby="contact-title" aria-describedby="quote-help" action="/api/callback" method="post" hidden>
+        <div class="quote-fields" id="event-fields">
+          <div>
+            <label for="quote-occasion">Occasion</label>
+            <select id="quote-occasion" name="occasion" required>
+              <option value="" disabled selected>Select an occasion</option>
+              <option value="wedding" data-callback="Wedding">Wedding or reception</option>
+              <option value="corporate" data-callback="Corporate event">Corporate event</option>
+              <option value="home" data-callback="House party">House party or family celebration</option>
+              <option value="traditional" data-callback="Traditional celebration">Traditional or festive gathering</option>
+              <option value="grazing" data-callback="Other">Standalone grazing table (upcoming)</option>
+              <option value="other" data-callback="Other">Other occasion</option>
+            </select>
+          </div>
+          <div>
+            <label for="quote-guests">Estimated guests</label>
+            <input id="quote-guests" name="guests" type="number" inputmode="numeric" min="1" max="100000" step="1" placeholder="e.g. 80" required>
+          </div>
+          <div>
+            <label for="quote-area">Area or venue</label>
+            <input id="quote-area" name="area" type="text" minlength="2" maxlength="150" placeholder="e.g. Lower Parel" required>
+          </div>
+          <div>
+            <label for="quote-date">Event date <span>(if known)</span></label>
+            <input id="quote-date" type="date" name="date">
+          </div>
+          <details class="quote-extras">
+            <summary>Menu preferences &amp; notes <span>(optional)</span></summary>
+            <div>
+              <label for="quote-style">Menu style or dietary needs</label>
+              <select id="quote-style" name="menu-style">
+                <option value="">Select a preference</option>
+                <option>Jain menu</option>
+                <option>Traditional banana-leaf meal</option>
+                <option>Buffet with live counters</option>
+                <option>Specific dietary needs</option>
+                <option>Help me choose</option>
+              </select>
+            </div>
+            <div>
+              <label for="quote-notes">Additional requirements</label>
+              <textarea id="quote-notes" name="notes" maxlength="600" rows="2"></textarea>
+            </div>
+          </details>
         </div>
-        <div>
-          <label for="quote-occasion">Occasion</label>
-          <select id="quote-occasion" name="occasion" required>
-            <option value="" disabled selected>Select an occasion</option>
-            <option value="wedding">Wedding or reception</option>
-            <option value="corporate">Corporate event</option>
-            <option value="home">House party or family celebration</option>
-            <option value="traditional">Traditional or festive gathering</option>
-            <option value="grazing">Standalone grazing table (upcoming)</option>
-            <option value="other">Other occasion</option>
-          </select>
+        <fieldset id="callback-fields" hidden disabled>
+          <legend>Where can we reach you?</legend>
+          <div class="quote-fields">
+            <div><label for="callback-name">Name</label><input id="callback-name" name="name" autocomplete="name" maxlength="80" required></div>
+            <div><label for="callback-mobile">Mobile number</label><input id="callback-mobile" name="mobile" type="tel" autocomplete="tel" maxlength="25" required></div>
+          </div>
+          <label class="v2-check"><input name="consent" type="checkbox" required> Flavor Fusion may contact me about this event.</label>
+          <p><a href="/privacy/">Callback privacy information</a></p>
+          <div hidden><label for="callback-website">Website</label><input id="callback-website" name="website" tabindex="-1" autocomplete="off"></div>
+        </fieldset>
+        <div class="quote-actions">
+          <button class="btn btn-primary" id="quote-whatsapp" type="button" aria-describedby="quote-hint">Quote on WhatsApp</button>
+          <button class="btn btn-outline" id="quote-callback" type="submit" aria-controls="callback-fields" aria-expanded="false">Request a Callback</button>
         </div>
-        <div>
-          <label for="quote-guests">Estimated guests</label>
-          <input id="quote-guests" name="guests" type="number" inputmode="numeric" min="1" step="1" placeholder="e.g. 80" required>
-        </div>
-        <div>
-          <label for="quote-area">Area or neighbourhood</label>
-          <input id="quote-area" name="area" type="text" minlength="2" maxlength="100" placeholder="e.g. Lower Parel" required>
-        </div>
-        <div>
-          <label for="quote-style">Menu style or dietary needs</label>
-          <select id="quote-style" name="menu-style" required>
-            <option value="" disabled selected>Select a preference</option>
-            <option>Jain menu</option>
-            <option>Traditional banana-leaf meal</option>
-            <option>Buffet with live counters</option>
-            <option>Specific dietary needs</option>
-            <option>Help me choose</option>
-          </select>
-        </div>
-      </div>
-      <button class="btn btn-primary quote-submit" type="submit">Continue to WhatsApp</button>
-    </form>
-    <a class="btn btn-primary" id="quote-fallback" href="https://wa.me/919819576256">Ask for a Quote on WhatsApp</a>
-  </div>
-  <div class="contact-methods" aria-label="Contact options">
-    <div><h3>Call</h3><a href="tel:+919819576256" data-phone="0">+91 98195 76256</a><br><a href="tel:+918104334307" data-phone="1">+91 81043 34307</a></div>
-    <div><h3>WhatsApp</h3><a href="https://wa.me/919819576256" data-phone="0">+91 98195 76256</a><br><a href="https://wa.me/918104334307" data-phone="1">+91 81043 34307</a></div>
-    <div><h3>Callback</h3><a href="/callback">Request a callback</a><p><a data-setting="email" hidden></a></p></div>
-  </div>
-  <div data-nosnippet class="quote-panel" id="callback" data-section-route>
-    <h3 id="callback-title">Request a Callback</h3>
-    <form action="/api/callback" method="post" id="callback-form" aria-labelledby="callback-title">
-      <div class="quote-fields">
-        <div><label for="callback-name">Name</label><input id="callback-name" name="name" autocomplete="name" maxlength="80" required></div>
-        <div><label for="callback-mobile">Mobile number</label><input id="callback-mobile" name="mobile" type="tel" autocomplete="tel" maxlength="25" required></div>
-        <div><label for="callback-occasion">Event type</label><select id="callback-occasion" name="occasion" required><option value="">Choose an event type</option><option>Wedding</option><option>Corporate event</option><option>House party</option><option>Traditional celebration</option><option>Other</option></select></div>
-        <div><label for="callback-date">Event date (optional)</label><input id="callback-date" name="date" type="date"></div>
-        <div><label for="callback-guests">Approximate guest count</label><input id="callback-guests" name="guests" type="number" inputmode="numeric" min="1" max="100000" required></div>
-        <div><label for="callback-area">Area or venue</label><input id="callback-area" name="area" maxlength="150" required></div>
-      </div>
-      <label for="callback-notes">Additional requirements (optional)</label>
-      <textarea id="callback-notes" name="notes" maxlength="600" rows="3"></textarea>
-      <label class="v2-check"><input name="consent" type="checkbox" required> Flavor Fusion may contact me about this event.</label>
-      <p><a href="/privacy/">Callback privacy information</a></p>
-      <div hidden><label for="callback-website">Website</label><input id="callback-website" name="website" tabindex="-1" autocomplete="off"></div>
-      <button class="btn btn-primary" type="submit">Request Callback</button>
-      <p role="status" data-form-status></p>
-    </form>
-    <noscript><p>You can request a callback by calling Flavor Fusion.</p></noscript>
-  </div>
+        <p class="quote-hint" id="quote-hint">You can review the WhatsApp message before sending it.</p>
+        <p role="status" data-form-status></p>
+      </form>
+      <a class="btn btn-primary" id="quote-fallback" href="https://wa.me/919819576256" data-phone="0" data-keep-label>Ask for a Quote on WhatsApp</a>
+    </div>
+    <div class="contact-methods" aria-label="Contact options">
+      <div><h3>Call</h3><a href="tel:+919819576256" data-phone="0">+91 98195 76256</a><br><a href="tel:+918104334307" data-phone="1">+91 81043 34307</a></div>
+      <div><h3>WhatsApp</h3><a href="https://wa.me/919819576256" data-phone="0">+91 98195 76256</a><br><a href="https://wa.me/918104334307" data-phone="1">+91 81043 34307</a></div>
+      <div class="contact-email"><h3>Email</h3><a data-setting="email" hidden></a></div>
+    </div>
   </div>
 </section>
 </main>
