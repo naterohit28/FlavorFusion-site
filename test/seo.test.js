@@ -162,6 +162,17 @@ test('homepage follows the main menu order and the hero arrow leads to About', (
   assert.match(html, /class="story-jump" href="\/about"/);
 });
 
+test('desktop and mobile navigation follow the homepage order and open the matching menu tabs', () => {
+  const routes = ['/about', '/services', '/menu', '/menu?collection=premium', '/banana-menu', '/venues', '/gallery', '/testimonials'];
+  for (const html of pages) {
+    for (const type of ['Main', 'Mobile']) {
+      const nav = html.split('aria-label="' + type + ' navigation">')[1].split('</nav>')[0];
+      const links = [...nav.matchAll(/<a [^>]+>/g)].map(([tag]) => attr(tag, 'href'));
+      assert.deepEqual(links, type === 'Mobile' ? ['/', ...routes] : routes);
+    }
+  }
+});
+
 test('explorer tabs own five unique panels and use existing section routes', () => {
   const html = pages[0];
   const tabs = [...html.matchAll(/<a role="tab" [^>]+>/g)].map(m => m[0]);
@@ -183,6 +194,10 @@ test('review invitation links to the full form and uses the permanent QR', () =>
   assert.equal(html.match(/class="logo-img"/g).length, 2);
   assert.equal(html.split('src="/images/optimized/brand-wordmark-v1.svg"').length, 3);
   assert.match(html, /class="review-invite">[\s\S]*?flavor-fusion-review-qr.svg" width="240" height="240"[\s\S]*?href="\/review">Leave a Review/);
+  const invite = html.split('class="review-invite">')[1].split('</figure>')[0];
+  for (const format of ['png', 'svg']) {
+    assert.ok(invite.includes('href="/images/flavor-fusion-review-qr.' + format + '" download'));
+  }
   assert.match(html, /id="review" hidden data-section-route/);
   assert.match(html, /id="review-form" action="\/api\/reviews" method="post"/);
   assert.equal(html.match(/class="quote-step"/g).length, 3);
