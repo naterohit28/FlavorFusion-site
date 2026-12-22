@@ -1,5 +1,10 @@
 const reviewForm = document.querySelector('#review-form');
 if (reviewForm) {
+  // An event or withdrawal link opened on /review can be a same-document
+  // navigation. Run the normal token setup, including clearing the fragment.
+  window.addEventListener('hashchange', () => {
+    if (location.pathname === '/review' && /^#(event|withdraw)=/.test(location.hash)) location.reload();
+  });
   const url = new URL(location.href);
   const link = new URLSearchParams(url.hash.slice(1));
   let eventToken = link.get('event');
@@ -90,7 +95,14 @@ if (reviewForm) {
 const publicReviews = document.querySelector('#published-reviews');
 if (publicReviews) {
   const more = document.querySelector('#more-reviews');
+  const empty = document.querySelector('#reviews-empty');
   let cursor = null;
+  let visible = 0;
+  function showNext() {
+    visible = Math.min(visible + 2, publicReviews.childElementCount);
+    [...publicReviews.children].forEach((card, i) => { card.hidden = i >= visible; });
+    more.hidden = visible === publicReviews.childElementCount && !cursor;
+  }
   async function loadReviews() {
     publicReviews.setAttribute('aria-busy', 'true');
     more.disabled = true;
@@ -111,16 +123,20 @@ if (publicReviews) {
         return card;
       }));
       cursor = result.next;
-      more.hidden = !cursor;
-      document.querySelector('#reviews-empty').hidden = publicReviews.childElementCount > 0;
+      showNext();
+      empty.hidden = publicReviews.childElementCount > 0;
     } catch {
-      // The submission form and static contact details remain available.
+      empty.textContent = 'Reviews are temporarily unavailable. Please try again later.';
+      empty.hidden = false;
     } finally {
       publicReviews.removeAttribute('aria-busy');
       more.disabled = false;
     }
   }
-  more.addEventListener('click', loadReviews);
+  more.addEventListener('click', () => {
+    if (visible < publicReviews.childElementCount) showNext();
+    else loadReviews();
+  });
   // Reserve the review list before navigation positions a direct review or FAQ link.
   if (['/review', '/faq'].includes(location.pathname) || ['#review', '#faq'].includes(location.hash)) {
     loadReviews();
