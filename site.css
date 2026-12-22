@@ -266,10 +266,6 @@ body.menu-open { overflow: hidden; }
 .full-menu { margin-top: clamp(36px, 4vw, 50px); border-block: 1px solid var(--gold-line); }
 .full-menu summary { padding: 18px 4px; color: var(--charcoal); font: 500 1.3rem/1.35 var(--font-serif); }
 .full-menu summary:hover { color: var(--gold-text); }
-.courses { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr)); gap: 26px clamp(20px, 3vw, 40px); padding: 10px 4px 32px; }
-.courses h4 { margin-bottom: 8px; font-size: 1.2rem; color: var(--gold-text); }
-.courses ul { list-style: none; }
-.courses li { padding: 5px 0; line-height: 1.5; }
 
 /* ---------- 8. Venues, steps and gallery ---------- */
 .venue-photos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
