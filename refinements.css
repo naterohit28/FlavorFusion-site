@@ -45,9 +45,6 @@ section[id], [data-section-route], #review, #review-title, #grazing-tables, #tes
 .service-card .service-menu:focus-visible { outline-offset: 1px; }
 .service-card p { line-height: 1.5; }
 .upcoming-bar { margin-top: 20px; padding: 18px 24px; gap: 10px 24px; }
-.service-extras { margin-top: 20px; padding-top: 18px; gap: 20px; }
-.service-extras p { line-height: 1.55; }
-.service-extras a { display: inline-flex; align-items: center; min-height: 44px; }
 
 .menu-tabs {
   display: grid;
@@ -168,10 +165,6 @@ section[id], [data-section-route], #review, #review-title, #grazing-tables, #tes
   .menu-tabs a:not([aria-selected="true"]) { box-shadow: inset 0 -1px var(--rule); }
   .numbers { padding-block: 16px; }
   .numbers .text-link { margin-left: 0; }
-  .service-extras { grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 12px; padding-top: 0; border: 0; }
-  .service-extras h3 { font: 600 .92rem/1.3 var(--font-sans); }
-  .service-extras a { width: 100%; justify-content: center; padding: 5px; text-align: center; border: 1px solid var(--rule); text-decoration: none; }
-  .service-extras p { display: none; }
   .upcoming-bar { padding: 16px; gap: 2px; }
   .upcoming-bar h3 { font-size: 1.3rem; }
   .photo-wall { grid-template-columns: repeat(3, minmax(0,1fr)); grid-auto-rows: 31vw; gap: 6px; }
