@@ -145,6 +145,7 @@ function keepReviewInView(section) {
 }
 
 function scrollToSection(section, behavior, moveFocus = false) {
+  if (section.id === 'callback') section.dispatchEvent(new Event('show-callback'));
   if (section.id === 'review') keepReviewInView(section);
   if (moveFocus) {
     section.setAttribute('tabindex', '-1');

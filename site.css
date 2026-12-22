@@ -310,9 +310,8 @@ body.menu-open { overflow: hidden; }
 .faq-more { margin-top: 26px; text-align: center; }
 
 .quote-panel, .review-panel { max-width: 900px; margin-inline: auto; padding: clamp(22px, 4vw, 46px); border: 1px solid var(--rule); background: var(--cream); color: var(--charcoal); }
-.quote-panel h3, .review-panel h3 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); }
+.review-panel h3 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); }
 .quote-panel > p, #review-intro { margin: 10px 0 22px; color: var(--text); }
-.quote-panel form { margin-top: 18px; }
 .quote-fields, .review-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .review-extra { margin-block: 18px; }
 .review-extra small { display: block; margin-top: 5px; font-size: .9rem; }
@@ -324,14 +323,33 @@ body.menu-open { overflow: hidden; }
 .quote-panel input:disabled { opacity: .55; }
 ::placeholder { color: #6a665c; opacity: 1; }
 textarea { resize: vertical; }
-.quote-panel label[for="callback-notes"] { margin-top: 18px; }
+#contact .section-head { margin-bottom: 26px; }
+#contact .section-head p { margin-top: 10px; }
+.quote-extras { grid-column: 1 / -1; border-block: 1px solid var(--rule); }
+.quote-extras summary { padding-block: 12px; font-weight: 600; font-size: 1rem; }
+.quote-extras > div { margin-bottom: 14px; }
+.quote-fields { gap: 12px 18px; }
+.quote-fields span { color: var(--text); font-weight: 400; }
+.quote-fields input[type="date"] { min-width: 0; }
+#callback-fields { margin-top: 22px; min-width: 0; padding: 0; border: 0; }
+#callback-fields legend { margin-bottom: 12px; font: 500 1.4rem/1.3 var(--font-serif); }
+#callback-fields p, .quote-hint { font-size: .93rem; color: var(--text); }
+.quote-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 22px; }
+.quote-actions .btn { padding-inline: 12px; }
+.quote-hint { text-align: center; margin-top: 10px; }
+#quote-form [role="status"]:not(:empty) { margin-top: 14px; padding: 12px; background: var(--cream-2); }
+.contact-email:has(a[hidden]) { display: none; }
+@media (max-width: 560px) {
+  .quote-actions { grid-template-columns: 1fr; gap: 10px; }
+  .quote-panel { padding: 18px; }
+}
 .quote-panel .v2-check, .review-panel .review-consent { display: flex; align-items: center; gap: 10px; min-height: 44px; margin: 6px 0 0; font-weight: 400; }
 :is(.v2-check, .review-consent) input { flex: none; width: 20px; height: 20px; accent-color: var(--charcoal); }
-.quote-panel .btn[type="submit"], .review-submit { margin-top: 16px; }
+.review-submit { margin-top: 16px; }
 .quote-selection { padding: 12px 16px; background: var(--cream-3); }
-.contact-methods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; max-width: 900px; margin: 34px auto; text-align: center; }
+.contact-methods { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 24px; max-width: 900px; margin: 34px auto; text-align: center; }
 .contact-methods h3 { margin-bottom: 4px; font-size: 1.35rem; }
-.contact-methods a { display: inline-block; padding-block: 6px; }
+.contact-methods a { display: inline-block; padding-block: 6px; overflow-wrap: anywhere; }
 /* Review jumps use the full offset. Native fragment jumps must count the header only once. */
 #review, #review-title { scroll-margin-top: calc(var(--header-height) + 28px); }
 @media (scripting: none) {
@@ -472,7 +490,7 @@ textarea { resize: vertical; }
   .banana-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; border: 0; }
   .banana-tab { text-align: left; border-bottom: 1px solid var(--rule); }
   .banana-tab.active { border-bottom: 2px solid var(--gold-text); }
-  .cta-band .btn, .quote-panel .btn[type="submit"], .review-submit { width: 100%; }
+  .cta-band .btn, .review-submit { width: 100%; }
   .culinary-service-links, .other-services { grid-template-columns: minmax(0, 1fr); }
   .other-services { gap: 14px; }
   .other-services a { display: grid; grid-template-columns: 120px 1fr; gap: 16px; align-items: center; }
@@ -488,10 +506,14 @@ textarea { resize: vertical; }
   .footer { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
 }
 @media (max-width: 560px) {
-  .service-cards, .quote-fields, .review-fields { grid-template-columns: minmax(0, 1fr); }
+  .service-cards, .review-fields { grid-template-columns: minmax(0, 1fr); }
   .venue-photos { gap: 18px 12px; }
   .venue-photos figcaption { font-size: 1.1rem; }
   .footer-grid > :first-child { grid-column: 1 / -1; }
+}
+
+@media (max-width: 480px) {
+  .quote-fields { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* ---------- 13. Motion ---------- */
