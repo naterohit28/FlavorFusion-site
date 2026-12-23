@@ -98,7 +98,7 @@ test('service links, business catalogue and breadcrumb paths agree', () => {
   }
 });
 
-test('quote and callback links share one event form with private callback fields', () => {
+test('quote and callback share occasion chips and contact details with separate callback consent', () => {
   const contact = pages[0].match(/<section [^>]*id="contact"[^>]*>([\s\S]*?)<\/section>/)[1];
   const forms = [...contact.matchAll(/<form [^>]*>[\s\S]*?<\/form>/g)];
   assert.equal(forms.length, 1);
@@ -106,13 +106,15 @@ test('quote and callback links share one event form with private callback fields
   assert.match(contact, /id="quick-quote" data-section-route/);
   assert.match(contact, /id="callback" data-section-route/);
   assert.match(form, /action="\/api\/callback" method="post"/);
-  for (const name of ['occasion', 'guests', 'area', 'date', 'menu-style', 'notes']) {
+  assert.deepEqual([...form.matchAll(/type="radio" name="occasion" value="([^"]+)"/g)].map(m => m[1]),
+    ['wedding', 'corporate', 'home', 'traditional', 'grazing']);
+  for (const name of ['guests', 'area', 'date', 'menu-style', 'notes', 'name', 'mobile', 'count']) {
     assert.equal(form.split('name="' + name + '"').length, 2, name);
   }
   const fields = form.match(/<fieldset id="callback-fields" hidden disabled>([\s\S]*?)<\/fieldset>/)[1];
-  for (const name of ['name', 'mobile', 'consent']) {
-    assert.match(fields, new RegExp('name="' + name + '"[^>]*required'));
-  }
+  assert.match(fields, /name="consent"[^>]*required/);
+  for (const name of ['name', 'mobile']) assert.match(form, new RegExp('name="' + name + '"[^>]*required'));
+  for (const id of ['occasion', 'guests', 'area']) assert.ok(form.includes('id="summary-' + id + '"'));
   assert.match(form, /id="quote-whatsapp" type="button"/);
   assert.match(form, /id="quote-callback" type="submit"/);
 });
@@ -163,8 +165,9 @@ test('homepage follows the main menu order and the hero arrow leads to About', (
 });
 
 test('desktop and mobile navigation follow the homepage order and open the matching menu tabs', () => {
-  const routes = ['/about', '/services', '/menu', '/menu?collection=premium', '/banana-menu', '/venues', '/gallery', '/testimonials'];
+  const serviceRoutes = ['/about', '/services', '/menu', '/menu?collection=premium', '/banana-menu', '/venues', '/gallery', '/testimonials'];
   for (const html of pages) {
+    const routes = html === pages[0] ? ['/services', '/menu', '/gallery', '/testimonials', '/contact'] : serviceRoutes;
     for (const type of ['Main', 'Mobile']) {
       const nav = html.split('aria-label="' + type + ' navigation">')[1].split('</nav>')[0];
       const links = [...nav.matchAll(/<a [^>]+>/g)].map(([tag]) => attr(tag, 'href'));
@@ -200,7 +203,8 @@ test('review invitation links to the full form and uses the permanent QR', () =>
   }
   assert.match(html, /id="review" hidden data-section-route/);
   assert.match(html, /id="review-form" action="\/api\/reviews" method="post"/);
-  assert.equal(html.match(/class="quote-step"/g).length, 3);
+  assert.equal(html.match(/class="quote-step(?: quote-summary)?"/g).length, 3);
+  assert.equal(html.match(/class="logo logo-box"/g).length, 2);
 });
 
 test('premium menu links, WhatsApp menu names and structured data stay in sync', () => {

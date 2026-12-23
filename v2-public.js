@@ -53,7 +53,7 @@ function renderGallery(media) {
   const direct = location.pathname === '/gallery' || location.hash === '#gallery';
   const wall = section.querySelector('.photo-wall');
   section.hidden = !wall && !media.length && !direct;
-  if (direct) section.scrollIntoView();
+  if (direct && !wall) section.scrollIntoView();
   if (!media.length) {
     document.querySelector('#gallery-alternative').hidden = Boolean(wall);
     return;
