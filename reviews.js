@@ -95,7 +95,8 @@ if (reviewForm) {
 const publicReviews = document.querySelector('#published-reviews');
 if (publicReviews) {
   const more = document.querySelector('#more-reviews');
-  const empty = document.querySelector('#reviews-empty');
+  const error = document.querySelector('#reviews-error');
+  const list = publicReviews.closest('.review-list');
   let cursor = null;
   let visible = 0;
   function showNext() {
@@ -124,10 +125,10 @@ if (publicReviews) {
       }));
       cursor = result.next;
       showNext();
-      empty.hidden = publicReviews.childElementCount > 0;
+      error.hidden = true;
+      list.hidden = !publicReviews.childElementCount;
     } catch {
-      empty.textContent = 'Reviews are temporarily unavailable. Please try again later.';
-      empty.hidden = false;
+      error.hidden = list.hidden = false;
     } finally {
       publicReviews.removeAttribute('aria-busy');
       more.disabled = false;

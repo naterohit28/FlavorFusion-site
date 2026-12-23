@@ -121,24 +121,30 @@ function revealSection(section) {
   return explorer;
 }
 
-function alignReview(section, behavior) {
-  // Use a document coordinate so this jump works even when root scroll padding is ignored.
+function alignSection(section, behavior) {
+  // Account for the header once even when both native scroll offsets are set.
   const offset = parseFloat(getComputedStyle(section).scrollMarginTop);
   window.scrollTo({ top: window.scrollY + section.getBoundingClientRect().top - offset, behavior });
 }
 
-function keepReviewInView(section) {
+let stopFollowing;
+function keepSectionInView(section) {
   // Fonts, the gallery and the review list can finish loading after the initial jump.
   // Stop following layout changes as soon as the visitor takes control.
   if (!('ResizeObserver' in window)) return;
   const controller = new AbortController();
-  const observer = new ResizeObserver(() => {
-    if (location.pathname === '/review') alignReview(section, 'instant');
-  });
+  const destination = location.href;
+  const realign = () => {
+    if (!controller.signal.aborted && location.href === destination) alignSection(section, 'instant');
+  };
+  const observer = new ResizeObserver(realign);
+  document.fonts?.ready.then(realign);
   const stop = () => {
     observer.disconnect();
     controller.abort();
+    stopFollowing = null;
   };
+  stopFollowing = stop;
   for (const event of ['pointerdown', 'touchstart', 'wheel', 'keydown', 'popstate', 'hashchange', 'pagehide']) {
     window.addEventListener(event, stop, { signal: controller.signal, passive: true });
   }
@@ -148,14 +154,14 @@ function keepReviewInView(section) {
 
 function scrollToSection(section, behavior, moveFocus = false) {
   if (section.id === 'callback') section.dispatchEvent(new Event('show-callback'));
-  if (section.id === 'review') keepReviewInView(section);
+  stopFollowing?.();
+  if (section.id !== 'top' && (behavior === 'instant' || section.id === 'review')) keepSectionInView(section);
   if (moveFocus) {
     section.setAttribute('tabindex', '-1');
     section.focus({ preventScroll: true });
   }
   if (section.id === 'top') window.scrollTo({ top: 0, behavior });
-  else if (section.id === 'review') alignReview(section, behavior);
-  else section.scrollIntoView({ block: 'start', behavior });
+  else alignSection(section, behavior);
 }
 
 function sectionAtCurrentUrl() {
@@ -320,3 +326,33 @@ document.querySelectorAll('.pkg-grid, .hp-grid, .gallery-mosaic').forEach((track
   if ('ResizeObserver' in window) new ResizeObserver(update).observe(track);
   syncLayout();
 });
+
+// Keep the poster and caption visible until a visitor asks for playback.
+const eventReels = document.querySelectorAll('.reels video');
+for (const video of eventReels) {
+  const play = video.parentElement.querySelector('.play-reel');
+  if (!play) continue;
+  const showPoster = () => {
+    video.controls = false;
+    play.hidden = false;
+  };
+  showPoster();
+  play.addEventListener('click', async () => {
+    play.hidden = true;
+    video.controls = true;
+    video.focus({ preventScroll: true });
+    try {
+      await video.play();
+    } catch {
+      // Leave the native controls available to retry.
+      video.controls = true;
+    }
+  });
+  video.addEventListener('play', () => {
+    for (const other of eventReels) if (other !== video) other.pause();
+  });
+  video.addEventListener('ended', () => {
+    video.load();
+    showPoster();
+  });
+}
