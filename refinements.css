@@ -253,6 +253,7 @@ fieldset.quote-step + fieldset { margin-top: 24px; }
   .heritage p { font-size: .9rem; }
 }
 @media (max-width: 980px) {
+  #contact .contact-methods a[data-phone] { display: flex; width: fit-content; margin-inline: auto; }
   .showcase, #quote-form { grid-template-columns: minmax(0,1fr); }
   .showcase .photo-wall { grid-auto-rows: min(29vw,220px); }
   .showcase .reels { width: min(100%,419px); margin-inline: auto; }
@@ -311,7 +312,7 @@ fieldset.quote-step + fieldset { margin-top: 24px; }
   .quote-panel .occasion-chips label { font-size: .84rem; }
   .occasion-chips span { padding-inline: 11px; }
   #contact .contact-methods { grid-template-columns: repeat(2,minmax(0,1fr)); padding: 14px 4px; gap: 4px; }
-  #contact .contact-methods a { margin: 0; font-size: .83rem; }
+  #contact .contact-methods a { font-size: clamp(.875rem, 3.7vw, 1rem); }
   .contact-email { grid-column: 1 / -1; }
 }
 @media (max-width: 359px) {
