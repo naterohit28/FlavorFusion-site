@@ -358,3 +358,7 @@ a:hover { color: var(--gold-band); }
 .reel-caption { line-height: 1.2; }
 .skip-link:hover, .dark a:not(.btn):hover { color: #fff; }
 .reel-caption { line-height: 1.3; }
+/* Stacked hero buttons keep their natural height on narrow screens. */
+@media (max-width: 640px) {
+  .hero-actions .btn { flex: none; width: min(100%, 280px); }
+}
