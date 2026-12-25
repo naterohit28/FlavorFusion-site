@@ -362,3 +362,5 @@ a:hover { color: var(--gold-band); }
 @media (max-width: 640px) {
   .hero-actions .btn { flex: none; width: min(100%, 280px); }
 }
+/* Phone menu uses the same sans font as the laptop menu. */
+.mobile-menu nav a { font: 500 1.1rem/1.3 var(--font-sans); color: var(--charcoal); }
