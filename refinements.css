@@ -349,3 +349,12 @@ fieldset.quote-step + fieldset { margin-top: 24px; }
   .service-card p { font-size: .9rem; line-height: 1.5; }
   .service-card .service-menu { grid-column: 2; grid-row: 2; align-self: start; justify-self: start; margin-top: 6px; }
 }
+/* Hover colours that stay readable on light and dark surfaces. */
+h1, h2, h3, h4 { line-height: 1.15; }
+a:hover { color: var(--gold-band); }
+.menu-tabs a:not([aria-selected="true"]):hover { color: var(--gold-band); }
+:is(.footer, .cta-band, .quote-summary, .table-card.dark, .hero) a:not(.btn):hover { color: #ffc49a; }
+.menu-tabs a[aria-selected="true"]:hover, .occasion-chips input:checked + span { color: #fff; }
+.reel-caption { line-height: 1.2; }
+.skip-link:hover, .dark a:not(.btn):hover { color: #fff; }
+.reel-caption { line-height: 1.3; }

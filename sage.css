@@ -38,9 +38,7 @@ a:hover, .nav a:hover { color: var(--gold-text); }
 }
 .hero-art { object-position: 50% 54%; }
 .hero::before {
-  background:
-    radial-gradient(ellipse at center, #051f17b3, #051b135c 60%, transparent 90%),
-    linear-gradient(#0a16113d, #08140e70 60%, #06170f99);
+  background: linear-gradient(#0a16113d, #08140e70 60%, #06170f99);
 }
 .hero .flourish, .hero h1 em { color: #ffe4b2; }
 .hero h1 { font-size: clamp(2.7rem, 5.2vw, 5rem); text-shadow: 0 2px 10px #05170f70; }
