@@ -321,3 +321,31 @@ fieldset.quote-step + fieldset { margin-top: 24px; }
   .quote-summary .btn { font-size: .82rem; }
   #contact .contact-methods { grid-template-columns: 1fr; }
 }
+
+/* Shared polish: readable labels and a designed question toggle. */
+.story .chapter, .section-head .chapter, .upcoming-badge { font-size: .78rem; }
+.faq-list summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after {
+  content: "+"; flex: none; width: 28px; text-align: center;
+  font: 400 1.6rem/1 var(--font-sans); color: var(--gold-text);
+}
+.faq-list details[open] > summary::after { content: "\2212"; }
+.faq-list details p { padding-left: 6px; }
+@media (max-width: 640px) {
+  .hero-kicker { font-size: .75rem; }
+  .reel-caption small { font-size: .75rem; }
+}
+/* Phones: service cards sit side by side with their photo to keep the page shorter. */
+@media (max-width: 640px) {
+  .service-cards { gap: 16px; }
+  .service-card {
+    display: grid; grid-template-columns: 36% minmax(0, 1fr); grid-template-rows: auto auto;
+    column-gap: 16px; align-items: center; text-align: left;
+  }
+  .service-card img { grid-column: 1; grid-row: 1 / span 2; aspect-ratio: 1; height: 100%; min-height: 128px; }
+  .service-card > .service-link { grid-column: 2; grid-row: 1; align-self: end; align-items: flex-start; text-align: left; gap: 6px; padding-top: 0; }
+  .service-card h3 { font-size: 1.4rem; max-width: none; }
+  .service-card p { font-size: .9rem; line-height: 1.5; }
+  .service-card .service-menu { grid-column: 2; grid-row: 2; align-self: start; justify-self: start; margin-top: 6px; }
+}

@@ -140,15 +140,13 @@ test('API JSON responses opt out of indexing', () => {
   assert.equal(json({}).headers.get('X-Robots-Tag'), 'noindex');
 });
 
-test('homepage refinements follow the shared theme and stay off service pages', () => {
-  for (const [index, html] of pages.entries()) {
+test('every public page shares the homepage fonts and stylesheet stack', () => {
+  const fonts = pages[0].match(/<link rel="stylesheet" href="https:\/\/fonts[^>]+>/)[0];
+  for (const html of pages) {
     const styles = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)];
     const files = styles.map(m => m[1].split('?')[0]);
-    if (index === 0) assert.deepEqual(files.slice(-2), ['/sage.css', '/refinements.css']);
-    else {
-      assert.equal(files.at(-1), '/sage.css');
-      assert.ok(!files.includes('/refinements.css'));
-    }
+    assert.deepEqual(files.slice(-2), ['/sage.css', '/refinements.css']);
+    assert.ok(html.includes(fonts));
     assert.ok(html.includes('<meta name="theme-color" content="#fcf8ef">'));
   }
 });
@@ -164,10 +162,9 @@ test('homepage follows the main menu order and the hero arrow leads to About', (
   assert.match(html, /class="story-jump" href="\/about"/);
 });
 
-test('desktop and mobile navigation follow the homepage order and open the matching menu tabs', () => {
-  const serviceRoutes = ['/about', '/services', '/menu', '/menu?collection=premium', '/banana-menu', '/venues', '/gallery', '/testimonials'];
+test('every page uses the same desktop and mobile navigation', () => {
+  const routes = ['/services', '/menu', '/gallery', '/testimonials', '/contact'];
   for (const html of pages) {
-    const routes = html === pages[0] ? ['/services', '/menu', '/gallery', '/testimonials', '/contact'] : serviceRoutes;
     for (const type of ['Main', 'Mobile']) {
       const nav = html.split('aria-label="' + type + ' navigation">')[1].split('</nav>')[0];
       const links = [...nav.matchAll(/<a [^>]+>/g)].map(([tag]) => attr(tag, 'href'));
