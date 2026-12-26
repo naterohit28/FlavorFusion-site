@@ -15,7 +15,7 @@ if (quoteForm) {
     ['imperial-fusion', 'The Imperial Fusion Feast'],
     ['satvik-heritage', 'The Satvik Heritage Collection'],
     ['grand-luxe', 'The Grand Luxe Celebration'],
-    ['banana-leaf-heritage', 'The Banana Leaf Heritage Experience'],
+    ['banana-leaf-heritage', 'The Banana-Leaf Heritage Experience'],
     ['maratha-feast', 'A Time-Honoured Maratha Feast'],
   ]);
   const selectedMenu = menuLink?.dataset.quoteMenu ?? premiumMenus.get(menuId);
