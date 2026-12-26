@@ -390,3 +390,5 @@ a:hover { color: var(--gold-band); }
   .footer address p:not([hidden]), .footer address a[data-setting="instagram"]:not([hidden]) { grid-column: 1 / -1; }
   .footer .footer-bottom { margin-top: 24px; }
 }
+/* Phone Call / WhatsApp bar: pill buttons like the rest of the site. */
+.wa-float a { border-radius: 999px; }
