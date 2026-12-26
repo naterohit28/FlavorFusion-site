@@ -41,12 +41,12 @@ The public website presents dish highlights, full regional menu lists and packag
 
 | Tradition | Preparations featured in Preview | Confirmation needed before expanding the list |
 | --- | --- | --- |
-| Udupi Signature | Kosambari, Tambuli, Ghasi, Huli, Saaru, Payasa | Majjige Huli as a separately named dish |
-| Onam Sadhya | Avial, Olan, Kalan, Thoran, Erissery, Sambar, Ada Pradhaman | Whether to describe Kerala weddings as an occasion for this specific offering |
-| Tamil Special | Paruppu, Aviyal, Vatha Kuzhambu, Mor Kuzhambu, Kadamba Sambar, Rasam, Pal Payasam | Kootu and Poriyal as named offerings |
-| Hubli–Dharwad | Kosambari, Mudde Palya, Huli, Saaru, Holige | Availability and regional spellings for Jolada Rotti, Ennegayi, Shenga Chutney, Kalu Palya and Dharwad Peda |
-| GSB Tradition | Dalitoy, Upkari, Ghasi, Fruit Sasam, Khotto, Fodi | Valval, Pathrode, Madgane and any family-specific cooking or serving practice described as a business offering |
-| Maharashtrian Pangat | Varan Bhaat, Masale Bhaat, Usal, Bhakri, Mattha, Solkadhi | Puran Poli, Shrikhand and other sweets or drinks customers can request for this menu |
+| Udupi Signature | Ghasi, Tambuli, Menasinkai, Huli, Saaru, Payasa | Majjige Huli as a separately named dish |
+| Onam Sadhya | Avial, Olan, Kalan, Thoran, Erissery, Puli Inji, Ada Pradhaman | Whether to describe Kerala weddings as an occasion for this specific offering |
+| Tamil Special | Vatha Kuzhambu, Mor Kuzhambu, Kadamba Sambar, Aviyal, Paruppu, Rasam, Pal Payasam | Kootu and Poriyal as named offerings |
+| Hubli–Dharwad | Mudde Palya, Kayirasa, Holige, Huli, Saaru | Availability and regional spellings for Jolada Rotti, Ennegayi, Shenga Chutney, Kalu Palya and Dharwad Peda |
+| GSB Tradition | Khotto, Ghasi, Upkari, Dalitoy, Fruit Sasam | Valval, Pathrode, Madgane and any family-specific cooking or serving practice described as a business offering |
+| Maharashtrian Pangat | Masale Bhaat, Varan Bhaat, Usal, Bhakri, Mattha, Solkadhi | Puran Poli, Shrikhand and other sweets or drinks customers can request for this menu |
 
 Supply an owner-approved original photograph for each regional tradition. Until then, the panels share crops of two banana-leaf photos, plus one Maharashtrian photo. General culinary context was checked against regional references. The commercial catalogue remains the source for what Flavor Fusion offers.
 
