@@ -37,7 +37,7 @@ function ffSettings(settings) {
     if (type === 'email') {
       element.href = 'mailto:' + value;
       element.textContent = value;
-    } else if (type === 'instagram') {
+    } else if (type === 'instagram' || type === 'reviewsUrl') {
       element.href = value;
     } else {
       element.textContent = value;

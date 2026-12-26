@@ -392,3 +392,10 @@ a:hover { color: var(--gold-band); }
 }
 /* Phone Call / WhatsApp bar: pill buttons like the rest of the site. */
 .wa-float a { border-radius: 999px; }
+/* Optional external reviews link, shown once the owner adds it. */
+.review-external { display: inline-flex; align-items: center; min-height: 44px; margin-left: 18px; }
+@media (max-width: 640px) { .review-external { display: flex; justify-content: center; margin: 4px 0 0; } }
+.review-external[hidden] { display: none; }
+/* Minimum readable size for small labels. */
+.hero-kicker, .reel-caption small { font-size: .8rem; }
+@media (max-width: 400px) { .header .btn-primary { font-size: .8rem; padding-inline: 10px; } }

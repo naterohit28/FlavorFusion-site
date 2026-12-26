@@ -91,6 +91,9 @@ test('Owner sessions, same-origin mutations, throttling, and logout', async () =
   const cookie = await ownerCookie(f.owner);
   assert.equal((await f.owner(request('/api/owner', { cookie }))).status, 200);
   assert.equal((await f.owner(request('/api/owner?action=settings', { method: 'POST', cookie, domain: 'https://other.example', body: {} }))).status, 403);
+  assert.equal((await f.owner(request('/api/owner?action=settings', { method: 'POST', cookie, body: { reviewsUrl: 'javascript:alert(1)' } }))).status, 400);
+  assert.equal((await f.owner(request('/api/owner?action=settings', { method: 'POST', cookie, body: { reviewsUrl: 'https://g.page/r/example/review' } }))).status, 200);
+  assert.equal((await (await f.owner(request('/api/owner', { cookie }))).json()).settings.reviewsUrl, 'https://g.page/r/example/review');
   assert.equal((await f.owner(request('/api/owner?action=signin', { method: 'DELETE', cookie }))).status, 200);
   assert.equal((await f.owner(request('/api/owner', { cookie }))).status, 401);
 });

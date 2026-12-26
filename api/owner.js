@@ -231,13 +231,15 @@ async function saveSettings(store, input) {
   if (instagram && !/^https:\/\/www\.instagram\.com\/[a-zA-Z0-9_.]+\/?$/.test(instagram)) {
     throw new RequestError(400, 'Enter the official Instagram profile URL.');
   }
+  const reviewsUrl = field(input.reviewsUrl, 300, 'the external reviews link');
+  if (reviewsUrl && !/^https:\/\/[^\s]+$/.test(reviewsUrl)) throw new RequestError(400, 'Enter the full external reviews link, starting with https://.');
   const phones = [input.primary, input.secondary].map((value, index) => {
     const fallback = ['919819576256','918104334307'][index];
     const text = field(value, 25, 'the phone number').replace(/[\s+()-]/g, '');
     if (text && !/^91\d{10}$/.test(text)) throw new RequestError(400, 'Enter an Indian phone number with country code 91.');
     return text || fallback;
   });
-  const settings = { email, instagram, phones, venueNote: field(input.venueNote, 350, 'the venue information'),
+  const settings = { email, instagram, reviewsUrl, phones, venueNote: field(input.venueNote, 350, 'the venue information'),
     address: field(input.address, 240, 'the business address') };
   await update(store, state => { state.settings = settings; });
 }
